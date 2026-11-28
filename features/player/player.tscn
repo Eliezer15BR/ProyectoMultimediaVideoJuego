@@ -18,26 +18,26 @@ height = 1.8
 [sub_resource type="SphereShape3D" id="SphereShape3D_7mbft"]
 radius = 0.2
 
-[node name="Player" type="CharacterBody3D" unique_id=1371229511]
+[node name="Player" type="CharacterBody3D" unique_id=858678122]
 collision_layer = 2
 script = ExtResource("1_fcb3x")
 stats = ExtResource("2_emvbc")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=508800902]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1461610482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_i250s")
 
-[node name="Visual" type="MeshInstance3D" parent="." unique_id=1208138369]
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=300077463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_y2cyt")
 
-[node name="CameraPivot" type="Node3D" parent="." unique_id=201393402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1499071663]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.6, 0)
 
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=75598484]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1920904896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
 shape = SubResource("SphereShape3D_7mbft")
 spring_length = 3.0
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1313485677]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=114146741]
 current = true
