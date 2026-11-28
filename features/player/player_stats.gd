@@ -22,6 +22,8 @@ extends Resource
 @export_group("Camara")
 ## Cuánto gira la cámara por cada píxel que se mueve el mouse (radianes).
 @export var mouse_sensitivity: float = 0.002
+## Velocidad de giro con el stick derecho a fondo (radianes por segundo).
+@export var joystick_look_speed: float = 3.0
 ## Lo más abajo que se puede mirar, en grados.
 @export var pitch_min_degrees: float = -60.0
 ## Lo más arriba que se puede mirar, en grados.

@@ -32,7 +32,11 @@ Cada frame de física, `_physics_process` (`player.gd`) llama en orden:
 4. `_apply_movement()`: `Input.get_vector(...)` junta WASD en un `Vector2`; `transform.basis *` lo gira según hacia dónde mira el cuerpo; se multiplica por `_current_speed()` (agachado > corriendo > caminando).
 5. `move_and_slide()`: Godot mueve el cuerpo con esa `velocity` y lo hace deslizar contra paredes y suelo.
 
-**La cámara** (`player_camera.gd`, `_unhandled_input`): cuando llega un `InputEventMouseMotion` y el mouse está capturado:
+**La cámara** (`player_camera.gd`): hay dos entradas y las dos terminan en la misma función `_look(yaw, pitch)`:
+- **Mouse** (`_unhandled_input`): cuando llega un `InputEventMouseMotion` y el mouse está capturado, usa los píxeles movidos × `mouse_sensitivity`.
+- **Stick derecho** (`_process`, cada frame): `Input.get_vector("look_left", "look_right", "look_up", "look_down")` da cuánto está inclinado (de -1 a 1) y se multiplica por `joystick_look_speed * delta` (así gira igual de rápido con cualquier cantidad de FPS).
+
+Dentro de `_look`:
 - `relative.x` (mouse a los lados) → `_player.rotate_y(...)`: gira **todo el cuerpo**. Por eso W siempre va hacia donde miras.
 - `relative.y` (mouse arriba/abajo) → `rotation.x` del pivote, limitado con `clampf` entre `pitch_min_degrees` y `pitch_max_degrees`.
 
@@ -45,6 +49,7 @@ Cada frame de física, `_physics_process` (`player.gd`) llama en orden:
 | `jump_velocity` | 5 | Impulso del salto (unos 1,2 m) |
 | `stand_height` / `crouch_height` | 1,8 / 1,0 | Altura de pie / agachado (m) |
 | `mouse_sensitivity` | 0,002 | Giro por píxel de mouse (radianes) |
+| `joystick_look_speed` | 3 | Giro con el stick derecho a fondo (radianes por segundo) |
 | `pitch_min_degrees` / `pitch_max_degrees` | -60 / 40 | Cuánto se puede mirar abajo / arriba |
 
 Si abres el `.tres` como texto parece vacío: Godot solo guarda los valores distintos del valor por defecto (que está en `player_stats.gd`). En el Inspector sí se ven todos.
@@ -58,13 +63,15 @@ La distancia de la cámara (3 m) y el hombro (0,5 m) están en el nodo `SpringAr
 5. **Cámara más lejos:** `player.tscn` → `SpringArm3D` → `Spring Length`.
 6. **Cambiar el color del jugador:** `player.tscn` → `Visual` → Mesh → Material → `Albedo Color`.
 7. **Agacharse más bajo:** `player_stats.tres` → `crouch_height`.
-8. **Permitir saltar agachado:** `player.gd`, `_try_jump()`: quitar `and not _is_crouching`.
+8. **Stick derecho más rápido:** `player_stats.tres` → `joystick_look_speed`.
+9. **Permitir saltar agachado:** `player.gd`, `_try_jump()`: quitar `and not _is_crouching`.
 
 ## Qué pasa si se borra o rompe cada pieza
 - **`move_and_slide()`**: el jugador no se mueve nada (la velocidad se calcula pero nunca se aplica).
 - **`_apply_gravity`**: al saltar sube y nunca baja; flota.
 - **`is_on_floor()` en `_try_jump`**: se puede saltar en el aire infinitas veces.
 - **`transform.basis *` en `_apply_movement`**: W va siempre hacia el mismo lado del mundo, aunque gires la cámara.
+- **El `* delta` del stick**: la cámara gira muchísimo más rápido y la velocidad depende de los FPS.
 - **El `clampf` de la cámara**: se puede girar la cámara hasta dar la vuelta completa y ver al revés.
 - **`stats` vacío en el Inspector** (sin `.tres`): error "Invalid access to property ... on a null instance" al iniciar.
 - **`_can_stand_up()`**: al soltar Ctrl bajo un techo, el jugador se levanta dentro del techo y queda atascado o sale disparado.
