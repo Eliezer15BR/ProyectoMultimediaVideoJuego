@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## Jugador (Eliseo): caminar y correr.
+## Jugador (Eliseo): caminar, correr y saltar.
 ## Los valores vienen de "stats" (data/player/player_stats.tres).
 
 @export var stats: PlayerStats
@@ -11,6 +11,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
+	_try_jump()
 	_apply_movement()
 	move_and_slide()
 
@@ -19,6 +20,12 @@ func _physics_process(delta: float) -> void:
 func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+
+## Salta solo si está en el suelo (no hay doble salto).
+func _try_jump() -> void:
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = stats.jump_velocity
 
 
 ## Lee WASD y mueve al jugador hacia donde mira su cuerpo.
