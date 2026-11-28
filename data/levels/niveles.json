@@ -1,0 +1,1415 @@
+{
+ "version": "0.1",
+ "unidades": "metros",
+ "ejes": "Godot 4: X derecha, Y arriba, Z hacia atras. Avanzar en el nivel = Z negativo. Origen (0,0,0) = punto de inicio del jugador. Todas las pos son [x,y,z] con y=0 (suelo), el agente ajusta la altura al terreno.",
+ "tipos_enemigo": [
+  "palo",
+  "armado",
+  "guardia",
+  "mono",
+  "leojobs",
+  "chuchus"
+ ],
+ "niveles": [
+  {
+   "id": "nivel1",
+   "nombre": "Infiltracion en el Chapare",
+   "limites": {
+    "x": [
+     -45,
+     45
+    ],
+    "z": [
+     20,
+     -360
+    ],
+    "nota": "muros invisibles y colinas pequenas en los costados"
+   },
+   "inicio": [
+    0,
+    0,
+    0
+   ],
+   "camino_tierra": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -60
+    ],
+    [
+     10,
+     0,
+     -110
+    ],
+    [
+     15,
+     0,
+     -160
+    ],
+    [
+     0,
+     0,
+     -210
+    ],
+    [
+     -10,
+     0,
+     -260
+    ],
+    [
+     0,
+     0,
+     -310
+    ],
+    [
+     0,
+     0,
+     -350
+    ]
+   ],
+   "ancho_camino": 8,
+   "zonas": [
+    {
+     "id": "N1_Z1",
+     "nombre": "Campos de entrada",
+     "centro": [
+      0,
+      0,
+      -50
+     ],
+     "tam": [
+      90,
+      100
+     ],
+     "desc": "Pasto abierto y arboles a los costados. Zona de aprendizaje: pocos enemigos y mucha cobertura."
+    },
+    {
+     "id": "N1_Z2",
+     "nombre": "Campamento",
+     "centro": [
+      0,
+      0,
+      -150
+     ],
+     "tam": [
+      90,
+      100
+     ],
+     "desc": "Tiendas de campana y fuertes de madera. Primer combate con armados detras de coberturas."
+    },
+    {
+     "id": "N1_Z3",
+     "nombre": "Pueblo",
+     "centro": [
+      0,
+      0,
+      -245
+     ],
+     "tam": [
+      90,
+      90
+     ],
+     "desc": "Casas de madera y calles estrechas. Mas armados, tiroteo a distancia media."
+    },
+    {
+     "id": "N1_Z4",
+     "nombre": "Puerta de la hacienda",
+     "centro": [
+      0,
+      0,
+      -320
+     ],
+     "tam": [
+      70,
+      60
+     ],
+     "desc": "Explanada frente a la puerta. Aqui aparece Leojobs."
+    }
+   ],
+   "enemigos": [
+    {
+     "id": "N1_E01",
+     "tipo": "palo",
+     "zona": "N1_Z1",
+     "pos": [
+      -12,
+      0,
+      -30
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E02",
+     "tipo": "palo",
+     "zona": "N1_Z1",
+     "pos": [
+      14,
+      0,
+      -45
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E03",
+     "tipo": "palo",
+     "zona": "N1_Z1",
+     "pos": [
+      -8,
+      0,
+      -75
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E04",
+     "tipo": "armado",
+     "zona": "N1_Z1",
+     "pos": [
+      12,
+      0,
+      -90
+     ],
+     "comportamiento": "guardia en el sitio, usa cobertura"
+    },
+    {
+     "id": "N1_E05",
+     "tipo": "palo",
+     "zona": "N1_Z2",
+     "pos": [
+      -20,
+      0,
+      -125
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E06",
+     "tipo": "palo",
+     "zona": "N1_Z2",
+     "pos": [
+      24,
+      0,
+      -140
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E07",
+     "tipo": "armado",
+     "zona": "N1_Z2",
+     "pos": [
+      -14,
+      0,
+      -155
+     ],
+     "comportamiento": "guardia en el sitio, usa cobertura"
+    },
+    {
+     "id": "N1_E08",
+     "tipo": "palo",
+     "zona": "N1_Z2",
+     "pos": [
+      22,
+      0,
+      -175
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E09",
+     "tipo": "armado",
+     "zona": "N1_Z2",
+     "pos": [
+      28,
+      0,
+      -185
+     ],
+     "comportamiento": "guardia en el sitio, usa cobertura"
+    },
+    {
+     "id": "N1_E10",
+     "tipo": "palo",
+     "zona": "N1_Z3",
+     "pos": [
+      -22,
+      0,
+      -222
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E11",
+     "tipo": "palo",
+     "zona": "N1_Z3",
+     "pos": [
+      16,
+      0,
+      -232
+     ],
+     "comportamiento": "patrulla radio 5 m"
+    },
+    {
+     "id": "N1_E12",
+     "tipo": "armado",
+     "zona": "N1_Z3",
+     "pos": [
+      -18,
+      0,
+      -250
+     ],
+     "comportamiento": "guardia en el sitio, usa cobertura"
+    },
+    {
+     "id": "N1_E13",
+     "tipo": "armado",
+     "zona": "N1_Z3",
+     "pos": [
+      20,
+      0,
+      -262
+     ],
+     "comportamiento": "guardia en el sitio, usa cobertura"
+    },
+    {
+     "id": "N1_E14",
+     "tipo": "armado",
+     "zona": "N1_Z3",
+     "pos": [
+      -5,
+      0,
+      -272
+     ],
+     "comportamiento": "guardia en el sitio, usa cobertura"
+    },
+    {
+     "id": "N1_BOSS_LEOJOBS",
+     "tipo": "leojobs",
+     "zona": "N1_Z4",
+     "pos": [
+      0,
+      0,
+      -335
+     ],
+     "comportamiento": "aparece al activar N1_T_LEOJOBS"
+    }
+   ],
+   "botiquines": [
+    {
+     "id": "N1_M01",
+     "zona": "N1_Z1",
+     "pos": [
+      -18,
+      0,
+      -85
+     ]
+    },
+    {
+     "id": "N1_M02",
+     "zona": "N1_Z2",
+     "pos": [
+      -26,
+      0,
+      -183
+     ]
+    },
+    {
+     "id": "N1_M03",
+     "zona": "N1_Z3",
+     "pos": [
+      26,
+      0,
+      -280
+     ]
+    }
+   ],
+   "docmasita_candidatos": [
+    {
+     "id": "N1_D01",
+     "pos": [
+      -38,
+      0,
+      -20
+     ]
+    },
+    {
+     "id": "N1_D02",
+     "pos": [
+      40,
+      0,
+      -120
+     ]
+    },
+    {
+     "id": "N1_D03",
+     "pos": [
+      -40,
+      0,
+      -170
+     ]
+    },
+    {
+     "id": "N1_D04",
+     "pos": [
+      38,
+      0,
+      -235
+     ]
+    },
+    {
+     "id": "N1_D05",
+     "pos": [
+      -34,
+      0,
+      -285
+     ]
+    }
+   ],
+   "coberturas": [
+    {
+     "id": "N1_Z1_C01",
+     "tipo": "roca",
+     "zona": "N1_Z1",
+     "pos": [
+      -14.4,
+      0,
+      -82.1
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z1_C02",
+     "tipo": "madera",
+     "zona": "N1_Z1",
+     "pos": [
+      -35.1,
+      0,
+      -46.7
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z1_C03",
+     "tipo": "caja",
+     "zona": "N1_Z1",
+     "pos": [
+      -36.2,
+      0,
+      -49.3
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z1_C04",
+     "tipo": "caja",
+     "zona": "N1_Z1",
+     "pos": [
+      -5.4,
+      0,
+      -89.6
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z1_C05",
+     "tipo": "caja",
+     "zona": "N1_Z1",
+     "pos": [
+      -6.2,
+      0,
+      -19.9
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z1_C06",
+     "tipo": "caja",
+     "zona": "N1_Z1",
+     "pos": [
+      10.7,
+      0,
+      -42.4
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z1_C07",
+     "tipo": "caja",
+     "zona": "N1_Z1",
+     "pos": [
+      7.0,
+      0,
+      -91.4
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z1_C08",
+     "tipo": "madera",
+     "zona": "N1_Z1",
+     "pos": [
+      4.6,
+      0,
+      -83.7
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z2_C01",
+     "tipo": "roca",
+     "zona": "N1_Z2",
+     "pos": [
+      3.3,
+      0,
+      -143.5
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z2_C02",
+     "tipo": "caja",
+     "zona": "N1_Z2",
+     "pos": [
+      -32.5,
+      0,
+      -143.4
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z2_C03",
+     "tipo": "roca",
+     "zona": "N1_Z2",
+     "pos": [
+      -33.0,
+      0,
+      -130.5
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z2_C04",
+     "tipo": "madera",
+     "zona": "N1_Z2",
+     "pos": [
+      2.6,
+      0,
+      -124.5
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z2_C05",
+     "tipo": "caja",
+     "zona": "N1_Z2",
+     "pos": [
+      34.7,
+      0,
+      -162.7
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z2_C06",
+     "tipo": "roca",
+     "zona": "N1_Z2",
+     "pos": [
+      16.3,
+      0,
+      -173.5
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z2_C07",
+     "tipo": "roca",
+     "zona": "N1_Z2",
+     "pos": [
+      2.1,
+      0,
+      -115.5
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N1_Z2_C08",
+     "tipo": "caja",
+     "zona": "N1_Z2",
+     "pos": [
+      -17.4,
+      0,
+      -105.8
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z2_C09",
+     "tipo": "caja",
+     "zona": "N1_Z2",
+     "pos": [
+      -6.7,
+      0,
+      -126.3
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N1_Z2_C10",
+     "tipo": "caja",
+     "zona": "N1_Z2",
+     "pos": [
+      -6.4,
+      0,
+      -107.5
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z3_C01",
+     "tipo": "roca",
+     "zona": "N1_Z3",
+     "pos": [
+      -15.3,
+      0,
+      -229.0
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N1_Z3_C02",
+     "tipo": "caja",
+     "zona": "N1_Z3",
+     "pos": [
+      6.6,
+      0,
+      -248.6
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z3_C03",
+     "tipo": "caja",
+     "zona": "N1_Z3",
+     "pos": [
+      -2.1,
+      0,
+      -231.5
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z3_C04",
+     "tipo": "madera",
+     "zona": "N1_Z3",
+     "pos": [
+      12.1,
+      0,
+      -204.6
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z3_C05",
+     "tipo": "madera",
+     "zona": "N1_Z3",
+     "pos": [
+      17.8,
+      0,
+      -213.3
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z3_C06",
+     "tipo": "roca",
+     "zona": "N1_Z3",
+     "pos": [
+      36.1,
+      0,
+      -256.9
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z3_C07",
+     "tipo": "madera",
+     "zona": "N1_Z3",
+     "pos": [
+      -0.5,
+      0,
+      -268.1
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z3_C08",
+     "tipo": "madera",
+     "zona": "N1_Z3",
+     "pos": [
+      19.5,
+      0,
+      -253.4
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N1_Z3_C09",
+     "tipo": "madera",
+     "zona": "N1_Z3",
+     "pos": [
+      -27.4,
+      0,
+      -253.1
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z3_C10",
+     "tipo": "madera",
+     "zona": "N1_Z3",
+     "pos": [
+      26.2,
+      0,
+      -215.2
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N1_Z4_C01",
+     "tipo": "madera",
+     "zona": "N1_Z4",
+     "pos": [
+      30.2,
+      0,
+      -310.5
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z4_C02",
+     "tipo": "caja",
+     "zona": "N1_Z4",
+     "pos": [
+      -21.6,
+      0,
+      -336.8
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 15
+    },
+    {
+     "id": "N1_Z4_C03",
+     "tipo": "caja",
+     "zona": "N1_Z4",
+     "pos": [
+      -30.3,
+      0,
+      -302.8
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z4_C04",
+     "tipo": "roca",
+     "zona": "N1_Z4",
+     "pos": [
+      -13.5,
+      0,
+      -338.4
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 30
+    },
+    {
+     "id": "N1_Z4_C05",
+     "tipo": "caja",
+     "zona": "N1_Z4",
+     "pos": [
+      6.8,
+      0,
+      -329.4
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N1_Z4_C06",
+     "tipo": "roca",
+     "zona": "N1_Z4",
+     "pos": [
+      27.9,
+      0,
+      -311.9
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 0
+    }
+   ],
+   "triggers": [
+    {
+     "id": "N1_T_START",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "tam": [
+      8,
+      3,
+      2
+     ],
+     "efecto": "inicia el nivel, jugador con vida 100, chaleco 50, cargador 30, reserva 90"
+    },
+    {
+     "id": "N1_T_LEOJOBS",
+     "pos": [
+      0,
+      0,
+      -318
+     ],
+     "tam": [
+      70,
+      4,
+      3
+     ],
+     "efecto": "al cruzarlo aparece Leojobs en N1_BOSS_LEOJOBS y comienza la pelea"
+    },
+    {
+     "id": "N1_T_FIN",
+     "pos": [
+      0,
+      0,
+      -350
+     ],
+     "tam": [
+      10,
+      4,
+      3
+     ],
+     "efecto": "puerta de la hacienda: si Leojobs esta derrotado, carga el Nivel 2 (cinematica 2)"
+    }
+   ]
+  },
+  {
+   "id": "nivel2",
+   "nombre": "La hacienda de ChuChus",
+   "limites": {
+    "x": [
+     -35,
+     35
+    ],
+    "z": [
+     35,
+     -35
+    ],
+    "nota": "muro invisible alrededor de la arena"
+   },
+   "inicio": [
+    0,
+    0,
+    32
+   ],
+   "zonas": [
+    {
+     "id": "N2_Z1",
+     "nombre": "Arena de la hacienda",
+     "centro": [
+      0,
+      0,
+      0
+     ],
+     "tam": [
+      70,
+      70
+     ],
+     "desc": "Patio plano con pasto, arboles a los costados; helicoptero y cajas de planta al fondo."
+    }
+   ],
+   "enemigos": [
+    {
+     "id": "N2_BOSS_CHUCHUS",
+     "tipo": "chuchus",
+     "zona": "N2_Z1",
+     "pos": [
+      0,
+      0,
+      -12
+     ],
+     "comportamiento": "ver GDD 6.2, fases 1 a 3"
+    }
+   ],
+   "refuerzos_fase2": [
+    {
+     "id": "N2_R01",
+     "tipo": "guardia",
+     "zona": "N2_Z1",
+     "pos": [
+      -28,
+      0,
+      -26
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R02",
+     "tipo": "guardia",
+     "zona": "N2_Z1",
+     "pos": [
+      28,
+      0,
+      -26
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R03",
+     "tipo": "guardia",
+     "zona": "N2_Z1",
+     "pos": [
+      -30,
+      0,
+      -4
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R04",
+     "tipo": "guardia",
+     "zona": "N2_Z1",
+     "pos": [
+      30,
+      0,
+      -4
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R05",
+     "tipo": "mono",
+     "zona": "N2_Z1",
+     "pos": [
+      -30,
+      0,
+      -18
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R06",
+     "tipo": "mono",
+     "zona": "N2_Z1",
+     "pos": [
+      30,
+      0,
+      -18
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R07",
+     "tipo": "mono",
+     "zona": "N2_Z1",
+     "pos": [
+      -12,
+      0,
+      -30
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    },
+    {
+     "id": "N2_R08",
+     "tipo": "mono",
+     "zona": "N2_Z1",
+     "pos": [
+      12,
+      0,
+      -30
+     ],
+     "comportamiento": "aparece al pasar ChuChus a la fase 2 (500 de vida)"
+    }
+   ],
+   "decorado": [
+    {
+     "id": "N2_HELI",
+     "tipo": "helicoptero",
+     "pos": [
+      0,
+      0,
+      -31
+     ],
+     "tam": [
+      10,
+      4,
+      10
+     ],
+     "nota": "solo decorado, sin colision con el jugador mas alla de un cubo"
+    },
+    {
+     "id": "N2_PLANTA_1",
+     "tipo": "cajas_planta",
+     "pos": [
+      -18,
+      0,
+      -31
+     ],
+     "tam": [
+      5,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "N2_PLANTA_2",
+     "tipo": "cajas_planta",
+     "pos": [
+      18,
+      0,
+      -31
+     ],
+     "tam": [
+      5,
+      2,
+      3
+     ]
+    }
+   ],
+   "botiquines": [
+    {
+     "id": "N2_M01",
+     "zona": "N2_Z1",
+     "pos": [
+      -31,
+      0,
+      10
+     ]
+    },
+    {
+     "id": "N2_M02",
+     "zona": "N2_Z1",
+     "pos": [
+      31,
+      0,
+      10
+     ]
+    },
+    {
+     "id": "N2_M03",
+     "zona": "N2_Z1",
+     "pos": [
+      0,
+      0,
+      30
+     ]
+    }
+   ],
+   "coberturas": [
+    {
+     "id": "N2_C01",
+     "tipo": "caja",
+     "zona": "N2_Z1",
+     "pos": [
+      -22,
+      0,
+      18
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N2_C02",
+     "tipo": "madera",
+     "zona": "N2_Z1",
+     "pos": [
+      -10,
+      0,
+      12
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 20
+    },
+    {
+     "id": "N2_C03",
+     "tipo": "roca",
+     "zona": "N2_Z1",
+     "pos": [
+      10,
+      0,
+      12
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N2_C04",
+     "tipo": "caja",
+     "zona": "N2_Z1",
+     "pos": [
+      22,
+      0,
+      18
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N2_C05",
+     "tipo": "madera",
+     "zona": "N2_Z1",
+     "pos": [
+      -24,
+      0,
+      2
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N2_C06",
+     "tipo": "roca",
+     "zona": "N2_Z1",
+     "pos": [
+      -8,
+      0,
+      -2
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 20
+    },
+    {
+     "id": "N2_C07",
+     "tipo": "caja",
+     "zona": "N2_Z1",
+     "pos": [
+      8,
+      0,
+      -2
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N2_C08",
+     "tipo": "madera",
+     "zona": "N2_Z1",
+     "pos": [
+      24,
+      0,
+      2
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 90
+    },
+    {
+     "id": "N2_C09",
+     "tipo": "roca",
+     "zona": "N2_Z1",
+     "pos": [
+      -16,
+      0,
+      -14
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 0
+    },
+    {
+     "id": "N2_C10",
+     "tipo": "caja",
+     "zona": "N2_Z1",
+     "pos": [
+      16,
+      0,
+      -14
+     ],
+     "tam": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "rot_y": 20
+    },
+    {
+     "id": "N2_C11",
+     "tipo": "madera",
+     "zona": "N2_Z1",
+     "pos": [
+      0,
+      0,
+      6
+     ],
+     "tam": [
+      3,
+      1.2,
+      0.6
+     ],
+     "rot_y": 45
+    },
+    {
+     "id": "N2_C12",
+     "tipo": "roca",
+     "zona": "N2_Z1",
+     "pos": [
+      0,
+      0,
+      22
+     ],
+     "tam": [
+      2.2,
+      1.4,
+      2.0
+     ],
+     "rot_y": 90
+    }
+   ],
+   "triggers": [
+    {
+     "id": "N2_T_START",
+     "pos": [
+      0,
+      0,
+      32
+     ],
+     "tam": [
+      10,
+      3,
+      2
+     ],
+     "efecto": "inicia el nivel: vida 100, chaleco 50, cargador 30, reserva 90"
+    },
+    {
+     "id": "N2_T_FASE2",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "tam": [
+      0,
+      0,
+      0
+     ],
+     "efecto": "evento: ChuChus llega a 500 de vida -> aparecen N2_R01..N2_R08, ChuChus invulnerable mientras haya refuerzos vivos"
+    },
+    {
+     "id": "N2_T_FIN",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "tam": [
+      0,
+      0,
+      0
+     ],
+     "efecto": "evento: ChuChus llega a 0 de vida -> cinematica 3 y creditos"
+    }
+   ]
+  }
+ ]
+}

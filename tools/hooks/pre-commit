@@ -1,0 +1,24 @@
+#!/bin/sh
+# Revisa el estilo de los scripts .gd que vas a subir en el commit.
+# Se activa con: sh tools/setup.sh
+
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.gd$')
+[ -z "$files" ] && exit 0
+
+if ! command -v gdlint >/dev/null 2>&1 || ! command -v gdformat >/dev/null 2>&1; then
+	echo "AVISO: gdtoolkit no esta instalado, no se reviso el estilo."
+	echo "Instalalo con: pip install \"gdtoolkit==4.*\""
+	exit 0
+fi
+
+status=0
+gdformat --check $files || status=1
+gdlint $files || status=1
+
+if [ $status -ne 0 ]; then
+	echo ""
+	echo "El commit se cancelo por errores de estilo."
+	echo "Para formatear automaticamente: gdformat $files"
+	exit 1
+fi
+exit 0

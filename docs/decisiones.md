@@ -1,0 +1,44 @@
+# Decisiones de diseño y valores de balance
+
+Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una **propuesta inicial**: se ajustan al probar. Cuando cambies uno, cámbialo en el archivo `.tres` y anótalo aquí.
+
+## Equipo y personajes
+- Personajes: **Eliseo** (protagonista, único jugable), **General ChuChus** (jefe final), **Leojobs** (minijefe del Nivel 1), **Docmasita** (estatua coleccionable que da inmunidad temporal).
+
+## Jugador (Eliseo)
+- Cámara en tercera persona. Arma: fusil + cuerpo a cuerpo. Munición limitada.
+- Vida (botiquines) + chaleco (los escudos lo recargan). El chaleco absorbe el daño antes que la vida.
+- Sin sigilo. Cajas, maderas y rocas sirven de cobertura.
+- Al morir: Game Over con dos opciones, reiniciar nivel o reiniciar juego. No hay guardado.
+
+## Valores de balance iniciales
+- **Jugador:** vida 100, chaleco 100 máx (empieza en 50). Velocidad: caminar 3, correr 6, agachado 1,5 m/s. Salto: impulso 5 m/s (unos 1,2 m). Docmasita: 10 s de inmunidad.
+- **Fusil:** 25 de daño, 6 disparos/s (automático), cargador 30, reserva inicial 90 (máx 180), recarga 2 s, alcance 60 m, disparo instantáneo con raycast.
+- **Cuerpo a cuerpo:** 20 de daño, 1 golpe cada 0,6 s, alcance 1,8 m.
+- **Enemigos comunes:** 60 de vida, detección 20 m (la pierden a 30 m).
+  - Hombre con palo: 15 de daño, alcance 1,6 m, velocidad 2 / 4,5 m/s (patrulla / persecución), 1 golpe por segundo.
+  - Armado: 10 por bala, alcance 25 m, 1 bala cada 1,2 s, bala a 40 m/s, velocidad 2 / 3,5 m/s. Se queda en su sitio y usa cobertura (Nivel 1).
+  - Guardia: mismos valores que el armado, pero es un tipo distinto: refuerzo de élite que aparece en la fase 2 de ChuChus (Nivel 2).
+  - Mono: 12 por corte, alcance 1,4 m, 1 corte cada 0,8 s, velocidad 3 / 5,5 m/s.
+- **Leojobs:** 500 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m.
+- **ChuChus:** 1000 de vida, 4,5 m/s. Cuerpo a cuerpo 30 cada 1,2 s (alcance 2 m). Lanza un objeto cada 3 s a 20 m: molotov 35, caja 20, lata 10. Fase 2 a 500 de vida: aparecen 4 guardias y 4 monos y es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño (5,4 m/s y 36 de daño).
+- **Objetos:** balas 40% de probabilidad por enemigo (+15 a la reserva). Escudo 25% (+25 de chaleco). Botiquín: 3 por nivel, fijos (+40 de vida). Docmasita: 1 en el Nivel 1, en un punto al azar.
+- **Cada nivel empieza con:** vida 100, chaleco 50, cargador 30, reserva 90.
+- **Enemigos por nivel:** Nivel 1 unos 14 (8 con palo, 6 armados) más Leojobs. Nivel 2: ChuChus y refuerzos de la fase 2.
+
+## Enemigos
+- Mismos atributos base; cambia el arma. Excepción propuesta: los monos son más rápidos.
+- `armado` y `guardia` son tipos distintos en `niveles.json`: comparten estadísticas, pero el armado es enemigo del Nivel 1 y el guardia es refuerzo del Nivel 2.
+- Objetos de ChuChus, de más a menos daño: molotov, cajas, latas.
+
+## Niveles
+- Unos 4 minutos por nivel, más 1 a 2 minutos de pelea con jefe.
+- **Nivel 1:** llegar a la puerta de la hacienda y derrotar a Leojobs, que aparece frente a la puerta.
+- **Nivel 2:** arena de la hacienda, pelea en 3 fases contra ChuChus.
+- Mapa y coordenadas exactas: `docs/niveles.md` y `data/levels/niveles.json`.
+
+## Presentación
+- Pantallas: menú, ayuda, créditos, pausa, game over, victoria y transición entre niveles.
+- HUD: vida, chaleco, munición, arma actual, Docmasita y barra del jefe.
+- Cinemáticas (3): imágenes, texto y voz del narrador. Guion pendiente.
+- Música y audio: pendiente. Assets: por ahora placeholders.
