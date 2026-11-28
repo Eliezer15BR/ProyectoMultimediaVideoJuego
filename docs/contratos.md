@@ -1,0 +1,71 @@
+# Contratos entre features
+ 
+Reglas que **todas las features respetan** para poder trabajar en paralelo sin leer el código de las demás. Si necesitas cambiar un contrato, avisa a todo el equipo y actualiza este archivo en el mismo PR.
+ 
+## 1. Daño: `HealthComponent`
+Cualquier cosa que reciba daño (jugador, enemigos, jefes) tiene un **nodo hijo llamado exactamente `HealthComponent`** (script `core/health_component.gd`, dueño: Edwin).
+ 
+**Nota:** `armor` es el chaleco (en el código se usa `armor`, en el juego y el GDD se llama "chaleco").
+ 
+Propiedades (`@export`): `max_health: int`, `max_armor: int` (0 si no usa chaleco), `invulnerable: bool`.
+Estado: `health: int`, `armor: int`.
+ 
+Métodos:
+- `take_damage(amount: int) -> void`: si es invulnerable no hace nada. Si hay chaleco, absorbe primero el daño y el resto pasa a la vida. Si la vida llega a 0, emite `died` una sola vez.
+- `heal(amount: int) -> void`: suma vida sin pasar de `max_health`.
+- `add_armor(amount: int) -> void`: suma chaleco sin pasar de `max_armor`.
+- `is_dead() -> bool`
+- `reset() -> void`: vuelve a los valores iniciales.
+Señales: `health_changed(current: int, maximum: int)`, `armor_changed(current: int, maximum: int)`, `died`.
+ 
+**Cómo hacer daño** (lo usan el fusil, los golpes, las balas y los objetos lanzados):
+```gdscript
+var health: Node = body.get_node_or_null("HealthComponent")
+if health != null:
+	health.take_damage(amount)
+```
+Nadie accede a la vida de otro de otra forma.
+ 
+## 2. Grupos
+- El jugador está en el grupo `player`. Solo hay uno.
+- Todos los enemigos y jefes están en el grupo `enemies`.
+- Para encontrar al jugador: `get_tree().get_first_node_in_group("player")`.
+## 3. Señales globales (`Events`, en `core/events.gd`)
+Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_died`, `enemy_died(enemy: Node)`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+- El **jugador** emite `player_*` cuando cambia su estado (el HUD solo escucha).
+- Todo enemigo y jefe emite `enemy_died(self)` al morir, **antes** de borrarse (para que otros lean `enemy.global_position`).
+- Los **objetos recogibles** (Eliseo) escuchan `enemy_died` para soltar balas o escudos. Leonel y Edwin no necesitan conocer ese código.
+- Los jefes emiten `boss_health_changed` y `boss_phase_changed`.
+- Agregar una señal nueva a `Events`: solo añadiendo líneas al final, en un PR pequeño y avisado.
+## 4. Escenas de enemigos (para que los niveles los coloquen)
+Cada tipo usa una de estas rutas fijas (`armado` y `guardia` comparten escena). Los niveles solo usan estas rutas:
+ 
+| Tipo (`tipo` en el JSON) | Escena | Dueño |
+|---|---|---|
+| `palo` | `res://features/enemies/club/club.tscn` | Leonel |
+| `armado` | `res://features/enemies/armed/armed.tscn` | Leonel |
+| `guardia` | `res://features/enemies/armed/armed.tscn` (misma escena que `armado`) | Leonel |
+| `mono` | `res://features/enemies/monkey/monkey.tscn` | Leonel |
+| `leojobs` | `res://features/enemies/leojobs/leojobs.tscn` | Leonel |
+| `chuchus` | `res://features/enemies/chuchus/chuchus.tscn` | Edwin |
+ 
+**Valores de cada tipo:** cada escena de enemigo tiene `@export var stats: Resource` y cada tipo tiene su propio `.tres`: `palo` → `data/enemies/club.tres`, `armado` → `data/enemies/armed.tres`, `guardia` → `data/enemies/guard.tres`, `mono` → `data/enemies/monkey.tres`, `leojobs` → `data/enemies/leojobs.tres`, `chuchus` → `data/bosses/chuchus.tres`. Cuando un nivel coloca un enemigo, instancia la escena del tipo y le asigna el `.tres` de ese tipo. Así `armado` y `guardia` comparten escena y código pero se pueden ajustar por separado (hoy tienen los mismos valores).
+ 
+La escena raíz de cada enemigo es un `CharacterBody3D` con hijos `HealthComponent`, `Visual` (el placeholder) y `CollisionShape3D`. Se coloca con `global_position` donde esté su `Marker3D`.
+ 
+## 5. Constructor de niveles
+`features/levels/level_builder.gd` (dueño: Edwin) lee `data/levels/niveles.json` para un nivel y genera: suelo y zonas, coberturas, `Marker3D` por cada spawn con su ID como nombre y disparadores. Lo usan el Nivel 1 (Leonel) y el Nivel 2 (Edwin).
+- Las escenas de nivel son `features/levels/nivel1.tscn` y `nivel2.tscn` (ya referenciadas en `core/game.gd`).
+- Cuando una escena de nivel ya está generada, **la escena manda** sobre el JSON.
+## 6. Valores de balance
+Siempre en archivos `.tres` por feature: `data/weapons/`, `data/enemies/`, `data/bosses/`, `data/pickups/`. Los valores salen de `docs/decisiones.md`. Cada dueño define su propia clase de recurso dentro de su carpeta de feature.
+ 
+## 7. Controles y capas
+- Solo acciones del Input Map de `docs/controles.md`.
+- Capas y máscaras de colisión de `docs/capas_colision.md`.
+## 8. Cosas de otro dueño que nadie toca
+Cada carpeta de `features/` y de `data/` es del dueño indicado en `docs/reparto.md`, **salvo dos carpetas compartidas donde la división es por archivo**:
+- `features/levels/`: `level_builder.gd` y `nivel2*` son de Edwin; `nivel1*` es de Leonel.
+- `data/levels/niveles.json`: es la semilla de ambos niveles. Leonel solo edita las entradas `N1_*` y Edwin solo las `N2_*`; la estructura del archivo la define Edwin. Una vez generada una escena de nivel, la escena manda.
+Si necesitas algo de un archivo de otro dueño, pídelo o abre un PR pequeño y avisa.
+ 
