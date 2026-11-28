@@ -3,11 +3,11 @@
 Para quien hace los assets. **No hace falta programar ni hacer el examen.** Tampoco se trabaja directo en `main`.
 
 ## Entregar assets
-1. Crea una rama desde `main` actualizado: `<dueño>/<lote>`, por ejemplo `docmasita/models-enemies`.
+1. Crea una rama desde `main` actualizado: `<dueño>/<lote>`, por ejemplo `joel/models-enemies`.
    ```
    git switch main
    git pull
-   git switch -c docmasita/models-enemies
+   git switch -c joel/models-enemies
    ```
    (Con GitHub Desktop: "New branch" desde `main`. Desde la web: "Add file > Upload files" y elegir "Create a new branch".)
 2. Pon los archivos en `assets/` siguiendo `docs/assets_contrato.md`: modelos `.glb` en `assets/models/`, texturas en `assets/textures/`, audio en `assets/audio/`. Nombres en inglés y minúsculas.

@@ -3,7 +3,7 @@
 Una **feature** es una pieza pequeña y completa del juego (por ejemplo: "movimiento del jugador", "disparo con fusil", "enemigo con palo"). Cada feature tiene su rama, su explicación y su examen.
 
 ## Ramas
-- Nombre: `<dueño>/<feature>`, todo en minúsculas y con guiones. Ejemplos: `eliseo/movement`, `chuchus/phase-two`, `leojobs/enemy-club`.
+- Nombre: `<dueño>/<feature>`, donde `<dueño>` es tu nombre de pila (`eliseo`, `leonel`, `edwin`, `joel`), todo en minúsculas y con guiones. Ejemplos: `eliseo/movement`, `edwin/phase-two`, `leonel/enemy-club`.
 - Siempre salen de `main` actualizado y se borran al unirse.
 - Nunca se trabaja directo en `main`.
 

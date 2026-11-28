@@ -14,9 +14,11 @@ En la defensa oral el equipo tendrá que **modificar el proyecto sin IA**. Por e
 ## Lee esto antes de programar
 1. `docs/decisiones.md`: decisiones de diseño y valores de balance iniciales.
 2. `docs/niveles.md` y `data/levels/niveles.json`: mapa de niveles con coordenadas.
-3. `docs/flujo/feature.md`: el flujo de trabajo por feature.
-4. `docs/capas_colision.md`, `docs/controles.md` y `docs/assets_contrato.md`.
-5. `docs/ARQUITECTURA.md`: qué hay ya construido y en qué archivos.
+3. `docs/reparto.md`: quién es dueño de qué y en qué orden se hace cada feature.
+4. `docs/contratos.md`: cómo se comunican las features entre sí (daño, grupos, señales, escenas).
+5. `docs/flujo/feature.md`: el flujo de trabajo por feature.
+6. `docs/capas_colision.md`, `docs/controles.md` y `docs/assets_contrato.md`.
+7. `docs/ARQUITECTURA.md`: qué hay ya construido y en qué archivos.
 
 ## Estructura de carpetas (por feature)
 ```
