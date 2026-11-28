@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ckpvdc06185d6"]
+
+[ext_resource type="Script" uid="uid://bvjqt7i5uyje8" path="res://core/test/health_component_test.gd" id="1_ylhjv"]
+[ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="2_mpm1h"]
+
+[node name="HealthComponentTest" type="Node" unique_id=629584394]
+script = ExtResource("1_ylhjv")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=114488173]
+script = ExtResource("2_mpm1h")
+max_armor = 100
+start_armor = 50

@@ -3,19 +3,19 @@
 Reglas que **todas las features respetan** para poder trabajar en paralelo sin leer el código de las demás. Si necesitas cambiar un contrato, avisa a todo el equipo y actualiza este archivo en el mismo PR.
  
 ## 1. Daño: `HealthComponent`
-Cualquier cosa que reciba daño (jugador, enemigos, jefes) tiene un **nodo hijo llamado exactamente `HealthComponent`** (script `core/health_component.gd`, dueño: Edwin).
+Cualquier cosa que reciba daño (jugador, enemigos, jefes) tiene un **nodo hijo llamado exactamente `HealthComponent`** (script `core/health_component.gd`, `class_name HealthComponent`, dueño: Eliseo).
  
 **Nota:** `armor` es el chaleco (en el código se usa `armor`, en el juego y el GDD se llama "chaleco").
  
-Propiedades (`@export`): `max_health: int`, `max_armor: int` (0 si no usa chaleco), `invulnerable: bool`.
+Propiedades (`@export`): `max_health: int`, `max_armor: int` (0 si no usa chaleco), `start_armor: int` (chaleco al empezar; el jugador 50), `invulnerable: bool`.
 Estado: `health: int`, `armor: int`.
  
 Métodos:
 - `take_damage(amount: int) -> void`: si es invulnerable no hace nada. Si hay chaleco, absorbe primero el daño y el resto pasa a la vida. Si la vida llega a 0, emite `died` una sola vez.
-- `heal(amount: int) -> void`: suma vida sin pasar de `max_health`.
+- `heal(amount: int) -> void`: suma vida sin pasar de `max_health`. No revive a un muerto.
 - `add_armor(amount: int) -> void`: suma chaleco sin pasar de `max_armor`.
 - `is_dead() -> bool`
-- `reset() -> void`: vuelve a los valores iniciales.
+- `reset() -> void`: vuelve a los valores iniciales (`health = max_health`, `armor = start_armor`). Se llama solo en `_ready()`.
 Señales: `health_changed(current: int, maximum: int)`, `armor_changed(current: int, maximum: int)`, `died`.
  
 **Cómo hacer daño** (lo usan el fusil, los golpes, las balas y los objetos lanzados):

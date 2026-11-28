@@ -5,9 +5,9 @@
 ## Dueños y terrenos
 | Dueño | Personaje | Terreno | Carpetas |
 |---|---|---|---|
-| Eliseo | Protagonista | Jugador, armas, objetos | `features/player`, `features/weapons`, `features/pickups`, `data/player`, `data/weapons`, `data/pickups` |
+| Eliseo | Protagonista | Jugador, armas, objetos, HealthComponent | `core/health_component.gd`, `features/player`, `features/weapons`, `features/pickups`, `data/player`, `data/weapons`, `data/pickups` |
 | Leonel | Leojobs | Enemigos comunes, Leojobs, Nivel 1 | `features/enemies/{club,armed,monkey,leojobs}`, `data/enemies`, `features/levels/nivel1*` |
-| Edwin | ChuChus | Jefe final, Nivel 2, constructor de niveles, interfaz | `features/enemies/chuchus`, `data/bosses`, `features/levels/{level_builder,nivel2*}`, `features/ui`, `core/health_component.gd`, `core/game.gd` |
+| Edwin | ChuChus | Jefe final, Nivel 2, constructor de niveles, interfaz | `features/enemies/chuchus`, `data/bosses`, `features/levels/{level_builder,nivel2*}`, `features/ui`, `core/game.gd` |
 | Joel | Docmasita | Assets (no programa) | `assets/` |
 
 **Carpetas compartidas, división por archivo:** en `features/levels/` y `data/levels/` el dueño es por archivo, no por carpeta. Edwin: `level_builder.gd`, `nivel2*` y la estructura de `niveles.json`. Leonel: `nivel1*` y las entradas `N1_*` de `niveles.json`. Detalle en `docs/contratos.md` sección 8.
@@ -17,7 +17,7 @@ Prioridad: **M** = imprescindible (sin esto no hay juego), **S** = importante, *
 
 | # | Dueño | Feature (rama `<dueño>/<nombre>`) | Prio | Depende de | Día |
 |---|---|---|---|---|---|
-| 1 | Edwin | `health-component` (`core/health_component.gd`) | M | nada | 1 |
+| 1 | Eliseo (antes Edwin) | `health-component` (`core/health_component.gd`) | M | nada | 1 |
 | 2 | Eliseo | `input-map` | M | nada | 1 |
 | 3 | Eliseo | `movement` (caminar, correr, saltar, cámara; agacharse al final) | M | 2 | 1 a 2 |
 | 4 | Leonel | `enemy-club` (base de enemigo + hombre con palo) | M | 1 | 1 a 2 |
@@ -48,7 +48,7 @@ Sin depender de código. En orden:
 4. Modelos `.glb` según el contrato, empezando por jugador, enemigo común y ChuChus. Flujo: `docs/flujo/assets.md`.
 
 ## Puntos de integración
-- **Cuello de botella 1:** `health-component` (Edwin) y `input-map` (Eliseo) el Día 1, lo antes posible. Con PR pequeño y revisión rápida, porque los demás dependen.
+- **Cuello de botella 1:** `health-component` e `input-map` (Eliseo) el Día 1, lo antes posible. Con PR pequeño y revisión rápida, porque los demás dependen.
 - **Cuello de botella 2:** `level-builder` (Edwin) el Día 2 por la mañana, para que Leonel arme el Nivel 1.
 - **Cierre de cada día:** todos hacen `git pull` de `main` y juegan el estado actual 10 minutos. Los errores se anotan como Issues.
 

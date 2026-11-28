@@ -4,8 +4,8 @@ Cada bloque es un Issue con la plantilla de feature. Orden y prioridades en `doc
  
 ## Feature 1: HealthComponent
  
-**Dueño:** Edwin  
-**Rama:** `edwin/health-component`
+**Dueño:** Eliseo (antes Edwin)  
+**Rama:** `eliseo/health-component`
  
 **Qué hace:** Componente reutilizable de vida y chaleco. Lo usan jugador, enemigos y jefes. Cumple la API de `docs/contratos.md` (sección 1).
  
