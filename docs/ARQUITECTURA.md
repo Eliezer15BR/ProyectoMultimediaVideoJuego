@@ -5,6 +5,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 ## Estado actual
 - `core/events.gd` (autoload `Events`): bus de señales globales.
 - `core/game.gd` (autoload `Game`): nivel actual, cambiar y reiniciar nivel.
+- `core/health_component.gd` (`class_name HealthComponent`): vida y chaleco de cualquier entidad (contrato en `docs/contratos.md` sección 1).
 - `project.godot`: autoloads, capas de colisión con nombre.
 
 ## Features
@@ -12,6 +13,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 |---|---|---|---|---|
 | (ejemplo) Movimiento del jugador | eliseo | `features/player/` | `player.tscn`, `player.gd` | pendiente |
 | Input Map (14 acciones, teclado y mando) | eliseo | `project.godot` | sección `[input]` | hecho |
+| HealthComponent (vida, chaleco, muerte; lo usan todos) | eliseo | `core/` | `health_component.gd`, `test/health_component_test.tscn` | hecho |
 | Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
@@ -21,6 +23,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 |---|---|---|
 | (ejemplo) Daño del fusil | `data/weapons/rifle.tres` | campo `damage` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
+| Vida o chaleco de una entidad | su escena, nodo `HealthComponent` | Inspector (`max_health`, `max_armor`, `start_armor`) |
+| Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |
 | Distancia de la cámara | `features/player/player.tscn` | nodo `SpringArm3D`, `Spring Length` |
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
 
