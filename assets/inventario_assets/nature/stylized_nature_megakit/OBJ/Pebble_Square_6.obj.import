@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cbpuw1l53x8v0"
+path="res://.godot/imported/Pebble_Square_6.obj-f30d2cca54a5310d2c253b995e3f60fe.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Pebble_Square_6.obj-f30d2cca54a5310d2c253b995e3f60fe.mesh"]
+
+source_file="res://assets/inventario_assets/nature/stylized_nature_megakit/OBJ/Pebble_Square_6.obj"
+dest_files=["res://.godot/imported/Pebble_Square_6.obj-f30d2cca54a5310d2c253b995e3f60fe.mesh", "res://.godot/imported/Pebble_Square_6.obj-f30d2cca54a5310d2c253b995e3f60fe.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
