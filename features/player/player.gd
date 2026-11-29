@@ -5,6 +5,9 @@ extends CharacterBody3D
 @export var stats: PlayerStats
 
 var _is_crouching: bool = false
+## Velocidad que llevaba al dejar el suelo: en el aire no cambia
+## (no se puede empezar a correr ni frenar a caminar en pleno salto).
+var _air_speed: float = 0.0
 ## Arma en la mano (el fusil o el cuerpo a cuerpo).
 var _current_weapon: Node3D
 ## Distancia entre la cabeza y el pivote de la cámara (se calcula al iniciar).
@@ -46,6 +49,25 @@ func _equip(weapon: Node3D) -> void:
 		other.set_process(other == weapon)
 	_current_weapon = weapon
 	Events.player_weapon_changed.emit(weapon.name.to_lower())
+
+
+## Lo llama un objeto recogible. Suma su valor y devuelve true; si ya está
+## al máximo, devuelve false y el objeto se queda en el suelo.
+func collect(item: PickupStats) -> bool:
+	match item.kind:
+		PickupStats.Kind.HEALTH:
+			if _health.health >= _health.max_health:
+				return false
+			_health.heal(item.amount)
+		PickupStats.Kind.ARMOR:
+			if _health.armor >= _health.max_armor:
+				return false
+			_health.add_armor(item.amount)
+		PickupStats.Kind.AMMO:
+			if _rifle.in_reserve >= _rifle.stats.max_reserve:
+				return false
+			_rifle.add_ammo(item.amount)
+	return true
 
 
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
@@ -90,7 +112,10 @@ func _try_jump() -> void:
 func _apply_movement() -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
-	var speed: float = _current_speed()
+	var speed: float = _air_speed
+	if is_on_floor():
+		speed = _current_speed()
+		_air_speed = speed
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 

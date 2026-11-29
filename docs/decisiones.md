@@ -13,7 +13,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 
 ## Valores de balance iniciales
 - **Jugador:** vida 100, chaleco 100 máx (empieza en 50). Velocidad: caminar 3, correr 6, agachado 1,5 m/s. Salto: impulso 5 m/s (unos 1,2 m). Docmasita: 10 s de inmunidad.
-  - Ajustes técnicos (no del GDD, propuestos por el equipo): altura de pie 1,8 m y agachado 1,0 m; sensibilidad del mouse 0,002 rad/píxel; giro con el stick derecho 3 rad/s; mirar de -60° a +40°; cámara a 3 m detrás y 0,5 m al hombro. No se puede saltar agachado.
+  - Ajustes técnicos (no del GDD, propuestos por el equipo): altura de pie 1,8 m y agachado 1,0 m; sensibilidad del mouse 0,002 rad/píxel; giro con el stick derecho 3 rad/s; mirar de -60° a +40°; cámara a 3 m detrás y 0,5 m al hombro. No se puede saltar agachado. En el aire se mantiene la velocidad del despegue (no se empieza a correr en pleno salto).
 - **Fusil:** 25 de daño, 6 disparos/s (automático), cargador 30, reserva inicial 90 (máx 180), recarga 2 s, alcance 60 m, disparo instantáneo con raycast.
   - Apuntar (propuesto por el equipo, no del GDD): mantener `aim` baja el campo de visión de 75° a 50° de forma suave y el jugador camina (3 m/s) mientras apunta. Con el cargador vacío, al intentar disparar recarga solo.
 - **Cuerpo a cuerpo:** 20 de daño, 1 golpe cada 0,6 s, alcance 1,8 m.
@@ -25,6 +25,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 - **Leojobs:** 500 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m.
 - **ChuChus:** 1000 de vida, 4,5 m/s. Cuerpo a cuerpo 30 cada 1,2 s (alcance 2 m). Lanza un objeto cada 3 s a 20 m: molotov 35, caja 20, lata 10. Fase 2 a 500 de vida: aparecen 4 guardias y 4 monos y es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño (5,4 m/s y 36 de daño).
 - **Objetos:** balas 40% de probabilidad por enemigo (+15 a la reserva). Escudo 25% (+25 de chaleco). Botiquín: 3 por nivel, fijos (+40 de vida). Docmasita: 1 en el Nivel 1, en un punto al azar.
+  - Reglas (acordadas por el equipo): cada enemigo suelta **como mucho un objeto** (un solo número al azar: 0-40 % balas, 40-65 % escudo, resto nada). Si el jugador ya tiene el máximo (vida, chaleco o reserva 180), el objeto **no se recoge** y se queda en el suelo. Se recogen con E.
 - **Cada nivel empieza con:** vida 100, chaleco 50, cargador 30, reserva 90.
 - **Enemigos por nivel:** Nivel 1 unos 14 (8 con palo, 6 armados) más Leojobs. Nivel 2: ChuChus y refuerzos de la fase 2.
 
