@@ -5,6 +5,9 @@ extends CharacterBody3D
 @export var stats: PlayerStats
 
 var _is_crouching: bool = false
+## Velocidad que llevaba al dejar el suelo: en el aire no cambia
+## (no se puede empezar a correr ni frenar a caminar en pleno salto).
+var _air_speed: float = 0.0
 ## Arma en la mano (el fusil o el cuerpo a cuerpo).
 var _current_weapon: Node3D
 ## Distancia entre la cabeza y el pivote de la cámara (se calcula al iniciar).
@@ -109,7 +112,10 @@ func _try_jump() -> void:
 func _apply_movement() -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
-	var speed: float = _current_speed()
+	var speed: float = _air_speed
+	if is_on_floor():
+		speed = _current_speed()
+		_air_speed = speed
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 
