@@ -16,6 +16,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | HealthComponent (vida, chaleco, muerte; lo usan todos) | eliseo | `core/` | `health_component.gd`, `test/health_component_test.tscn` | hecho |
 | Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
 | Vida, chaleco y muerte del jugador | eliseo | `features/player/` | `player.gd` (`_setup_health`, `_on_died`), nodo `HealthComponent` en `player.tscn`, `test/damage_pad.gd` | hecho |
+| Base de enemigo y hombre con palo | leonel | `features/enemies/` | `enemy_stats.gd`, `enemy_base.gd`, `club/club.gd`, `club/club.tscn`, `data/enemies/club.tres`, `club/test/club_test.tscn` | en progreso (faltan .tscn en editor) |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -29,6 +30,7 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |
 | Distancia de la cámara | `features/player/player.tscn` | nodo `SpringArm3D`, `Spring Length` |
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
+| Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 
 ## Señales importantes (`Events`)
 `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
