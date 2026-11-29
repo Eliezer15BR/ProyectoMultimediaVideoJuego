@@ -48,6 +48,25 @@ func _equip(weapon: Node3D) -> void:
 	Events.player_weapon_changed.emit(weapon.name.to_lower())
 
 
+## Lo llama un objeto recogible. Suma su valor y devuelve true; si ya está
+## al máximo, devuelve false y el objeto se queda en el suelo.
+func collect(item: PickupStats) -> bool:
+	match item.kind:
+		PickupStats.Kind.HEALTH:
+			if _health.health >= _health.max_health:
+				return false
+			_health.heal(item.amount)
+		PickupStats.Kind.ARMOR:
+			if _health.armor >= _health.max_armor:
+				return false
+			_health.add_armor(item.amount)
+		PickupStats.Kind.AMMO:
+			if _rifle.in_reserve >= _rifle.stats.max_reserve:
+				return false
+			_rifle.add_ammo(item.amount)
+	return true
+
+
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
 ## por Events (el HUD escucha Events, no al jugador).
 func _setup_health() -> void:
