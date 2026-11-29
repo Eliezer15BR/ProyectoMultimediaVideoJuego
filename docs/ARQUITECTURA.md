@@ -15,6 +15,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Input Map (14 acciones, teclado y mando) | eliseo | `project.godot` | sección `[input]` | hecho |
 | HealthComponent (vida, chaleco, muerte; lo usan todos) | eliseo | `core/` | `health_component.gd`, `test/health_component_test.tscn` | hecho |
 | Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
+| Vida, chaleco y muerte del jugador | eliseo | `features/player/` | `player.gd` (`_setup_health`, `_on_died`), nodo `HealthComponent` en `player.tscn`, `test/damage_pad.gd` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -23,6 +24,7 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 |---|---|---|
 | (ejemplo) Daño del fusil | `data/weapons/rifle.tres` | campo `damage` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
+| Vida y chaleco del jugador (100 / 100, empieza en 50) | `data/player/player_stats.tres` | `max_health`, `max_armor`, `start_armor` |
 | Vida o chaleco de una entidad | su escena, nodo `HealthComponent` | Inspector (`max_health`, `max_armor`, `start_armor`) |
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |
 | Distancia de la cámara | `features/player/player.tscn` | nodo `SpringArm3D`, `Spring Length` |
