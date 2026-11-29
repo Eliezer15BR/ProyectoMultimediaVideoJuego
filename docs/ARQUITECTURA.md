@@ -17,6 +17,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
 | Vida, chaleco y muerte del jugador | eliseo | `features/player/` | `player.gd` (`_setup_health`, `_on_died`), nodo `HealthComponent` en `player.tscn`, `test/damage_pad.gd` | hecho |
 | Fusil (disparo, munición, recarga, apuntar) | eliseo | `features/weapons/` | `rifle.tscn`, `rifle.gd`, `rifle_stats.gd`, `bullet_tracer.gd` (efecto), `data/weapons/rifle.tres`; en el jugador: nodo `CameraPivot/Rifle`, zoom en `player_camera.gd`; prueba: `features/player/test/target.gd` | hecho |
+| Cuerpo a cuerpo y cambio de arma (Q) | eliseo | `features/weapons/` | `melee.tscn`, `melee.gd`, `melee_stats.gd`, `data/weapons/melee.tres`; en el jugador: nodo `CameraPivot/Melee`, `_equip()` en `player.gd`; señal `player_weapon_changed` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -24,6 +25,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Quiero cambiar... | Archivo | Dónde |
 |---|---|---|
 | Daño, cadencia, cargador, reserva, recarga y alcance del fusil | `data/weapons/rifle.tres` | `damage`, `fire_rate`, `magazine_size`, `start_reserve`, `max_reserve`, `reload_time`, `max_range` |
+| Daño, espera y alcance del golpe | `data/weapons/melee.tres` | `damage`, `cooldown`, `max_range` |
+| Con qué arma se empieza | `features/player/player.gd` | `_ready()`, `_equip(_rifle)` |
 | Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
 | Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
@@ -34,4 +37,4 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
 
 ## Señales importantes (`Events`)
-`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
