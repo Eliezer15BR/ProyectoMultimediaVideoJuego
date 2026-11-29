@@ -36,6 +36,7 @@ Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed
 - `player_weapon_changed` lleva `"rifle"` o `"melee"`. El jugador la emite al empezar (fusil) y cada vez que cambia de arma con Q.
 - Todo enemigo y jefe emite `enemy_died(self)` al morir, **antes** de borrarse (para que otros lean `enemy.global_position`).
 - Los **objetos recogibles** (Eliseo) escuchan `enemy_died` para soltar balas o escudos. Leonel y Edwin no necesitan conocer ese código.
+- **En cada nivel** (Leonel y Edwin): instanciar **una vez** `res://features/pickups/drop_spawner.tscn` como hijo directo de la raíz del nivel. Los botiquines fijos son instancias de `res://features/pickups/pickup.tscn` (ya traen `data/pickups/medkit.tres`) colocadas en los `Marker3D` `N1_M01`… / `N2_M01`….
 - Los jefes emiten `boss_health_changed` y `boss_phase_changed`.
 - Agregar una señal nueva a `Events`: solo añadiendo líneas al final, en un PR pequeño y avisado.
 ## 4. Escenas de enemigos (para que los niveles los coloquen)
