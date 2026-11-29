@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida y chaleco.
+## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida, chaleco y fusil.
 ## Los valores vienen de "stats" (data/player/player_stats.tres).
 
 @export var stats: PlayerStats
@@ -12,12 +12,16 @@ var _camera_below_head: float = 0.0
 @onready var _visual: Node3D = $Visual
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _health: HealthComponent = $HealthComponent
+@onready var _rifle: Rifle = $CameraPivot/Rifle
+@onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 
 
 func _ready() -> void:
 	add_to_group("player")
 	_camera_below_head = stats.stand_height - _camera_pivot.position.y
 	_setup_health()
+	_rifle.camera = _camera
+	_rifle.shooter = self
 
 
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
@@ -67,10 +71,12 @@ func _apply_movement() -> void:
 	velocity.z = direction.z * speed
 
 
-## Elige la velocidad: agachado, corriendo o caminando.
+## Elige la velocidad: agachado, apuntando (camina), corriendo o caminando.
 func _current_speed() -> float:
 	if _is_crouching:
 		return stats.crouch_speed
+	if Input.is_action_pressed("aim"):
+		return stats.walk_speed
 	if Input.is_action_pressed("run"):
 		return stats.run_speed
 	return stats.walk_speed
