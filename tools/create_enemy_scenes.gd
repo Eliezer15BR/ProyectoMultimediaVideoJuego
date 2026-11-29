@@ -1,4 +1,4 @@
-@tool
+﻿@tool
 extends EditorScript
 ## Crea todas las escenas .tscn de los enemigos de Leonel.
 ## Uso en Godot 4: abre este script en el editor de scripts
@@ -10,23 +10,41 @@ const DP := "res://data/enemies/"
 
 func _run() -> void:
 	var hc_s := load("res://core/health_component.gd")
-	var dp_s := load(EP + "test_helpers/dummy_player.gd")
+	var dp_path := EP + "test_helpers/dummy_player.gd"
+	var dp_s: Script = load(dp_path) if ResourceLoader.exists(dp_path) else null
 
-	# --- Escenas de enemigos ---
-	_make_enemy("club/club",       load(EP + "club/club.gd"),       load(DP + "club.tres"),    hc_s, 60,  Color(0.8, 0.1, 0.1), 0.4, 1.8)
-	_make_enemy("armed/armed",     load(EP + "armed/armed.gd"),     load(DP + "armed.tres"),   hc_s, 60,  Color(0.5, 0.0, 0.8), 0.4, 1.8)
-	_make_enemy("leojobs/leojobs", load(EP + "leojobs/leojobs.gd"), load(DP + "leojobs.tres"), hc_s, 500, Color(0.1, 0.1, 0.1), 0.5, 2.2)
-	_make_enemy("monkey/monkey",   load(EP + "monkey/monkey.gd"),   load(DP + "monkey.tres"),  hc_s, 60,  Color(1.0, 0.5, 0.0), 0.3, 1.0)
-	_make_projectile(hc_s)
+	# --- Escenas de enemigos (solo crea las que existen en la rama actual) ---
+	_try_make_enemy("club/club",       "club/club.gd",       "club.tres",    hc_s, 60,  Color(0.8, 0.1, 0.1), 0.4, 1.8)
+	_try_make_enemy("armed/armed",     "armed/armed.gd",     "armed.tres",   hc_s, 60,  Color(0.5, 0.0, 0.8), 0.4, 1.8)
+	_try_make_enemy("leojobs/leojobs", "leojobs/leojobs.gd", "leojobs.tres", hc_s, 500, Color(0.1, 0.1, 0.1), 0.5, 2.2)
+	_try_make_enemy("monkey/monkey",   "monkey/monkey.gd",   "monkey.tres",  hc_s, 60,  Color(1.0, 0.5, 0.0), 0.3, 1.0)
+	if ResourceLoader.exists(EP + "projectile/projectile.gd"):
+		_make_projectile(hc_s)
 
 	# --- Escenas de prueba (esperan que las de enemigos ya existan) ---
-	_make_test("club/test/club_test",       load(EP + "club/test/club_test.gd"),       EP + "club/club.tscn",             dp_s, hc_s, "Club",    Vector3(0, 0, -15))
-	_make_test("armed/test/armed_test",     load(EP + "armed/test/armed_test.gd"),     EP + "armed/armed.tscn",           dp_s, hc_s, "Armed",   Vector3(0, 0, -10))
-	_make_test("leojobs/test/leojobs_test", load(EP + "leojobs/test/leojobs_test.gd"), EP + "leojobs/leojobs.tscn",       dp_s, hc_s, "Leojobs", Vector3(0, 0, -15))
-	_make_test("monkey/test/monkey_test",   load(EP + "monkey/test/monkey_test.gd"),   EP + "monkey/monkey.tscn",         dp_s, hc_s, "Monkey",  Vector3(0, 0, -12))
+	if dp_s != null:
+		_try_make_test("club/test/club_test",       "club/test/club_test.gd",       EP + "club/club.tscn",       dp_s, hc_s, "Club",    Vector3(0, 0, -15))
+		_try_make_test("armed/test/armed_test",     "armed/test/armed_test.gd",     EP + "armed/armed.tscn",     dp_s, hc_s, "Armed",   Vector3(0, 0, -10))
+		_try_make_test("leojobs/test/leojobs_test", "leojobs/test/leojobs_test.gd", EP + "leojobs/leojobs.tscn", dp_s, hc_s, "Leojobs", Vector3(0, 0, -15))
+		_try_make_test("monkey/test/monkey_test",   "monkey/test/monkey_test.gd",   EP + "monkey/monkey.tscn",   dp_s, hc_s, "Monkey",  Vector3(0, 0, -12))
 
 	get_editor_interface().get_resource_filesystem().scan()
 	print("=== LISTO: escenas creadas en features/enemies/. Verifica en el editor. ===")
+
+
+func _try_make_enemy(rel_path: String, gd_rel: String, tres_rel: String,
+		hc_script: Script, max_hp: int, color: Color, r: float, h: float) -> void:
+	if not ResourceLoader.exists(EP + gd_rel) or not ResourceLoader.exists(DP + tres_rel):
+		return
+	_make_enemy(rel_path, load(EP + gd_rel), load(DP + tres_rel), hc_script, max_hp, color, r, h)
+
+
+func _try_make_test(rel_path: String, test_gd_rel: String, enemy_scene_path: String,
+		dummy_script: Script, hc_script: Script, enemy_node_name: String,
+		enemy_pos: Vector3) -> void:
+	if not ResourceLoader.exists(EP + test_gd_rel) or not ResourceLoader.exists(enemy_scene_path):
+		return
+	_make_test(rel_path, load(EP + test_gd_rel), enemy_scene_path, dummy_script, hc_script, enemy_node_name, enemy_pos)
 
 
 # --- Crea una escena de enemigo CharacterBody3D con Visual, CollisionShape3D y HealthComponent ---
@@ -128,6 +146,8 @@ func _make_test(rel_path: String, test_script: Script, enemy_scene_path: String,
 	floor_body.name = "Floor"
 	floor_body.collision_layer = 1
 	floor_body.collision_mask  = 0
+	root.add_child(floor_body)
+	floor_body.owner = root
 	var floor_col := CollisionShape3D.new()
 	floor_col.name = "CollisionShape3D"
 	var box_shape := BoxShape3D.new()
@@ -144,8 +164,6 @@ func _make_test(rel_path: String, test_script: Script, enemy_scene_path: String,
 	floor_mesh.position = Vector3(0.0, -0.5, 0.0)
 	floor_body.add_child(floor_mesh)
 	floor_mesh.owner = root
-	root.add_child(floor_body)
-	floor_body.owner = root
 
 	# Luz
 	var light := DirectionalLight3D.new()
@@ -169,6 +187,8 @@ func _make_test(rel_path: String, test_script: Script, enemy_scene_path: String,
 	dummy.set_script(dummy_script)
 	dummy.collision_layer = 2
 	dummy.collision_mask  = 1
+	root.add_child(dummy)
+	dummy.owner = root
 	var dummy_col := CollisionShape3D.new()
 	dummy_col.name = "CollisionShape3D"
 	var dummy_cap := CapsuleShape3D.new()
@@ -197,8 +217,6 @@ func _make_test(rel_path: String, test_script: Script, enemy_scene_path: String,
 	dummy_hc.set("max_armor", 0)
 	dummy.add_child(dummy_hc)
 	dummy_hc.owner = root
-	root.add_child(dummy)
-	dummy.owner = root
 
 	# Enemigo (instancia de su propia escena)
 	var enemy_packed: PackedScene = load(enemy_scene_path)
