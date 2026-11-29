@@ -19,6 +19,14 @@ extends Resource
 ## Altura del jugador agachado, en metros.
 @export var crouch_height: float = 1.0
 
+@export_group("Vida")
+## Vida máxima (y con la que empieza cada nivel).
+@export var max_health: int = 100
+## Chaleco máximo.
+@export var max_armor: int = 100
+## Chaleco con el que empieza cada nivel.
+@export var start_armor: int = 50
+
 @export_group("Camara")
 ## Cuánto gira la cámara por cada píxel que se mueve el mouse (radianes).
 @export var mouse_sensitivity: float = 0.002
