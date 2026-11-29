@@ -16,13 +16,16 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | HealthComponent (vida, chaleco, muerte; lo usan todos) | eliseo | `core/` | `health_component.gd`, `test/health_component_test.tscn` | hecho |
 | Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
 | Vida, chaleco y muerte del jugador | eliseo | `features/player/` | `player.gd` (`_setup_health`, `_on_died`), nodo `HealthComponent` en `player.tscn`, `test/damage_pad.gd` | hecho |
+| Fusil (disparo, munición, recarga, apuntar) | eliseo | `features/weapons/` | `rifle.tscn`, `rifle.gd`, `rifle_stats.gd`, `data/weapons/rifle.tres`; en el jugador: nodo `CameraPivot/Rifle`, zoom en `player_camera.gd`; prueba: `features/player/test/target.gd` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 
 | Quiero cambiar... | Archivo | Dónde |
 |---|---|---|
-| (ejemplo) Daño del fusil | `data/weapons/rifle.tres` | campo `damage` |
+| Daño, cadencia, cargador, reserva, recarga y alcance del fusil | `data/weapons/rifle.tres` | `damage`, `fire_rate`, `magazine_size`, `start_reserve`, `max_reserve`, `reload_time`, `max_range` |
+| Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
+| Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
 | Vida y chaleco del jugador (100 / 100, empieza en 50) | `data/player/player_stats.tres` | `max_health`, `max_armor`, `start_armor` |
 | Vida o chaleco de una entidad | su escena, nodo `HealthComponent` | Inspector (`max_health`, `max_armor`, `start_armor`) |
