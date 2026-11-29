@@ -9,7 +9,7 @@ Catálogo de referencia para el equipo de **La captura del ChuChus** (Godot 4.7.
 ```text
 assets/
 ├── animations/                         # 56 animaciones .fbx organizadas por categoría (ver animations/assets_guia.md)
-├── models/                             # Personajes principales (.glb con texturas PBR + .fbx de respaldo)
+├── models/                             # Personajes principales (.glb con texturas PBR)
 ├── ui_assets/                          # Fuentes (Black Ops One, Chakra Petch), fondos de menú/carga e íconos HUD/armas
 ├── placeholders/                       # Materiales/placeholders iniciales
 └── inventario_assets/                  # Packs y assets 3D clasificados
@@ -44,7 +44,7 @@ assets/
 | Subcarpeta | Contenido | Formatos / Texturas | Uso sugerido en el juego |
 |---|---|---|---|
 | `stylized_nature_megakit/` | MegaKit de vegetación y rocas (Quaternius): árboles comunes, pinos, árboles muertos, arbustos, flores, pasto, tréboles | `.fbx`, `.obj`, `.gltf` + `Textures/` | Vegetación y selva del Chapare para los bordes y zonas del Nivel 1 |
-| `low_poly_cliff_terrain/` | 13 bloques modulares de acantilados y rocas (`Clifftile_*.dae`, `Rocktile_*.dae`) + `LowPolyCliffPack.blend` | `.dae` + `Textures/Colorscheme_*.png` + `.blend` | Colinas pequeñas y bordes naturales del Nivel 1 |
+| `low_poly_cliff_terrain/` | 13 bloques modulares de acantilados y rocas (`Clifftile_*.dae`, `Rocktile_*.dae`) + `LowPolyCliffPack.glb` | `.dae` + `Textures/Colorscheme_*.png` + `.glb` | Colinas pequeñas y bordes naturales del Nivel 1 |
 | `survival_camp_pack/` | 23 props de naturaleza y campamento (`Tree`, `Tree_log`, `Tree_stump`, `Grass 1-4`, `Leaf`, `Stone`, `Stick`, `Spear`, `Bondfire`, `Tent wood halve`, `Bag`, `Fish`) | `.fbx` (`Fbx/`), `.glb` (`Glb/` con paleta embebida), `.obj` (`Obj/`) + textura compartida `mix_PNG.png` | Campamento (`N1_Z2`), fogatas, pasto, rocas y troncos |
 
 ### `assets/inventario_assets/structures/`
