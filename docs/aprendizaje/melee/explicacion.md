@@ -16,7 +16,7 @@ Con **Q** (`switch_weapon`) cambias entre el fusil y el cuerpo a cuerpo. Con el 
 2. **Mismo contrato de daño.** Igual que el fusil: si lo que toca tiene `HealthComponent`, `take_damage(20)`. Por eso sirve contra cualquier enemigo o jefe sin cambiar nada.
 3. **`is_action_just_pressed` y no `is_action_pressed`.** El fusil es automático (mantener = ráfaga), el golpe es **uno por clic**. `just_pressed` solo es verdadero el frame en que se presiona.
 4. **`CooldownTimer`.** Al golpear arranca 0,6 s; mientras corre, `try_hit()` sale sin hacer nada.
-5. **`set_process(false)` para "apagar" un arma.** Cada arma lee el clic en su `_process`. `_equip()` deja `visible` y `set_process(true)` solo en el arma elegida, así un clic no dispara y golpea a la vez. Si cambias de arma durante una recarga, la recarga termina igual, porque el `ReloadTimer` es un nodo aparte y sigue contando.
+5. **`set_process(false)` para "apagar" un arma.** Cada arma lee el clic en su `_process`. `_equip()` deja `visible` y `set_process(true)` solo en el arma elegida, así un clic no dispara y golpea a la vez. Si cambias de arma durante una recarga, **se cancela**: `_equip()` llama `_rifle.cancel_reload()`, que hace `ReloadTimer.stop()`. Hace falta porque el `ReloadTimer` es un nodo aparte y seguiría contando aunque el fusil no procese. `stop()` no emite `timeout`, así que no se mueven balas.
 6. **El nombre del arma.** `weapon.name.to_lower()` convierte el nombre del nodo (`Rifle`, `Melee`) en `"rifle"` o `"melee"`, que es lo que recibe el HUD.
 7. **El `Tween` del golpe.** `create_tween()` mueve el cubito hacia adelante 0,3 m en 0,08 s y lo devuelve. Es solo visual, para que se note el golpe hasta que haya animaciones.
 

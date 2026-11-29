@@ -36,8 +36,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Muestra y activa solo el arma elegida; la otra se oculta y deja de leer
-## los controles (set_process). Avisa al HUD con el nombre: "rifle" o "melee".
+## los controles (set_process). Guardar el fusil cancela su recarga.
+## Avisa al HUD con el nombre: "rifle" o "melee".
 func _equip(weapon: Node3D) -> void:
+	if weapon != _rifle:
+		_rifle.cancel_reload()
 	for other: Node3D in [_rifle, _melee]:
 		other.visible = other == weapon
 		other.set_process(other == weapon)

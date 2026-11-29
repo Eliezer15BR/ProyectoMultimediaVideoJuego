@@ -5,7 +5,7 @@
 3. Mantener el clic golpearía solo cada 0,6 s (por el timer), como un arma automática. Con `just_pressed` hay que hacer un clic por golpe.
 4. 20. El primer golpe arranca el `CooldownTimer` de 0,6 s y los otros dos llegan mientras corre, así que `try_hit()` sale sin hacer nada.
 5. Deja de llamar a su `_process`, así que no lee el clic. Evita que un clic dispare el fusil y golpee a la vez, o que se gasten balas con el cuerpo a cuerpo en la mano.
-6. Sí. El `ReloadTimer` es un nodo propio y sigue contando aunque el fusil no procese, y al terminar llama `_on_reload_finished`.
+6. No. Al cambiar de arma, `_equip()` llama `_rifle.cancel_reload()`, que detiene el `ReloadTimer` con `stop()`. Como `stop()` no emite `timeout`, las balas quedan como estaban y hay que volver a pulsar R. Sin eso, la recarga terminaría igual, porque el timer es un nodo propio y no depende de `set_process`.
 7. `"rifle"` o `"melee"`: sale del nombre del nodo (`Rifle`, `Melee`) con `name.to_lower()` en `_equip()`.
 8. Mueve el cubito hacia adelante y lo devuelve, para que se vea el golpe. No afecta al daño: el daño lo hace el rayo.
 

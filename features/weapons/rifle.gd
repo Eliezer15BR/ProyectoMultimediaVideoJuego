@@ -63,6 +63,12 @@ func start_reload() -> void:
 	_reload_timer.start(stats.reload_time)
 
 
+## Corta la recarga sin mover balas (por ejemplo, al guardar el fusil).
+## Timer.stop() no emite timeout, así que _on_reload_finished no se ejecuta.
+func cancel_reload() -> void:
+	_reload_timer.stop()
+
+
 func is_reloading() -> bool:
 	return not _reload_timer.is_stopped()
 
