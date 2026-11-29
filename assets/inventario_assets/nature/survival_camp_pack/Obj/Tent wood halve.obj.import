@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b0txa5evr8qgj"
+path="res://.godot/imported/Tent wood halve.obj-6e22b13c24c3b6decefd5be729f86f50.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Tent wood halve.obj-6e22b13c24c3b6decefd5be729f86f50.mesh"]
+
+source_file="res://assets/inventario_assets/nature/survival_camp_pack/Obj/Tent wood halve.obj"
+dest_files=["res://.godot/imported/Tent wood halve.obj-6e22b13c24c3b6decefd5be729f86f50.mesh", "res://.godot/imported/Tent wood halve.obj-6e22b13c24c3b6decefd5be729f86f50.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

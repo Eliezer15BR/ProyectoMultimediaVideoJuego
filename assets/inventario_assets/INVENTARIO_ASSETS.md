@@ -9,7 +9,8 @@ Catálogo de referencia para el equipo de **La captura del ChuChus** (Godot 4.7.
 ```text
 assets/
 ├── animations/                         # 56 animaciones .fbx organizadas por categoría (ver animations/assets_guia.md)
-├── models/                             # Personajes principales (.fbx normalizados)
+├── models/                             # Personajes principales (.glb con texturas PBR + .fbx de respaldo)
+├── ui_assets/                          # Fuentes (Black Ops One, Chakra Petch), fondos de menú/carga e íconos HUD/armas
 ├── placeholders/                       # Materiales/placeholders iniciales
 └── inventario_assets/                  # Packs y assets 3D clasificados
     ├── weapons/                        # Armas de fuego y cuerpo a cuerpo
@@ -26,13 +27,18 @@ assets/
 
 ## 2. Detalle por categoría
 
+### `assets/ui_assets/` (Recursos de interfaz)
+| Carpeta | Contenido | Uso en el proyecto |
+|---|---|---|
+| `fonts/` | `Black_Ops_One` (`BlackOpsOne-Regular.ttf`) y `Chakra_Petch` (`Bold`, `BoldItalic`, `Italic`, `Light`) | Título del menú principal y tipografía táctica del HUD |
+| `images/` | `img_menu.png`, `pantalla_carga_1.jpg`, `imagen_carga_2.jpeg` | Fondo del menú principal y pantallas de carga |
+| `weapons_img/` | Íconos `.png` (`cross.png`, `shield.png`, `doctormasita.png`, `M4AI.png`, `M16.png`, `SCAR.png`, `MP5.png`, `MP7.png`, `M1911.png`, `M1911tactical.png`, `combat_knife.png`, `machete.png`, `crowbar.png`, `fire_axe.png`, `hammer.png`, `katana.png`, `nail_bat.png`, `police_baton.png`, `sledge_hammer.png`, `spade.png`, `tire_iron.png`) | Indicadores de vida/escudo, slot de Docmasita e íconos de armas en el HUD |
+
 ### `assets/inventario_assets/weapons/`
 | Subcarpeta | Contenido | Formatos / Texturas | Uso sugerido en el juego |
 |---|---|---|---|
 | `firearms/` | 7 armas de fuego: `M16.fbx`, `M1911.fbx`, `M1911Tactical.fbx`, `M4A1.fbx`, `MP5.fbx`, `MP7.fbx`, `SCAR.fbx` | `.fbx` (sin texturas externas) | Fusil de Eliseo (`M4A1`/`M16`/`SCAR`) y armas de enemigos `armado` / `guardia` |
-| `melee_weapons_pack/` | 21 armas cuerpo a cuerpo (`Combat_Knife`, `Machete`, `NailBat`, `PoliceBaton`, `Rusty_pipe`, `FireAxe`, `Crowbar`, `Hammer`, `Sledgehammer`, `Spade`, `Spear`, `TireIron`, `Tomahawk`, `Tomahawk_Modern`, `Dagger`, `Katana`, `Kunai`, `MedievalMace`, `MedievalWarhammer`, `TwoHandedAxe`) | `.fbx` + texturas PBR `.png` dentro de cada subcarpeta | Palo/garrote de enemigos (`NailBat`, `PoliceBaton`, `Rusty_pipe`), cuchillo del Mono (`Combat_Knife`, `Dagger`), cuerpo a cuerpo de Eliseo |
-| `stoneage_weapons_fbx/` | 11 armas primitivas (`WoodenClub.fbx`, `WoodenKnife.fbx`, `StoneKnife.fbx`, `Bow.fbx`, `StoneAxe.fbx`, `WoodenAxe.fbx`, `StoneSpear.fbx`, `WoodenSpear.fbx`, `StoneArrow.fbx`, `WoodenArrow.fbx`, `Torch.fbx`) + `License.txt` | `.fbx` | Alternativa ligera low-poly para `palo` (`WoodenClub`) o `mono` (`StoneKnife` / `WoodenKnife`) |
-| `stylized_rpg_weapon_loot_pack/` | Pack Unity con `starter_axe.fbx`, `starter_sword.fbx`, `starter_shield.fbx`, `starter_chest.fbx` | `.fbx` + `Textures/monster_texture.png` compartida | Props o armas secundarias (se mantiene la carpeta completa para no romper la textura compartida) |
+| `melee_weapons_pack/` | 11 armas cuerpo a cuerpo seleccionadas (`Combat_Knife`, `Crowbar`, `FireAxe`, `Hammer`, `Katana`, `Machete`, `NailBat`, `PoliceBaton`, `Sledgehammer`, `Spade`, `TireIron`) | `.fbx` + texturas PBR `.png` dentro de cada subcarpeta | Palo/garrote de enemigos (`NailBat`, `PoliceBaton`), cuchillo del Mono (`Combat_Knife`), cuerpo a cuerpo de Eliseo |
 
 ### `assets/inventario_assets/nature/`
 | Subcarpeta | Contenido | Formatos / Texturas | Uso sugerido en el juego |
