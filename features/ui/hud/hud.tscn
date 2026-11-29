@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dqqvligfeg4jf"]
+
+[ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="1_m4pq7"]
+[ext_resource type="PackedScene" uid="uid://bsnf8fg7nnrl7" path="res://features/ui/components/docmasita_effect.tscn" id="2_33v1q"]
+[ext_resource type="Script" uid="uid://dgk3qeg7ss5gr" path="res://features/ui/components/docmasita_effect.gd" id="3_3n3ef"]
+
+[node name="GameHud" type="CanvasLayer" unique_id=156950813]
+script = ExtResource("1_m4pq7")
+
+[node name="Root" type="Control" parent="." unique_id=1133851340]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DocmasitaEffect" type="Control" parent="Root" unique_id=1272535271 instance=ExtResource("2_33v1q")]
+anchors_preset = 0
+script = ExtResource("3_3n3ef")

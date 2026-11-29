@@ -6,7 +6,7 @@ Documentación para el equipo de programación sobre cómo están organizados lo
 
 ## 1. Formato y convenciones
 
-- **Formato `.fbx`:** Tanto los modelos como las animaciones se mantienen en `.fbx` (Godot 4.7 los importa de forma nativa) y con su densidad poligonal original para conservar el parecido físico de los personajes requerido por el docente.
+- **Modelos en `.glb` (recomendado) y `.fbx`:** Los 5 personajes ya fueron reexportados desde Blender en formato **`.glb` con texturas PBR embebidas/extraídas (`Color` + `NormalGL`)**, que es el formato recomendado para usar en Godot 4.7 y coincide con `docs/assets_contrato.md`. Se conservan los `.fbx` originales como respaldo y las 56 animaciones permanecen en `.fbx` dentro de `assets/animations/`.
 - **Nombres de archivos:**
   - En `assets/models/`: en **inglés y minúsculas** (sin espacios).
   - En `assets/animations/`: se reemplazaron todos los espacios por un solo guion bajo `_`, manteniendo las palabras y mayúsculas originales.
@@ -15,14 +15,14 @@ Documentación para el equipo de programación sobre cómo están organizados lo
 
 ## 2. Modelos disponibles en `assets/models/`
 
-| Archivo | Entidad | Uso |
-|---|---|---|
-| `eliseo.fbx` | Jugador (Eliseo) | Protagonista jugable |
-| `chuchus.fbx` | General ChuChus | Jefe final (Nivel 2) |
-| `leojobs.fbx` | Leojobs | Minijefe (Nivel 1) |
-| `monkey.fbx` | Mono | Enemigo rápido con cuchillo (Nivel 2) |
-| `docmasita.fbx` | Docmasita | Estatua coleccionable de inmunidad |
-| *(pendiente)* | Enemigo común (`npc`) | Para `palo`, `armado` y `guardia` (se agregará pronto) |
+| Archivo principal (`.glb`) | Respaldo | Entidad | Uso |
+|---|---|---|---|
+| `eliseo.glb` | `eliseo.fbx` | Jugador (Eliseo) | Protagonista jugable |
+| `chuchus.glb` | `chuchus.fbx` | General ChuChus | Jefe final (Nivel 2) |
+| `leojobs.glb` | `leojobs.fbx` | Leojobs | Minijefe (Nivel 1) |
+| `monkey.glb` | `monkey.fbx` | Mono | Enemigo rápido con cuchillo (Nivel 2) |
+| `doctormasita.glb` | `doctormasita.fbx` | Docmasita | Estatua coleccionable de inmunidad (usado en el Tótem 3D del HUD) |
+| *(pendiente)* | — | Enemigo común (`npc`) | Para `palo`, `armado` y `guardia` (se agregará pronto) |
 
 ---
 

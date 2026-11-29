@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bsnf8fg7nnrl7"]
+
+[ext_resource type="Script" uid="uid://dgk3qeg7ss5gr" path="res://features/ui/components/docmasita_effect.gd" id="1_2o1vn"]
+
+[node name="DocmasitaEffect" type="Control" unique_id=1272535271]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_2o1vn")

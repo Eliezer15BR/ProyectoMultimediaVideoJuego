@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dbpsbaihslr71"]
+
+[ext_resource type="Script" uid="uid://ccgisgfpik745" path="res://features/ui/test/ui_sandbox_test.gd" id="1_so2h5"]
+[ext_resource type="PackedScene" uid="uid://dqqvligfeg4jf" path="res://features/ui/hud/hud.tscn" id="2_bbcgk"]
+[ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="3_ayvho"]
+
+[node name="UiSandboxTest" type="Control" unique_id=1477429644]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_so2h5")
+
+[node name="GameHud" type="CanvasLayer" parent="." unique_id=156950813 instance=ExtResource("2_bbcgk")]
+script = ExtResource("3_ayvho")
+auto_connect_events = false
