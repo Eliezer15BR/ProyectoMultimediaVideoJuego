@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://features/enemies/enemy_stats.gd" id="1_enemy_stats"]
+
+[resource]
+script = ExtResource("1_enemy_stats")
+max_health = 60
+patrol_speed = 2.0
+chase_speed = 4.5
+patrol_radius = 5.0
+detection_range = 20.0
+lose_target_range = 30.0
+attack_damage = 15
+attack_range = 1.6
+attack_cooldown = 1.0
+projectile_speed = 0.0
