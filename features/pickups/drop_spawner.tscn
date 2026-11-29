@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/pickups/drop_spawner.gd" id="1_5yxec"]
+[ext_resource type="Resource" path="res://data/pickups/ammo.tres" id="2_a22pv"]
+[ext_resource type="Resource" path="res://data/pickups/armor.tres" id="3_vvxfu"]
+
+[node name="DropSpawner" type="Node" unique_id=36910100]
+script = ExtResource("1_5yxec")
+ammo_stats = ExtResource("2_a22pv")
+armor_stats = ExtResource("3_vvxfu")
