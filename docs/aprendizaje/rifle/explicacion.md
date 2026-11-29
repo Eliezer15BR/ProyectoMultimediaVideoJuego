@@ -9,7 +9,8 @@ Mientras mantienes **shoot** (clic izquierdo), el fusil dispara 6 balas por segu
 | `features/weapons/rifle_stats.gd` | La clase `RifleStats`: los valores del fusil. |
 | `data/weapons/rifle.tres` | Los valores reales (se editan en el Inspector). |
 | `features/weapons/rifle.gd` | Toda la lógica del fusil. |
-| `features/weapons/rifle.tscn` | `Rifle` > `FireTimer`, `ReloadTimer`, `Visual` (caja gris). |
+| `features/weapons/rifle.tscn` | `Rifle` > `FireTimer`, `ReloadTimer`, `Visual` (caja gris), `Muzzle` (punta del cañón). |
+| `features/weapons/bullet_tracer.gd` | Efecto visual del disparo (línea e impacto). |
 | `features/player/player.tscn` | El fusil va dentro de `CameraPivot`, así sube y baja con la mirada. |
 | `features/player/player.gd` | Le da al fusil la cámara y el cuerpo del jugador; al apuntar usa `walk_speed`. |
 | `features/player/player_camera.gd` | `_update_zoom`: cambia el FOV de la cámara. |
@@ -23,6 +24,8 @@ Mientras mantienes **shoot** (clic izquierdo), el fusil dispara 6 balas por segu
 6. **`add_ammo` con tope.** `mini(in_reserve + amount, max_reserve)` nunca deja pasar de 180. Lo usará el objeto de balas (+15).
 7. **Señal de munición.** Cada cambio llama `Events.player_ammo_changed.emit(cargador, reserva)`. El HUD de Edwin solo escucha esa señal; no conoce al fusil.
 8. **Apuntar.** Cada frame el FOV se acerca al objetivo (50 si apuntas, 75 si no) con `lerpf(actual, objetivo, peso)`. Como el peso es pequeño (`10 * delta`), el cambio es suave.
+
+9. **La bala no se ve (y es normal).** El raycast es invisible y llega al instante; no hay ningún objeto que viaje. Para que se note el disparo, `bullet_tracer.gd` dibuja una línea amarilla del cañón (`Muzzle`) al punto de impacto y una bolita donde pegó, y se borra sola a los 0,05 s. Es **solo un efecto**: si lo quitas, el daño funciona igual.
 
 ## Cómo probar
 Abre `features/player/test/player_test.tscn` y pulsa **F6**. Hay 3 blancos blancos delante: cada disparo los pone más rojos y al 4.º desaparecen (100 / 25 = 4). Abajo a la izquierda ves `Munición: cargador / reserva`.
