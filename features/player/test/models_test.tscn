@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/player/test/models_test.gd" id="1_q6221"]
+
+[node name="ModelsTest" type="Node3D" unique_id=794655045]
+script = ExtResource("1_q6221")
