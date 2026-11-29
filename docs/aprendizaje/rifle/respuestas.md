@@ -8,5 +8,6 @@
 6. El `FireTimer`: tras cada bala arranca con `1.0 / fire_rate` (0,166 s) y mientras no termine `try_fire` sale sin disparar.
 7. Señales hacia arriba: el fusil no debe conocer al HUD y el HUD no debe depender de dónde está el fusil. Con `Events` cualquiera puede escuchar sin conocerse (y el HUD lo hace Edwin en otra carpeta).
 8. Mezcla el FOV actual con el objetivo un poco cada frame, por eso el cambio es suave. Multiplicar por `delta` hace que la velocidad sea la misma a 30 o a 144 FPS.
+9. Porque el disparo es un raycast: una comprobación instantánea e invisible, no un objeto que vuela. La línea es un efecto visual que dura 0,05 s. Si se quita, el daño sigue igual, porque lo hace `_hit_target` con el resultado del rayo.
 
 Práctica: 1 y 2 en `data/weapons/rifle.tres`. 3 en `data/player/player_stats.tres` (`aim_fov`). 4: no llega, la caja está en la capa 1 (`world`) y el rayo se detiene en lo primero que toca.

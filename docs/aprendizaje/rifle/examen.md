@@ -11,6 +11,7 @@ Responde **sin IA**, con tus palabras. Después compara con `respuestas.md`.
 6. ¿Qué impide que se disparen 60 balas por segundo si mantienes el clic?
 7. ¿Por qué el fusil avisa la munición con `Events` en vez de que el HUD lea `in_magazine` directamente?
 8. ¿Qué hace `lerpf` en el zoom y por qué se multiplica por `delta`?
+9. ¿Por qué no se ve la bala? ¿Qué es la línea amarilla y qué pasaría con el daño si borras `bullet_tracer.gd` y su llamada?
 
 ## Práctica (en el editor, sin IA)
 1. Cambia el daño a 50 y comprueba que los blancos caen en 2 disparos. Déjalo en 25.

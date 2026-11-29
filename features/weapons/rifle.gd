@@ -18,6 +18,7 @@ var in_reserve: int = 0
 
 @onready var _fire_timer: Timer = $FireTimer
 @onready var _reload_timer: Timer = $ReloadTimer
+@onready var _muzzle: Marker3D = $Muzzle
 
 
 func _ready() -> void:
@@ -46,7 +47,11 @@ func try_fire() -> void:
 		return
 	in_magazine -= 1
 	_fire_timer.start(1.0 / stats.fire_rate)
-	_hit_target(_cast_ray())
+	var points: Array[Vector3] = _aim_points()
+	var hit: Dictionary = _cast_ray(points[0], points[1])
+	_hit_target(hit)
+	var end: Vector3 = hit.position if not hit.is_empty() else points[1]
+	BulletTracer.spawn(get_tree().root, _muzzle.global_position, end)
 	_emit_ammo()
 
 
@@ -76,12 +81,18 @@ func _on_reload_finished() -> void:
 	_emit_ammo()
 
 
-## Lanza un rayo recto desde el centro de la pantalla. Devuelve lo que tocó
-## (diccionario vacío si no tocó nada).
-func _cast_ray() -> Dictionary:
+## Inicio y final del rayo: sale del centro de la pantalla (la mira) y llega
+## hasta el alcance del fusil.
+func _aim_points() -> Array[Vector3]:
 	var center: Vector2 = camera.get_viewport().get_visible_rect().size / 2.0
 	var from: Vector3 = camera.project_ray_origin(center)
 	var to: Vector3 = from + camera.project_ray_normal(center) * stats.max_range
+	return [from, to]
+
+
+## Lanza un rayo recto de "from" a "to". Devuelve lo que tocó
+## (diccionario vacío si no tocó nada).
+func _cast_ray(from: Vector3, to: Vector3) -> Dictionary:
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, HIT_MASK)
 	if shooter != null:
 		query.exclude = [shooter.get_rid()]

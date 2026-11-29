@@ -22,3 +22,6 @@ one_shot = true
 
 [node name="Visual" type="MeshInstance3D" parent="." unique_id=961659926]
 mesh = SubResource("BoxMesh_nay1a")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1537739482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
