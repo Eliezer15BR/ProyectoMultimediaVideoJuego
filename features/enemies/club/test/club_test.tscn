@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cgc37pcs1e5h0"]
+
+[ext_resource type="Script" uid="uid://dcspj8m1v8g70" path="res://features/enemies/club/test/club_test.gd" id="1_rgrhu"]
+[ext_resource type="Script" uid="uid://bitbc3fy2sv5v" path="res://features/enemies/test_helpers/dummy_player.gd" id="2_daqxw"]
+[ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="3_kuw5p"]
+[ext_resource type="PackedScene" uid="uid://dswc5otcici3w" path="res://features/enemies/club/club.tscn" id="4_ghnw0"]
+[ext_resource type="Script" uid="uid://coxacarg5vdu1" path="res://features/enemies/club/club.gd" id="5_7nvsh"]
+[ext_resource type="Resource" path="res://data/enemies/club.tres" id="6_5qf7h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rgrhu"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh_daqxw"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kuw5p"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghnw0"]
+albedo_color = Color(0.2, 0.4, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7nvsh"]
+material = SubResource("StandardMaterial3D_ghnw0")
+radius = 0.4
+height = 1.8
+
+[node name="Club Test" type="Node3D" unique_id=677944887]
+script = ExtResource("1_rgrhu")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1569523968]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=548477141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_rgrhu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=799662211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_daqxw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1885206261]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 10, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1809069031]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 8, 14)
+
+[node name="DummyPlayer" type="StaticBody3D" parent="." unique_id=716673567]
+collision_layer = 2
+script = ExtResource("2_daqxw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DummyPlayer" unique_id=1349011614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_kuw5p")
+
+[node name="Visual" type="MeshInstance3D" parent="DummyPlayer" unique_id=1730738122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_7nvsh")
+
+[node name="HealthComponent" type="Node" parent="DummyPlayer" unique_id=1868141047]
+script = ExtResource("3_kuw5p")
+
+[node name="Club" type="CharacterBody3D" parent="." unique_id=1740350564 instance=ExtResource("4_ghnw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("5_7nvsh")
+stats = ExtResource("6_5qf7h")
