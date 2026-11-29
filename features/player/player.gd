@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## Jugador (Eliseo): caminar, correr, saltar y agacharse.
+## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida y chaleco.
 ## Los valores vienen de "stats" (data/player/player_stats.tres).
 
 @export var stats: PlayerStats
@@ -11,11 +11,31 @@ var _camera_below_head: float = 0.0
 @onready var _collision: CollisionShape3D = $CollisionShape3D
 @onready var _visual: Node3D = $Visual
 @onready var _camera_pivot: Node3D = $CameraPivot
+@onready var _health: HealthComponent = $HealthComponent
 
 
 func _ready() -> void:
 	add_to_group("player")
 	_camera_below_head = stats.stand_height - _camera_pivot.position.y
+	_setup_health()
+
+
+## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
+## por Events (el HUD escucha Events, no al jugador).
+func _setup_health() -> void:
+	_health.max_health = stats.max_health
+	_health.max_armor = stats.max_armor
+	_health.start_armor = stats.start_armor
+	_health.health_changed.connect(Events.player_health_changed.emit)
+	_health.armor_changed.connect(Events.player_vest_changed.emit)
+	_health.died.connect(_on_died)
+	_health.reset()
+
+
+## Al morir: avisa a todos y deja de moverse (el Game Over lo muestra la interfaz).
+func _on_died() -> void:
+	Events.player_died.emit()
+	set_physics_process(false)
 
 
 func _physics_process(delta: float) -> void:

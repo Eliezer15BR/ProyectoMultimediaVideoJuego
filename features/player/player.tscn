@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://features/player/player.gd" id="1_emvbc"]
 [ext_resource type="Resource" path="res://data/player/player_stats.tres" id="2_i250s"]
 [ext_resource type="Script" path="res://features/player/player_camera.gd" id="3_6xbq4"]
+[ext_resource type="Script" path="res://core/health_component.gd" id="4_i250s"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y2cyt"]
 radius = 0.4
@@ -43,3 +44,6 @@ spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=505805142]
 current = true
+
+[node name="HealthComponent" type="Node" parent="." unique_id=407049508]
+script = ExtResource("4_i250s")

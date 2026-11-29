@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" path="res://features/player/test/player_test.gd" id="1_deibd"]
 [ext_resource type="PackedScene" path="res://features/player/player.tscn" id="2_3f36o"]
-[ext_resource type="Script" path="res://features/player/player.gd" id="3_ppkdh"]
-[ext_resource type="Resource" path="res://data/player/player_stats.tres" id="4_2sens"]
+[ext_resource type="Script" path="res://features/player/test/damage_pad.gd" id="3_k6asn"]
 
 [sub_resource type="Environment" id="Environment_fruqm"]
 background_mode = 1
@@ -67,6 +66,16 @@ albedo_color = Color(0.95, 0.95, 0.95, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_oh43t"]
 material = SubResource("StandardMaterial3D_7865p")
 size = Vector3(0.15, 0.6, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deibd"]
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3f36o"]
+albedo_color = Color(0.9, 0.15, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ppkdh"]
+material = SubResource("StandardMaterial3D_3f36o")
+size = Vector3(2, 0.05, 2)
 
 [node name="PlayerTest" type="Node3D" unique_id=1938964902]
 script = ExtResource("1_deibd")
@@ -457,11 +466,22 @@ offset_left = 16.0
 offset_top = 16.0
 offset_right = 16.0
 offset_bottom = 16.0
-theme_override_font_sizes/font_size = 22
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=180177837 instance=ExtResource("2_3f36o")]
-collision_layer = 2
-script = ExtResource("3_ppkdh")
-stats = ExtResource("4_2sens")
+[node name="Player" parent="." unique_id=180177837 instance=ExtResource("2_3f36o")]
+
+[node name="DamagePad" type="Area3D" parent="." unique_id=1559583945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("3_k6asn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagePad" unique_id=2080444862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_deibd")
+
+[node name="Visual" type="MeshInstance3D" parent="DamagePad" unique_id=556954614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("BoxMesh_ppkdh")
