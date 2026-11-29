@@ -15,6 +15,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 - **Jugador:** vida 100, chaleco 100 máx (empieza en 50). Velocidad: caminar 3, correr 6, agachado 1,5 m/s. Salto: impulso 5 m/s (unos 1,2 m). Docmasita: 10 s de inmunidad.
   - Ajustes técnicos (no del GDD, propuestos por el equipo): altura de pie 1,8 m y agachado 1,0 m; sensibilidad del mouse 0,002 rad/píxel; giro con el stick derecho 3 rad/s; mirar de -60° a +40°; cámara a 3 m detrás y 0,5 m al hombro. No se puede saltar agachado.
 - **Fusil:** 25 de daño, 6 disparos/s (automático), cargador 30, reserva inicial 90 (máx 180), recarga 2 s, alcance 60 m, disparo instantáneo con raycast.
+  - Apuntar (propuesto por el equipo, no del GDD): mantener `aim` baja el campo de visión de 75° a 50° de forma suave y el jugador camina (3 m/s) mientras apunta. Con el cargador vacío, al intentar disparar recarga solo.
 - **Cuerpo a cuerpo:** 20 de daño, 1 golpe cada 0,6 s, alcance 1,8 m.
 - **Enemigos comunes:** 60 de vida, detección 20 m (la pierden a 30 m).
   - Hombre con palo: 15 de daño, alcance 1,6 m, velocidad 2 / 4,5 m/s (patrulla / persecución), 1 golpe por segundo.
