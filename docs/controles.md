@@ -18,5 +18,9 @@ El Input Map se crea **una sola vez, desde el editor de Godot** (Proyecto > Conf
 | `interact` | E | botón LB |
 | `use_docmasita` | F | botón RB |
 | `pause` | Esc | Start |
+| `look_left` | (mouse) | stick derecho izquierda |
+| `look_right` | (mouse) | stick derecho derecha |
+| `look_up` | (mouse) | stick derecho arriba |
+| `look_down` | (mouse) | stick derecho abajo |
 
-La cámara usa el movimiento del mouse (o el stick derecho). El soporte de mando es opcional por ahora: primero teclado y mouse.
+La cámara usa el movimiento del mouse (no es una acción, se lee el evento de movimiento) o el stick derecho (acciones `look_*`). El soporte de mando es opcional por ahora: primero teclado y mouse.

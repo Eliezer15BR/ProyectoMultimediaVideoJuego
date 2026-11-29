@@ -17,6 +17,9 @@ La dirección ya no se gira según el cuerpo: W siempre empuja hacia -Z del **mu
 ## 5. No se levanta bajo el techo
 `_update_crouch()` llama a `_can_stand_up()` antes de levantarse. `_can_stand_up()` usa **`test_move(global_transform, rise)`**: prueba mover el cuerpo hacia arriba la diferencia de altura (0,8 m) sin moverlo de verdad. Si choca con algo (el techo), devuelve que no cabe y el jugador sigue agachado.
 
+## 6. `delta` en el stick y no en el mouse
+El stick se lee **cada frame** en `_process`: si no se multiplica por `delta` (segundos del frame), con 120 FPS giraría el doble que con 60. Así `joystick_look_speed` significa "radianes por segundo". El mouse llega como evento con los **píxeles que se movió** desde el último evento: eso ya es una cantidad total, no depende de los FPS.
+
 ## Práctica 1
 1. Abrir `data/player/player_stats.tres` (doble clic en el panel Sistema de archivos).
 2. Inspector → `Walk Speed` = 4, `Jump Velocity` = 7. Guardar (Ctrl+S).
@@ -33,5 +36,8 @@ En `features/player/player.gd`, función `_try_jump()` (línea ~37), quitar `and
 if Input.is_action_just_pressed("jump") and is_on_floor():
 ```
 F6: agachado (Ctrl) y Espacio, ahora salta.
+
+## Práctica 4
+`data/player/player_stats.tres` → `Joystick Look Speed` de 3 a 6. `mouse_sensitivity` no se toca: el mouse usa otro campo. Probar con F6 y el mando.
 
 Al terminar, descarta los cambios como dice `docs/flujo/examen.md`.
