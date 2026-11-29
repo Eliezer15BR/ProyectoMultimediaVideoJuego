@@ -31,8 +31,9 @@ Nadie accede a la vida de otro de otra forma.
 - Todos los enemigos y jefes están en el grupo `enemies`.
 - Para encontrar al jugador: `get_tree().get_first_node_in_group("player")`.
 ## 3. Señales globales (`Events`, en `core/events.gd`)
-Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_died`, `enemy_died(enemy: Node)`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed(weapon_name: String)`, `player_died`, `enemy_died(enemy: Node)`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
 - El **jugador** emite `player_*` cuando cambia su estado (el HUD solo escucha).
+- `player_weapon_changed` lleva `"rifle"` o `"melee"`. El jugador la emite al empezar (fusil) y cada vez que cambia de arma con Q.
 - Todo enemigo y jefe emite `enemy_died(self)` al morir, **antes** de borrarse (para que otros lean `enemy.global_position`).
 - Los **objetos recogibles** (Eliseo) escuchan `enemy_died` para soltar balas o escudos. Leonel y Edwin no necesitan conocer ese código.
 - Los jefes emiten `boss_health_changed` y `boss_phase_changed`.

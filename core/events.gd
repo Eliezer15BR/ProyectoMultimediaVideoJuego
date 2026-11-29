@@ -6,6 +6,7 @@ extends Node
 signal player_health_changed(current: int, maximum: int)
 signal player_vest_changed(current: int, maximum: int)
 signal player_ammo_changed(in_magazine: int, in_reserve: int)
+signal player_weapon_changed(weapon_name: String)
 signal player_died
 signal enemy_died(enemy: Node)
 signal boss_health_changed(boss_name: String, current: int, maximum: int)
