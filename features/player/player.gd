@@ -1,10 +1,12 @@
 extends CharacterBody3D
-## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida, chaleco y fusil.
+## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida, chaleco y armas.
 ## Los valores vienen de "stats" (data/player/player_stats.tres).
 
 @export var stats: PlayerStats
 
 var _is_crouching: bool = false
+## Arma en la mano (el fusil o el cuerpo a cuerpo).
+var _current_weapon: Node3D
 ## Distancia entre la cabeza y el pivote de la cámara (se calcula al iniciar).
 var _camera_below_head: float = 0.0
 
@@ -13,6 +15,7 @@ var _camera_below_head: float = 0.0
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _health: HealthComponent = $HealthComponent
 @onready var _rifle: Rifle = $CameraPivot/Rifle
+@onready var _melee: Melee = $CameraPivot/Melee
 @onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 
 
@@ -22,6 +25,24 @@ func _ready() -> void:
 	_setup_health()
 	_rifle.camera = _camera
 	_rifle.shooter = self
+	_melee.shooter = self
+	_equip(_rifle)
+
+
+## Q (switch_weapon) cambia entre el fusil y el cuerpo a cuerpo.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("switch_weapon"):
+		_equip(_melee if _current_weapon == _rifle else _rifle)
+
+
+## Muestra y activa solo el arma elegida; la otra se oculta y deja de leer
+## los controles (set_process). Avisa al HUD con el nombre: "rifle" o "melee".
+func _equip(weapon: Node3D) -> void:
+	for other: Node3D in [_rifle, _melee]:
+		other.visible = other == weapon
+		other.set_process(other == weapon)
+	_current_weapon = weapon
+	Events.player_weapon_changed.emit(weapon.name.to_lower())
 
 
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
