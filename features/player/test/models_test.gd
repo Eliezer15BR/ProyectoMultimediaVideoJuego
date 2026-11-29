@@ -3,10 +3,15 @@ extends Node3D
 ## assets/models/. Los pone en fila junto a una cápsula de 1,8 m, con su
 ## nombre, el alto esperado y el alto medido. El jugador camina entre ellos.
 ## E (interact) agrega 15 copias para medir rendimiento, Q (switch_weapon)
-## las quita. Esc suelta el mouse.
+## las quita. R (reload) pasa a la siguiente animación del contrato en todos.
+## Esc suelta el mouse.
 
 const SPACING: float = 3.0
 const COPIES: int = 15
+const LIBRARIES: String = "res://assets/animations/libraries/%s.tres"
+const ANIMS: Array[String] = [
+	"idle", "walk", "run", "shoot", "melee", "hit", "die", "throw", "phase_change"
+]
 
 ## Ruta del modelo -> alto esperado según docs/assets_contrato.md.
 const MODELS: Dictionary = {
@@ -19,6 +24,7 @@ const MODELS: Dictionary = {
 
 var _copies: Array[Node3D] = []
 var _label: Label
+var _anim_index: int = 0
 
 
 func _ready() -> void:
@@ -33,8 +39,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_label.text = (
-		"FPS: %d   Triángulos en pantalla: %d   Draw calls: %d   Copias extra: %d"
+		"Animación: %s   FPS: %d   Triángulos en pantalla: %d   Draw calls: %d   Copias extra: %d"
 		% [
+			ANIMS[_anim_index],
 			Engine.get_frames_per_second(),
 			int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
 			int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
@@ -50,6 +57,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		for copy in _copies:
 			copy.queue_free()
 		_copies.clear()
+	elif event.is_action_pressed("reload"):
+		_anim_index = (_anim_index + 1) % ANIMS.size()
+		for player in find_children("*", "AnimationPlayer", true, false):
+			_play_current(player)
 	elif event.is_action_pressed("pause"):
 		var captured: bool = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if captured else Input.MOUSE_MODE_CAPTURED
@@ -59,7 +70,7 @@ func _spawn(path: String, pos: Vector3) -> Node3D:
 	var model: Node3D = load(path).instantiate()
 	model.position = pos
 	add_child(model)
-	_play_first_animation(model)
+	_add_animations(model, path.get_file().get_basename())
 	return model
 
 
@@ -70,15 +81,21 @@ func _add_copies() -> void:
 		_copies.append(_spawn(paths[i % 4], pos))
 
 
-func _play_first_animation(model: Node) -> void:
-	var players: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
-	if players.is_empty():
+## Agrega un AnimationPlayer con la librería del personaje (si tiene).
+func _add_animations(model: Node3D, character: String) -> void:
+	var path: String = LIBRARIES % character
+	if not ResourceLoader.exists(path):
 		return
-	var anim_player: AnimationPlayer = players[0]
-	var names: PackedStringArray = anim_player.get_animation_list()
-	if names.size() > 0:
-		anim_player.get_animation(names[0]).loop_mode = Animation.LOOP_LINEAR
-		anim_player.play(names[0])
+	var anim_player: AnimationPlayer = AnimationPlayer.new()
+	model.add_child(anim_player)
+	anim_player.add_animation_library("", load(path))
+	_play_current(anim_player)
+
+
+## Si al personaje le falta la animación elegida, se queda en idle.
+func _play_current(anim_player: AnimationPlayer) -> void:
+	var anim_name: String = ANIMS[_anim_index]
+	anim_player.play(anim_name if anim_player.has_animation(anim_name) else "idle")
 
 
 ## Alto medido: con esqueleto, de los huesos más bajos a los más altos;
