@@ -1,21 +1,62 @@
 extends SceneTree
-## HERRAMIENTA DEL EDITOR (no se usa en el juego). Agrega animaciones de
-## Mixamo a la librería de un personaje, con los nombres del contrato.
-## Uso: godot --headless --path . -s tools/build_animation_library.gd
-## Para otro personaje o más clips, edita las constantes de abajo.
+## HERRAMIENTA DEL EDITOR (no se usa en el juego). Crea la librería de
+## animaciones de cada personaje (assets/animations/libraries/<nombre>.tres)
+## con los nombres del contrato, a partir de los .fbx de Mixamo.
+## El mapeo sale de assets/animations/assets_guia.md, sección 4.
+## Uso (todos):  godot --headless --path . -s tools/build_animation_library.gd
+## Uno solo:     ... -s tools/build_animation_library.gd -- eliseo
 
-const MODEL: String = "res://assets/models/eliseo.glb"
-const LIBRARY: String = "res://assets/animations/libraries/eliseo.tres"
+const ANIMS: String = "res://assets/animations/"
 ## Clip de referencia para medir la altura de la cadera de pie.
-const REFERENCE_FBX: String = "res://assets/animations/rifle/Rifle_Idle.fbx"
-## nombre del contrato -> [archivo .fbx, ¿en bucle?]
-const CLIPS: Dictionary = {
-	"jump": ["res://assets/animations/rifle/Rifle_Jump.fbx", false],
-	"reload": ["res://assets/animations/rifle/Reload.fbx", false],
-	"crouch": ["res://assets/animations/locomotion/Walk_Crouching_Forward.fbx", true],
-}
+const REFERENCE_FBX: String = "rifle/Rifle_Idle.fbx"
 const FOOT_BONES: Array[String] = ["mixamorig_LeftToeBase", "mixamorig_RightToeBase"]
-const SAMPLES: int = 30
+const LOOP: Array[String] = ["idle", "walk", "run", "crouch"]
+
+## personaje -> { nombre del contrato -> archivo .fbx }
+const CHARACTERS: Dictionary = {
+	"eliseo":
+	{
+		"idle": "rifle/Rifle_Idle.fbx",
+		"walk": "rifle/Rifle_Walk.fbx",
+		"run": "rifle/Rifle_Run.fbx",
+		"shoot": "rifle/Firing_Rifle.fbx",
+		"melee": "melee/Punching.fbx",
+		"hit": "reactions_deaths/Hit_Reaction.fbx",
+		"die": "reactions_deaths/Death.fbx",
+		"jump": "rifle/Rifle_Jump.fbx",
+		"reload": "rifle/Reload.fbx",
+		"crouch": "locomotion/Walk_Crouching_Forward.fbx",
+	},
+	"monkey":
+	{
+		"idle": "locomotion/Mutant_Idle.fbx",
+		"walk": "locomotion/Fast_Run.fbx",
+		"run": "locomotion/Fast_Run.fbx",
+		"melee": "melee/Stabbing.fbx",
+		"hit": "reactions_deaths/Standing_React_Large_From_Front.fbx",
+		"die": "reactions_deaths/Flying_Back_Death.fbx",
+	},
+	"leojobs":
+	{
+		"idle": "locomotion/Mutant_Idle.fbx",
+		"walk": "locomotion/Mutant_Run.fbx",
+		"run": "locomotion/Mutant_Run.fbx",
+		"melee": "melee/Mutant_Punch.fbx",
+		"hit": "reactions_deaths/Standing_React_Large_From_Front.fbx",
+		"die": "reactions_deaths/Mutant_Dying.fbx",
+	},
+	"chuchus":
+	{
+		"idle": "locomotion/Orc_Idle.fbx",
+		"walk": "locomotion/Running_1.fbx",
+		"run": "locomotion/Running_1.fbx",
+		"melee": "melee/Charge.fbx",
+		"throw": "special_actions/Throw_Object.fbx",
+		"phase_change": "special_actions/Mutant_Roaring.fbx",
+		"hit": "reactions_deaths/Standing_React_Large_From_Front.fbx",
+		"die": "reactions_deaths/Mutant_Dying.fbx",
+	},
+}
 
 var _done: bool = false
 
@@ -24,24 +65,33 @@ func _process(_delta: float) -> bool:
 	if _done:
 		return true
 	_done = true
-	var model: Node3D = load(MODEL).instantiate()
-	root.add_child(model)
-	var dst_sk: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
-	var dst_node: Transform3D = (dst_sk.get_parent() as Node3D).transform
-	var path: String = str(model.get_path_to(dst_sk))
-	var scale: float = _hips_scale(dst_sk, dst_node)
-	var library: AnimationLibrary = load(LIBRARY)
-	for clip_name: String in CLIPS:
-		var info: Array = CLIPS[clip_name]
-		var anim: Animation = _build(info[0], dst_sk, dst_node, path, scale)
-		anim.loop_mode = Animation.LOOP_LINEAR if info[1] else Animation.LOOP_NONE
-		_put_feet_on_floor(anim, dst_sk, dst_node)
-		if library.has_animation(clip_name):
-			library.remove_animation(clip_name)
-		library.add_animation(clip_name, anim)
-		print("%s: %.2f s" % [clip_name, anim.length])
-	print("guardar=", ResourceSaver.save(library, LIBRARY))
+	var only: PackedStringArray = OS.get_cmdline_user_args()
+	for character: String in CHARACTERS:
+		if only.is_empty() or character in only:
+			_build_character(character)
 	return true
+
+
+func _build_character(character: String) -> void:
+	var model: Node3D = load("res://assets/models/%s.glb" % character).instantiate()
+	root.add_child(model)
+	var sk: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
+	var node: Transform3D = (sk.get_parent() as Node3D).transform
+	var path: String = str(model.get_path_to(sk))
+	var scale: float = _hips_scale(sk, node)
+	var library: AnimationLibrary = AnimationLibrary.new()
+	var clips: Dictionary = CHARACTERS[character]
+	for clip_name: String in clips:
+		var src: Array = _source(ANIMS + clips[clip_name])
+		var anim: Animation = Retarget.bake(src[2], src[1], sk, node, path, scale)
+		src[0].queue_free()
+		anim.loop_mode = Animation.LOOP_LINEAR if clip_name in LOOP else Animation.LOOP_NONE
+		_put_feet_on_floor(anim, sk, node)
+		library.add_animation(clip_name, anim)
+		print("%s/%s: %.2f s" % [character, clip_name, anim.length])
+	var out: String = "res://assets/animations/libraries/%s.tres" % character
+	print("guardar %s = %d" % [out, ResourceSaver.save(library, out)])
+	model.queue_free()
 
 
 func _source(fbx: String) -> Array:
@@ -54,38 +104,35 @@ func _source(fbx: String) -> Array:
 
 
 ## Cuánto más grande es el modelo que el esqueleto de Mixamo (por la cadera).
-func _hips_scale(dst_sk: Skeleton3D, dst_node: Transform3D) -> float:
-	var src: Array = _source(REFERENCE_FBX)
+func _hips_scale(sk: Skeleton3D, node: Transform3D) -> float:
+	var src: Array = _source(ANIMS + REFERENCE_FBX)
 	var anim: Animation = src[2]
 	var src_height: float = 1.0
 	for t in anim.get_track_count():
 		if anim.track_get_type(t) == Animation.TYPE_POSITION_3D:
 			src_height = (anim.track_get_key_value(t, 0) as Vector3).y
 			break
-	var dst_height: float = (dst_node * dst_sk.get_bone_rest(0).origin).y
 	src[0].queue_free()
-	return dst_height / src_height
+	return (node * sk.get_bone_rest(0).origin).y / src_height
 
 
-func _build(
-	fbx: String, dst_sk: Skeleton3D, dst_node: Transform3D, path: String, scale: float
-) -> Animation:
-	var src: Array = _source(fbx)
-	var anim: Animation = Retarget.retarget(src[2], src[1], dst_sk, dst_node, path, scale)
-	src[0].queue_free()
-	return anim
+## Altura del pie más bajo en el instante "time".
+func _feet_height(anim: Animation, sk: Skeleton3D, node: Transform3D, time: float) -> float:
+	_apply(anim, sk, time)
+	var lowest: float = INF
+	for bone_name in FOOT_BONES:
+		var pose: Transform3D = sk.get_bone_global_pose(sk.find_bone(bone_name))
+		lowest = minf(lowest, (node * pose.origin).y)
+	return lowest
 
 
-## Mide lo más bajo que llegan los pies en todo el clip y sube o baja la
-## cadera para que eso quede en y = 0 (ni flota ni se hunde).
+## Sube o baja la cadera para que lo más bajo que lleguen los pies en todo
+## el clip quede en y = 0 (ni flota ni se hunde).
 func _put_feet_on_floor(anim: Animation, sk: Skeleton3D, node: Transform3D) -> void:
 	var lowest: float = INF
-	for i in SAMPLES + 1:
-		_apply(anim, sk, anim.length * i / SAMPLES)
-		for bone_name in FOOT_BONES:
-			lowest = minf(
-				lowest, (node * sk.get_bone_global_pose(sk.find_bone(bone_name)).origin).y
-			)
+	var frames: int = int(anim.length * Retarget.FPS)
+	for frame in frames + 1:
+		lowest = minf(lowest, _feet_height(anim, sk, node, minf(frame / Retarget.FPS, anim.length)))
 	var shift: Vector3 = node.basis.inverse() * Vector3(0.0, -lowest, 0.0)
 	for t in anim.get_track_count():
 		if anim.track_get_type(t) != Animation.TYPE_POSITION_3D:
