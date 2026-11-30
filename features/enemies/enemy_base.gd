@@ -24,6 +24,7 @@ func _ready() -> void:
 		_health.max_health = stats.max_health
 		_health.reset()
 	_health.died.connect(_on_died)
+	_health.health_changed.connect(_on_health_changed)
 
 
 func _physics_process(delta: float) -> void:
@@ -44,9 +45,18 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _play_anim(anim_name: String) -> void:
-	if _anim != null and _anim.has_animation(anim_name) and _anim.current_animation != anim_name:
+func _play_anim(anim_name: String, force: bool = false) -> void:
+	if _anim == null or not _anim.has_animation(anim_name):
+		return
+	if not force and _anim.is_playing() and _anim.current_animation in ["melee", "hit"]:
+		return
+	if force or _anim.current_animation != anim_name:
 		_anim.play(anim_name)
+
+
+func _on_health_changed(current: int, maximum: int) -> void:
+	if _state != State.DEAD and current > 0 and current < maximum:
+		_play_anim("hit", true)
 
 
 ## Aplica gravedad cuando el enemigo está en el aire.
@@ -89,7 +99,7 @@ func _process_attack(player: Node3D) -> void:
 	_stop_horizontal()
 	_look_at_flat(player.global_position)
 	if _attack_timer <= 0.0:
-		_play_anim("melee")
+		_play_anim("melee", true)
 		_perform_attack(player)
 		_attack_timer = stats.attack_cooldown
 
@@ -136,10 +146,15 @@ func _pick_patrol_point() -> void:
 	_patrol_target = _spawn_position + Vector3(cos(angle) * distance, 0.0, sin(angle) * distance)
 
 
-## Avisa a Events antes de borrarse para que otros sistemas lean la posición.
+## Avisa a Events y reproduce animación de muerte antes de borrarse.
 func _on_died() -> void:
 	if _state == State.DEAD:
 		return
 	_state = State.DEAD
+	collision_layer = 0
+	set_physics_process(false)
 	Events.enemy_died.emit(self)
+	if _anim != null and _anim.has_animation("die"):
+		_anim.play("die")
+		await _anim.animation_finished
 	queue_free()
