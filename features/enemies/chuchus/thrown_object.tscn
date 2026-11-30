@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dfyb0rf7sl3rp"]
+
+[ext_resource type="Script" uid="uid://bobviyn7ddg5y" path="res://features/enemies/chuchus/thrown_object.gd" id="1_8l3yw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8l3yw"]
+radius = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_c7etr"]
+
+[node name="ThrownObject" type="Area3D" unique_id=498808656]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_8l3yw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1621718938]
+shape = SubResource("SphereShape3D_8l3yw")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=371125548]
+mesh = SubResource("SphereMesh_c7etr")

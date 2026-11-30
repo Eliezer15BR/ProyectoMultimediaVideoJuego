@@ -24,6 +24,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
   - Mono: 12 por corte, alcance 1,4 m, 1 corte cada 0,8 s, velocidad 3 / 5,5 m/s.
 - **Leojobs:** 500 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m.
 - **ChuChus:** 1000 de vida, 4,5 m/s. Cuerpo a cuerpo 30 cada 1,2 s (alcance 2 m). Lanza un objeto cada 3 s a 20 m: molotov 35, caja 20, lata 10. Fase 2 a 500 de vida: aparecen 4 guardias y 4 monos y es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño (5,4 m/s y 36 de daño).
+  - Ajustes técnicos (no del GDD, propuestos por el equipo): detección en toda la arena 60 m; lanzamiento al azar con arco parabólico (velocidad base 18 m/s, gravedad 9,8 m/s², tiempo de vuelo entre 0,4 y 1,25 s); molotov con daño en área de radio 3,5 m.
 - **Objetos:** balas 40% de probabilidad por enemigo (+15 a la reserva). Escudo 25% (+25 de chaleco). Botiquín: 3 por nivel, fijos (+40 de vida). Docmasita: 1 en el Nivel 1, en un punto al azar.
   - Reglas (acordadas por el equipo): cada enemigo suelta **como mucho un objeto** (un solo número al azar: 0-40 % balas, 40-65 % escudo, resto nada). Si el jugador ya tiene el máximo (vida, chaleco o reserva 180), el objeto **no se recoge** y se queda en el suelo. Se recogen con E.
 - **Cada nivel empieza con:** vida 100, chaleco 50, cargador 30, reserva 90.
