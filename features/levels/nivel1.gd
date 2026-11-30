@@ -1,0 +1,82 @@
+extends "res://features/levels/level_builder.gd"
+## Nivel 1: Infiltración en el Chapare.
+## Las piezas (suelo, zonas, coberturas, marcadores, triggers y muros) las
+## crea el constructor común (level_builder.gd) desde niveles.json.
+## Este script solo añade lo propio del Nivel 1:
+##   - Al empezar: pone un enemigo en cada marcador de enemigo y la Docmasita
+##     en UNO de sus candidatos al azar (docs/decisiones.md).
+##   N1_T_LEOJOBS → aparece Leojobs en N1_BOSS_LEOJOBS (una sola vez)
+##   N1_T_FIN     → carga el Nivel 2, solo si Leojobs ya murió
+
+## Escena de enemigo según el "tipo" del marcador (metadato del JSON).
+## Leojobs no está aquí: aparece con su trigger.
+const ENEMY_SCENES: Dictionary = {
+	"palo": "res://features/enemies/club/club.tscn",
+	"armado": "res://features/enemies/armed/armed.tscn",
+}
+const LEOJOBS_SCENE: String = "res://features/enemies/leojobs/leojobs.tscn"
+const DOCMASITA_SCENE: String = "res://features/pickups/docmasita_pickup.tscn"
+## Prefijo de los marcadores candidatos a Docmasita en niveles.json.
+const DOCMASITA_PREFIX: String = "N1_D"
+
+var _leojobs_defeated: bool = false
+var _leojobs_spawned: bool = false
+
+
+func _ready() -> void:
+	super._ready()
+	$N1_T_LEOJOBS.body_entered.connect(_on_leojobs_trigger_entered)
+	$N1_T_FIN.body_entered.connect(_on_fin_trigger_entered)
+	Events.enemy_died.connect(_on_enemy_died)
+	_spawn_enemies()
+	_spawn_docmasita()
+
+
+## Pone un enemigo encima de cada marcador cuyo "tipo" esté en ENEMY_SCENES.
+func _spawn_enemies() -> void:
+	for child: Node in get_children():
+		var marker: Marker3D = child as Marker3D
+		if marker == null:
+			continue
+		var type: String = marker.get_meta("tipo", "")
+		if ENEMY_SCENES.has(type):
+			_spawn_at(ENEMY_SCENES[type], marker)
+
+
+## Elige uno de los candidatos N1_Dxx al azar y pone ahí la Docmasita.
+func _spawn_docmasita() -> void:
+	var candidates: Array[Marker3D] = []
+	for child: Node in get_children():
+		if child is Marker3D and child.name.begins_with(DOCMASITA_PREFIX):
+			candidates.append(child)
+	if not candidates.is_empty():
+		_spawn_at(DOCMASITA_SCENE, candidates.pick_random())
+
+
+## Instancia la escena en la posición del marcador y la agrega al nivel.
+func _spawn_at(scene_path: String, marker: Marker3D) -> void:
+	var scene: PackedScene = load(scene_path)
+	if scene == null:
+		return
+	var node: Node3D = scene.instantiate()
+	add_child(node)
+	node.global_position = marker.global_position
+
+
+## Cuando el jugador cruza N1_T_LEOJOBS, aparece Leojobs (una sola vez).
+func _on_leojobs_trigger_entered(body: Node3D) -> void:
+	if body.is_in_group("player") and not _leojobs_spawned:
+		_leojobs_spawned = true
+		_spawn_at(LEOJOBS_SCENE, $N1_BOSS_LEOJOBS)
+
+
+## Cuando el jugador cruza N1_T_FIN, pasa al Nivel 2 solo si Leojobs cayó.
+func _on_fin_trigger_entered(body: Node3D) -> void:
+	if body.is_in_group("player") and _leojobs_defeated:
+		Game.change_level("nivel2")
+
+
+## Escucha enemy_died para saber cuándo cae Leojobs.
+func _on_enemy_died(enemy: Node) -> void:
+	if enemy.is_in_group("leojobs"):
+		_leojobs_defeated = true

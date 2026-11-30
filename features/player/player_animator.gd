@@ -39,11 +39,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _dead:
 		return
-	if _action == "reload" and not _rifle.is_reloading():
+	if _action in ["reload", "reload_still"] and not _rifle.is_reloading():
 		_action = ""  # se canceló (por ejemplo, al cambiar de arma)
 	if _rifle.is_reloading() and _action in ["", "shoot"]:
+		# Quieto usa Reloading.fbx (reload_still); en movimiento usa Reload.fbx.
+		var reload_anim: String = "reload"
+		if _flat_speed() < MOVE_THRESHOLD and has_animation("reload_still"):
+			reload_anim = "reload_still"
 		# La animación dura más que la recarga: se acelera para que coincidan.
-		_play_action("reload", get_animation("reload").length / _rifle.stats.reload_time)
+		_play_action(reload_anim, get_animation(reload_anim).length / _rifle.stats.reload_time)
 	if _action != "":
 		return
 	if not _player.is_on_floor():

@@ -16,9 +16,15 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | HealthComponent (vida, chaleco, muerte; lo usan todos) | eliseo | `core/` | `health_component.gd`, `test/health_component_test.tscn` | hecho |
 | Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
 | Vida, chaleco y muerte del jugador | eliseo | `features/player/` | `player.gd` (`_setup_health`, `_on_died`), nodo `HealthComponent` en `player.tscn`, `test/damage_pad.gd` | hecho |
+| Base de enemigo y hombre con palo | leonel | `features/enemies/` | `enemy_stats.gd`, `enemy_base.gd`, `club/club.gd`, `club/club.tscn`, `data/enemies/club.tres`, `club/test/club_test.tscn` | hecho |
+| Leojobs, minijefe del Nivel 1 | leonel | `features/enemies/leojobs/` | `leojobs.gd`, `leojobs.tscn`, `data/enemies/leojobs.tres`, `leojobs/test/leojobs_test.tscn` | hecho |
+| Enemigo armado, guardia y proyectil | leonel | `features/enemies/` | `armed/armed.gd`, `armed/armed.tscn`, `projectile/projectile.gd`, `projectile/projectile.tscn`, `data/enemies/armed.tres`, `data/enemies/guard.tres`, `armed/test/armed_test.tscn` | hecho |
+| Nivel 1: Infiltración en el Chapare | leonel | `features/levels/` | `nivel1.gd`, `nivel1.tscn`, `data/levels/niveles.json`, `tools/build_nivel1.gd` + `tools/nivel1_decor.gd` (usa el constructor común `level_builder.gd`; enemigos y Docmasita aparecen al empezar) | hecho |
+| Mono con cuchillo | leonel | `features/enemies/monkey/` | `monkey.gd`, `monkey.tscn`, `data/enemies/monkey.tres`, `monkey/test/monkey_test.tscn` | hecho |
 | Fusil (disparo, munición, recarga, apuntar) | eliseo | `features/weapons/` | `rifle.tscn`, `rifle.gd`, `rifle_stats.gd`, `bullet_tracer.gd` (efecto), `data/weapons/rifle.tres`; en el jugador: nodo `CameraPivot/Rifle`, zoom en `player_camera.gd`; prueba: `features/player/test/target.gd` | hecho |
 | Cuerpo a cuerpo y cambio de arma (Q) | eliseo | `features/weapons/` | `melee.tscn`, `melee.gd`, `melee_stats.gd`, `data/weapons/melee.tres`; en el jugador: nodo `CameraPivot/Melee`, `_equip()` en `player.gd`; señal `player_weapon_changed` | hecho |
 | Objetos recogibles y drops (botiquín, balas, escudo) | eliseo | `features/pickups/` | `pickup.tscn`, `pickup.gd`, `pickup_stats.gd`, `drop_spawner.tscn`, `drop_spawner.gd`, `data/pickups/{medkit,ammo,armor}.tres`; en el jugador: `collect()` | hecho |
+| Constructor de niveles y arena del Nivel 2 | edwin | `features/levels/` | `level_builder.gd` (lee `data/levels/niveles.json`), `level_pieces.gd` (piezas), `nivel2.tscn` (generada, con `DropSpawner` y botiquines) | hecho |
 | Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
@@ -34,6 +40,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Qué pasa al recoger cada tipo | `features/player/player.gd` | `collect()` |
 | Cuándo pasa de caminar a correr en la animación | `features/player/player_animator.gd` | `RUN_THRESHOLD`, `MOVE_THRESHOLD` |
 | Qué clip de Mixamo usa cada animación extra | `tools/build_animation_library.gd` | `CLIPS` (y volver a correrlo) |
+| Posición o tamaño de una cobertura, spawn o trigger | `data/levels/niveles.json` | su `"pos"`, `"tam"`, `"rot_y"` (y regenerar la escena) |
+| Qué nivel arma el constructor | la escena del nivel, nodo raíz | `level_id` |
 | Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
 | Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
@@ -42,6 +50,7 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |
 | Distancia de la cámara | `features/player/player.tscn` | nodo `SpringArm3D`, `Spring Length` |
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
+| Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 
 ## Señales importantes (`Events`)
 `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.

@@ -25,6 +25,7 @@ const CHARACTERS: Dictionary = {
 		"die": "reactions_deaths/Death.fbx",
 		"jump": "rifle/Rifle_Jump.fbx",
 		"reload": "rifle/Reload.fbx",
+		"reload_still": "rifle/Reloading.fbx",
 		"crouch": "locomotion/Walk_Crouching_Forward.fbx",
 	},
 	"monkey":
