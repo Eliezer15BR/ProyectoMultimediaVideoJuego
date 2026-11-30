@@ -53,14 +53,28 @@ static func cover_material(type: String) -> StandardMaterial3D:
 static func add_environment(root: Node3D) -> void:
 	var light: DirectionalLight3D = DirectionalLight3D.new()
 	light.name = "DirectionalLight3D"
-	light.rotation_degrees = Vector3(-50, 35, 0)
+	light.rotation_degrees = Vector3(-42, 35, 0)
+	light.light_color = Color(1.0, 0.92, 0.78)
+	light.light_energy = 1.45
 	light.shadow_enabled = true
-	light.light_energy = 1.2
+	light.directional_shadow_max_distance = 160.0
+	light.directional_shadow_blend_splits = true
 	root.add_child(light)
+	var sky_mat: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.24, 0.48, 0.82)
+	sky_mat.sky_horizon_color = Color(0.76, 0.82, 0.78)
+	sky_mat.ground_bottom_color = Color(0.14, 0.22, 0.12)
+	sky_mat.ground_horizon_color = Color(0.55, 0.65, 0.50)
 	var env: Environment = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = Sky.new()
-	env.sky.sky_material = ProceduralSkyMaterial.new()
+	env.sky.sky_material = sky_mat
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.65
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.68, 0.78, 0.74)
+	env.fog_density = 0.0028
 	var world_env: WorldEnvironment = WorldEnvironment.new()
 	world_env.name = "WorldEnvironment"
 	world_env.environment = env
@@ -119,16 +133,6 @@ static func add_gate(root: Node3D) -> void:
 	_box(gate, "PillarRight", Vector3(6, 3, -353), Vector3(2, 6, 2), stone)
 	_box(gate, "GateBeam", Vector3(0, 6.5, -353), Vector3(15, 1.5, 2.2), wood)
 	_box(gate, "GateDoor", Vector3(0, 2.75, -353.2), Vector3(10, 5.5, 0.6), wood)
-
-
-## Paredes de roca perimetrales para cerrar visualmente los bordes del Nivel 1.
-static func add_perimeter_walls(root: Node3D) -> void:
-	var walls: Node3D = _group(root, "PerimeterWalls")
-	var cliff: StandardMaterial3D = material(Color(0.38, 0.36, 0.33), TEX_ROCK)
-	_box(walls, "WallWest", Vector3(-46, 3.5, -175), Vector3(2, 7.5, 382), cliff)
-	_box(walls, "WallEast", Vector3(46, 3.5, -175), Vector3(2, 7.5, 382), cliff)
-	_box(walls, "WallSouth", Vector3(0, 3.5, 16), Vector3(94, 7.5, 2), cliff)
-	_box(walls, "WallNorth", Vector3(0, 3.5, -366), Vector3(94, 7.5, 2), cliff)
 
 
 static func _group(root: Node3D, group_name: String) -> Node3D:

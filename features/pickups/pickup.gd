@@ -102,7 +102,7 @@ func _normalize_size(node: Node3D) -> void:
 	for child: Node in node.find_children("*", "MeshInstance3D", true, false):
 		var mi := child as MeshInstance3D
 		if mi.mesh != null:
-			var b: AABB = mi.mesh.get_aabb()
+			var b: AABB = _relative_xform(mi, node) * mi.mesh.get_aabb()
 			total = b if not has_mesh else total.merge(b)
 			has_mesh = true
 	if not has_mesh:
@@ -112,6 +112,16 @@ func _normalize_size(node: Node3D) -> void:
 		var factor: float = TARGET_SIZE / max_dim
 		node.scale = Vector3.ONE * factor
 		node.position = -total.get_center() * factor
+
+
+func _relative_xform(node: Node3D, root: Node3D) -> Transform3D:
+	var xform: Transform3D = Transform3D.IDENTITY
+	var cur: Node = node
+	while cur != null and cur != root:
+		if cur is Node3D:
+			xform = (cur as Node3D).transform * xform
+		cur = cur.get_parent()
+	return xform
 
 
 func _on_body_entered(body: Node3D) -> void:

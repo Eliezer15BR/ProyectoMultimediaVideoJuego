@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="21_7vq57"]
 [ext_resource type="PackedScene" path="res://features/pickups/drop_spawner.tscn" id="22_drops"]
 [ext_resource type="Script" path="res://features/levels/ambient_birds.gd" id="23_birds"]
+[ext_resource type="Script" path="res://features/levels/nivel1_landscape.gd" id="24_landscape"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lhmwp"]
 size = Vector3(90, 0.2, 380)
@@ -537,6 +538,10 @@ size = Vector3(90, 4, 1)
 size = Vector3(90, 4, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vpko2"]
+sky_top_color = Color(0.24, 0.48, 0.82, 1)
+sky_horizon_color = Color(0.76, 0.82, 0.78, 1)
+ground_bottom_color = Color(0.14, 0.22, 0.12, 1)
+ground_horizon_color = Color(0.55, 0.65, 0.5, 1)
 
 [sub_resource type="Sky" id="Sky_f73yw"]
 sky_material = SubResource("ProceduralSkyMaterial_vpko2")
@@ -544,6 +549,12 @@ sky_material = SubResource("ProceduralSkyMaterial_vpko2")
 [sub_resource type="Environment" id="Environment_2tifl"]
 background_mode = 2
 sky = SubResource("Sky_f73yw")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.68, 0.78, 0.74, 1)
+fog_density = 0.0028
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7a34"]
 albedo_color = Color(0.55, 0.42, 0.28, 1)
@@ -679,25 +690,6 @@ size = Vector3(10, 5.5, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pmmcl"]
 size = Vector3(10, 5.5, 0.6)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cliff"]
-albedo_color = Color(0.38, 0.36, 0.33, 1)
-albedo_texture = ExtResource("2_lgdi8")
-roughness = 0.92
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
-size = Vector3(2, 7.5, 382)
-
-[sub_resource type="BoxMesh" id="BoxMesh_wall_side"]
-size = Vector3(2, 7.5, 382)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
-size = Vector3(94, 7.5, 2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_wall_end"]
-size = Vector3(94, 7.5, 2)
 
 [node name="Nivel1" type="Node3D" unique_id=535069950]
 script = ExtResource("1_dyb45")
@@ -1398,8 +1390,11 @@ shape = SubResource("BoxShape3D_m6s02")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=319692678]
 transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76604444, -0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
-light_energy = 1.2
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.45
 shadow_enabled = true
+directional_shadow_max_distance = 160.0
+directional_shadow_blend_splits = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=262135615]
 environment = SubResource("Environment_2tifl")
@@ -1699,51 +1694,8 @@ shape = SubResource("BoxShape3D_ypvep")
 material_override = SubResource("StandardMaterial3D_mttek")
 mesh = SubResource("BoxMesh_pmmcl")
 
-[node name="PerimeterWalls" type="Node3D" parent="."]
-
-[node name="WallWest" type="StaticBody3D" parent="PerimeterWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 3.5, -175)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallWest"]
-shape = SubResource("BoxShape3D_wall_side")
-
-[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallWest"]
-material_override = SubResource("StandardMaterial3D_cliff")
-mesh = SubResource("BoxMesh_wall_side")
-
-[node name="WallEast" type="StaticBody3D" parent="PerimeterWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 3.5, -175)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallEast"]
-shape = SubResource("BoxShape3D_wall_side")
-
-[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallEast"]
-material_override = SubResource("StandardMaterial3D_cliff")
-mesh = SubResource("BoxMesh_wall_side")
-
-[node name="WallSouth" type="StaticBody3D" parent="PerimeterWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 16)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallSouth"]
-shape = SubResource("BoxShape3D_wall_end")
-
-[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallSouth"]
-material_override = SubResource("StandardMaterial3D_cliff")
-mesh = SubResource("BoxMesh_wall_end")
-
-[node name="WallNorth" type="StaticBody3D" parent="PerimeterWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -366)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallNorth"]
-shape = SubResource("BoxShape3D_wall_end")
-
-[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallNorth"]
-material_override = SubResource("StandardMaterial3D_cliff")
-mesh = SubResource("BoxMesh_wall_end")
+[node name="Landscape" type="Node3D" parent="."]
+script = ExtResource("24_landscape")
 
 [node name="AmbientBirds" type="Node3D" parent="."]
 script = ExtResource("23_birds")
