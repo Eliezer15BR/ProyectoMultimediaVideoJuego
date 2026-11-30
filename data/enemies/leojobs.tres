@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_enemy_stats")
-max_health = 500
+max_health = 1000
 patrol_speed = 4.0
 chase_speed = 4.0
 patrol_radius = 3.0

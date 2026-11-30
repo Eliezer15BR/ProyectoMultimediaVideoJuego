@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="3_6o3r4"]
 [ext_resource type="PackedScene" uid="uid://j1dts7bemixs" path="res://assets/inventario_assets/characters_and_creatures/universal_base_characters/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="4_char"]
 [ext_resource type="Script" path="res://features/enemies/human_animator.gd" id="5_anim"]
+[ext_resource type="PackedScene" uid="uid://cu3hwsj3tdlwp" path="res://assets/inventario_assets/characters_and_creatures/universal_base_characters/Base Characters/Godot - UE/Hair_Beard.gltf" id="6_beard"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g7n5r"]
 radius = 0.4
@@ -35,6 +36,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=592820743]
 script = ExtResource("5_anim")
+
+[node name="Beard" type="Node3D" parent="Visual" unique_id=592820744 instance=ExtResource("6_beard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="ClubWeapon" type="MeshInstance3D" parent="." unique_id=592820742]
 transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0.35, 1.05, -0.35)

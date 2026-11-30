@@ -11,6 +11,9 @@ const TREES: Array[String] = [
 	"CommonTree_3.gltf",
 	"CommonTree_4.gltf",
 	"CommonTree_5.gltf",
+	"GiantPine_1.gltf",
+	"GiantPine_2.gltf",
+	"GiantPine_3.gltf",
 ]
 const BUSH: String = NATURE + "glTF/Bush_Common.gltf"
 
@@ -80,16 +83,28 @@ func _add_dense_vegetation() -> void:
 	var bush_scene: PackedScene = load(BUSH) as PackedScene if ResourceLoader.exists(BUSH) else null
 	if tree_scenes.is_empty():
 		return
-	for i: int in 72:
-		var z: float = 12.0 - float(i) * 5.3
+	# Anillo interno: X 26–38, cada 3.8 m a lo largo de los 380 m del nivel
+	for i: int in 100:
+		var z: float = 12.0 - float(i) * 3.8
 		for side: float in [-1.0, 1.0]:
-			var x_inner: float = side * (34.0 + float((i * 7) % 10))
-			_spawn(tree_scenes[i % tree_scenes.size()], Vector3(x_inner, 0.0, z), 1.9 + float(i % 3) * 0.35, float((i * 47) % 360))
-			var x_outer: float = side * (50.0 + float((i * 11) % 16))
-			_spawn(tree_scenes[(i + 2) % tree_scenes.size()], Vector3(x_outer, 0.0, z - 2.5), 2.5 + float(i % 4) * 0.4, float((i * 73) % 360))
-			if bush_scene != null and i % 2 == 0:
-				var bx: float = side * (22.0 + float((i * 5) % 18))
-				_spawn(bush_scene, Vector3(bx, 0.0, z - 1.5), 1.4 + float(i % 2) * 0.4, float((i * 31) % 360))
+			# Anillo 1 (cerca del camino)
+			var x_inner: float = side * (27.0 + float((i * 7) % 11))
+			_spawn(tree_scenes[i % tree_scenes.size()], Vector3(x_inner, 0.0, z),
+				2.0 + float(i % 4) * 0.3, float((i * 47) % 360))
+			# Anillo 2 (a mitad)
+			var x_mid: float = side * (40.0 + float((i * 11) % 12))
+			_spawn(tree_scenes[(i + 1) % tree_scenes.size()], Vector3(x_mid, 0.0, z - 1.8),
+				2.4 + float(i % 3) * 0.4, float((i * 73) % 360))
+			# Anillo 3 (exterior profundo)
+			var x_outer: float = side * (55.0 + float((i * 13) % 18))
+			_spawn(tree_scenes[(i + 2) % tree_scenes.size()], Vector3(x_outer, 0.0, z - 3.5),
+				2.8 + float(i % 4) * 0.45, float((i * 59) % 360))
+			# Arbustos entre anillos
+			if bush_scene != null:
+				var bx1: float = side * (22.0 + float((i * 5) % 14))
+				_spawn(bush_scene, Vector3(bx1, 0.0, z - 0.9), 1.5 + float(i % 2) * 0.4, float((i * 31) % 360))
+				var bx2: float = side * (33.0 + float((i * 9) % 10))
+				_spawn(bush_scene, Vector3(bx2, 0.0, z - 2.2), 1.3 + float(i % 3) * 0.3, float((i * 43) % 360))
 
 
 ## Árboles con colisión sólida junto/en el camino y montones de arbustos.
@@ -103,12 +118,19 @@ func _add_roadside_trees_and_bushes() -> void:
 	if tree_scenes.is_empty():
 		return
 	var road_trees: Array[Vector3] = [
-		Vector3(-9.5, 0, -22), Vector3(10.5, 0, -34), Vector3(-7.5, 0, -52),
-		Vector3(8.0, 0, -68), Vector3(-11.0, 0, -88), Vector3(7.0, 0, -104),
+		Vector3(-9.5, 0, -22),  Vector3(10.5, 0, -34),  Vector3(-7.5, 0, -52),
+		Vector3(8.0,  0, -68),  Vector3(-11.0, 0, -88), Vector3(7.0,  0, -104),
 		Vector3(-8.5, 0, -126), Vector3(11.5, 0, -142), Vector3(-7.0, 0, -162),
-		Vector3(9.0, 0, -184), Vector3(-10.5, 0, -204), Vector3(7.5, 0, -224),
+		Vector3(9.0,  0, -184), Vector3(-10.5, 0, -204),Vector3(7.5,  0, -224),
 		Vector3(-8.0, 0, -246), Vector3(10.5, 0, -268), Vector3(-9.0, 0, -288),
-		Vector3(8.5, 0, -308), Vector3(-11.0, 0, -328), Vector3(11.0, 0, -338),
+		Vector3(8.5,  0, -308), Vector3(-11.0, 0, -328),Vector3(11.0, 0, -338),
+		# Segunda ola — más árboles sobre los caminos para sensación de selva
+		Vector3(-6.5, 0, -15),  Vector3(12.0, 0, -44),  Vector3(-10.0, 0, -62),
+		Vector3(6.5,  0, -78),  Vector3(-12.0, 0, -98), Vector3(9.5,  0, -116),
+		Vector3(-7.0, 0, -136), Vector3(10.0, 0, -154), Vector3(-9.5, 0, -172),
+		Vector3(7.0,  0, -194), Vector3(-8.5, 0, -214), Vector3(11.0, 0, -234),
+		Vector3(-9.0, 0, -256), Vector3(8.0,  0, -278), Vector3(-10.0, 0, -298),
+		Vector3(9.5,  0, -318), Vector3(-7.5, 0, -342), Vector3(12.5, 0, -352),
 	]
 	for i: int in road_trees.size():
 		var p: Vector3 = road_trees[i]

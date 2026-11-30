@@ -16,11 +16,16 @@ const ENEMY_SCENES: Dictionary = {
 }
 const LEOJOBS_SCENE: String = "res://features/enemies/leojobs/leojobs.tscn"
 const DOCMASITA_SCENE: String = "res://features/pickups/docmasita_pickup.tscn"
+const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 ## Prefijo de los marcadores candidatos a Docmasita en niveles.json.
 const DOCMASITA_PREFIX: String = "N1_D"
+## Monos que salen por los lados del mapa cada MONKEY_WAVE_INTERVAL segundos.
+const MONKEY_WAVE_COUNT: int = 6
+const MONKEY_WAVE_INTERVAL: float = 30.0
 
 var _leojobs_defeated: bool = false
 var _leojobs_spawned: bool = false
+var _monkey_wave_timer: Timer = null
 
 
 func _ready() -> void:
@@ -30,6 +35,17 @@ func _ready() -> void:
 	Events.enemy_died.connect(_on_enemy_died)
 	_spawn_enemies()
 	_spawn_docmasita()
+	_start_monkey_waves()
+
+
+## Inicia el timer que suelta 6 monos por los lados del mapa cada 30 s.
+func _start_monkey_waves() -> void:
+	_monkey_wave_timer = Timer.new()
+	_monkey_wave_timer.name = "MonkeyWaveTimer"
+	_monkey_wave_timer.wait_time = MONKEY_WAVE_INTERVAL
+	_monkey_wave_timer.autostart = true
+	_monkey_wave_timer.timeout.connect(_spawn_ambient_monkeys)
+	add_child(_monkey_wave_timer)
 
 
 ## Pone un enemigo encima de cada marcador cuyo "tipo" esté en ENEMY_SCENES.
@@ -81,3 +97,18 @@ func _on_fin_trigger_entered(body: Node3D) -> void:
 func _on_enemy_died(enemy: Node) -> void:
 	if enemy.is_in_group("leojobs"):
 		_leojobs_defeated = true
+
+
+## Suelta MONKEY_WAVE_COUNT monos desde los bordes del mapa (X ≈ ±43).
+## Se llama cada MONKEY_WAVE_INTERVAL segundos automáticamente.
+func _spawn_ambient_monkeys() -> void:
+	var packed: PackedScene = load(MONKEY_SCENE)
+	if packed == null:
+		return
+	for i: int in MONKEY_WAVE_COUNT:
+		var m: Node3D = packed.instantiate()
+		# Alternar borde izquierdo/derecho; Z aleatoria a lo largo del nivel
+		var side: float = -43.0 if i % 2 == 0 else 43.0
+		var z: float = randf_range(-10.0, -340.0)
+		add_child(m)
+		m.global_position = Vector3(side, 0.1, z)
