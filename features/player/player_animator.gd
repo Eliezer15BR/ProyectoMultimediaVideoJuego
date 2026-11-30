@@ -52,7 +52,10 @@ func _process(_delta: float) -> void:
 	var anim_name: String = _locomotion()
 	play(anim_name, BLEND_TIME)
 	# No hay clip de "agachado quieto": se congela el de caminar agachado.
-	if anim_name == "crouch" and _flat_speed() < MOVE_THRESHOLD:
+	# Se espera BLEND_TIME para que termine la mezcla y se vea agachado
+	# (si se pausa enseguida, la mezcla se congela todavía de pie).
+	var still: bool = _flat_speed() < MOVE_THRESHOLD
+	if anim_name == "crouch" and still and current_animation_position >= BLEND_TIME:
 		pause()
 
 
