@@ -46,12 +46,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_collect()
 
 
-## Habilita la Docmasita en el HUD (slot F) y destruye el pickup del mundo.
+## Avisa por Events que se recogió (lo escuchan el jugador y el HUD)
+## y destruye el pickup del mundo.
 func _collect() -> void:
-	for node: Node in get_tree().root.find_children("*", "CanvasLayer", true, false):
-		if node.has_method("set_docmasita_available"):
-			node.set_docmasita_available(true)
-			break
+	Events.docmasita_collected.emit()
 	queue_free()
 
 

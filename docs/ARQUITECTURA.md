@@ -26,6 +26,8 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Objetos recogibles y drops (botiquín, balas, escudo) | eliseo | `features/pickups/` | `pickup.tscn`, `pickup.gd`, `pickup_stats.gd`, `drop_spawner.tscn`, `drop_spawner.gd`, `data/pickups/{medkit,ammo,armor}.tres`; en el jugador: `collect()` | hecho |
 | Constructor de niveles y arena del Nivel 2 | edwin | `features/levels/` | `level_builder.gd` (lee `data/levels/niveles.json`), `level_pieces.gd` (piezas), `nivel2.tscn` (generada, con `DropSpawner` y botiquines) | hecho |
 | Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
+| HUD conectado al juego (valores iniciales, cambio de arma, recarga) | eliseo (HUD de edwin) | `features/ui/hud/` | `hud.gd` (`_connect_events`, `_on_weapon_changed`); `player.gd` `_announce_state()`; `rifle.gd` emite `player_reload_started` | hecho |
+| Docmasita (recoger con E, inmunidad 10 s con F) | eliseo | `features/player/`, `features/pickups/` | `docmasita_power.gd` (creado en `player.gd` `_add_docmasita_power()`), `docmasita_pickup.tscn/.gd`, `player_stats.gd` `docmasita_duration`; el HUD escucha `docmasita_collected` y `docmasita_activated` | hecho |
 | General ChuChus, fase 1 (persecución, melee y objetos lanzados) | edwin | `features/enemies/chuchus/` | `chuchus.gd`, `chuchus_thrower.gd`, `chuchus.tscn`, `chuchus_stats.gd`, `thrown_object.gd`, `thrown_visuals.gd`, `thrown_object.tscn`, `data/bosses/chuchus.tres`, `test/chuchus_test.{gd,tscn}`, `tools/{build_chuchus_scenes,chuchus_test_builder}.gd` | hecho |
 | General ChuChus, fases 2 y 3 (escudo, reservas, 8 refuerzos, rugido y +20%) | edwin | `features/enemies/chuchus/` | `chuchus_phases.gd`, `chuchus_reinforcements.gd`, `chuchus_phase_visuals.gd`, `chuchus_motion.gd`, nodo `ChuchusPhases` en `chuchus.tscn`, `data/bosses/chuchus.tres` | hecho |
 | Nivel 2: La hacienda de ChuChus (terreno, atardecer, props y jefe) | edwin | `features/levels/` | `nivel2.gd`, `nivel2.tscn`, `tools/build_nivel2.gd`, `tools/nivel2_decor.gd`, `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` (usa `level_builder.gd`; Player, HUD, botiquines, DropSpawner y spawn de ChuChus) | hecho |
@@ -53,6 +55,9 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |
 | Distancia de la cámara | `features/player/player.tscn` | nodo `SpringArm3D`, `Spring Length` |
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
+| Texto del arma en el HUD | `features/ui/hud/hud.gd` | `_on_weapon_changed()` |
+| Qué señales escucha el HUD | `features/ui/hud/hud.gd` | `_connect_events()` |
+| Duración de la inmunidad de la Docmasita | `data/player/player_stats.tres` | `docmasita_duration` |
 | Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 | Vida, velocidad, melee, lanzamiento, tiempos de vuelo o radio de molotov de ChuChus | `data/bosses/chuchus.tres` | Inspector (`max_health`, `move_speed`, `melee_*`, `throw_*`, `min_flight_time`, `max_flight_time`, `molotov_*`, `crate_damage`, `can_damage`) |
 | Apariencia placeholder de molotov, caja, lata o explosión | `features/enemies/chuchus/thrown_visuals.gd` | `apply_mesh()`, `play_blast()` |
@@ -62,4 +67,4 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Helicóptero, reservas de planta, selva o cerros del Nivel 2 | `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` | `_add_helicopter()`, `_add_plant_reserves()`, `OUTER_PROPS`, `add_all()` (y regenerar con `tools/build_nivel2.gd`) |
 
 ## Señales importantes (`Events`)
-`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`, `player_reload_started`, `docmasita_collected`, `docmasita_activated`.

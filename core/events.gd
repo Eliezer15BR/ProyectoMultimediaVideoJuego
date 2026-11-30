@@ -12,3 +12,6 @@ signal enemy_died(enemy: Node)
 signal boss_health_changed(boss_name: String, current: int, maximum: int)
 signal boss_phase_changed(boss_name: String, phase: int)
 signal level_completed(level_id: String)
+signal player_reload_started(duration: float)
+signal docmasita_collected
+signal docmasita_activated(duration: float)
