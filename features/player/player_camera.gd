@@ -4,6 +4,7 @@ extends Node3D
 ## (así W va hacia donde miras) y giran este pivote arriba/abajo, con límites.
 
 @onready var _player: CharacterBody3D = get_parent()
+@onready var _camera: Camera3D = $SpringArm3D/Camera3D
 
 
 func _ready() -> void:
@@ -21,8 +22,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	_look(motion.relative.x * sensitivity, motion.relative.y * sensitivity)
 
 
-## Stick derecho: gira cada frame según cuánto está inclinado.
 func _process(delta: float) -> void:
+	_update_zoom(delta)
+	_look_with_stick(delta)
+
+
+## Mantener aim acerca la cámara (baja el FOV) poco a poco; al soltar, vuelve.
+func _update_zoom(delta: float) -> void:
+	var stats: PlayerStats = _player.stats
+	var target: float = stats.aim_fov if Input.is_action_pressed("aim") else stats.normal_fov
+	_camera.fov = lerpf(_camera.fov, target, minf(stats.aim_zoom_speed * delta, 1.0))
+
+
+## Stick derecho: gira cada frame según cuánto está inclinado.
+func _look_with_stick(delta: float) -> void:
 	var stick: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if stick == Vector2.ZERO:
 		return

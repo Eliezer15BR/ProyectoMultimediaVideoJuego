@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/pickups/pickup.gd" id="1_luk2s"]
+[ext_resource type="Resource" path="res://data/pickups/medkit.tres" id="2_6qnkw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ve1lj"]
+radius = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8bxu"]
+size = Vector3(0.4, 0.3, 0.4)
+
+[node name="Pickup" type="Area3D" unique_id=211365558]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_luk2s")
+stats = ExtResource("2_6qnkw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1119597525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_ve1lj")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=1078433564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_d8bxu")
+
+[node name="Prompt" type="Label3D" parent="." unique_id=1578410481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+visible = false
+billboard = 1
+text = "E: recoger"
+font_size = 40
+outline_size = 8
