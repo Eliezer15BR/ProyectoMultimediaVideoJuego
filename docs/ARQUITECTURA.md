@@ -19,6 +19,8 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Base de enemigo y hombre con palo | leonel | `features/enemies/` | `enemy_stats.gd`, `enemy_base.gd`, `club/club.gd`, `club/club.tscn`, `data/enemies/club.tres`, `club/test/club_test.tscn` | hecho |
 | Leojobs, minijefe del Nivel 1 | leonel | `features/enemies/leojobs/` | `leojobs.gd`, `leojobs.tscn`, `data/enemies/leojobs.tres`, `leojobs/test/leojobs_test.tscn` | hecho |
 | Enemigo armado, guardia y proyectil | leonel | `features/enemies/` | `armed/armed.gd`, `armed/armed.tscn`, `projectile/projectile.gd`, `projectile/projectile.tscn`, `data/enemies/armed.tres`, `data/enemies/guard.tres`, `armed/test/armed_test.tscn` | hecho |
+| Nivel 1: Infiltración en el Chapare | leonel | `features/levels/` | `nivel1.gd`, `nivel1.tscn`, `data/levels/niveles.json`, `tools/build_nivel1.gd` | hecho |
+| Mono con cuchillo | leonel | `features/enemies/monkey/` | `monkey.gd`, `monkey.tscn`, `data/enemies/monkey.tres`, `monkey/test/monkey_test.tscn` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
