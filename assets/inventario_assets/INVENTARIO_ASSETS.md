@@ -17,6 +17,7 @@ assets/
     ├── nature/                         # Vegetación, terreno, acantilados y campamento
     ├── structures/                     # Estructuras, casas, hacienda, cercas (lista para nuevas descargas)
     ├── props_cover/                    # Cajas, cofres, objetos de cobertura y props
+    ├── pickups/                        # Modelos 3D de botiquines y chalecos antibalas (.glb)
     ├── vehicles/                       # Helicóptero y vehículos low-poly
     ├── characters_and_creatures/       # Kits de personajes base y NPCs
     ├── revisar_manual/                 # Carpeta de revisión manual (actualmente limpia)
@@ -56,6 +57,14 @@ assets/
 | `treasure_chest/` | Cofre (`source/treasure_chest.fbx`) | `.fbx` + `textures/treasure_chest_uv.png` | Prop decorativo o contenedor |
 
 > **Nota:** Dentro de `assets/inventario_assets/characters_and_creatures/godot_village_npc_kit_lite/demo/village/` también hay props útiles listos en `.gltf` (`Crate_Wooden.gltf`, `Barrel.gltf`, `Bench.gltf`, `Bucket_Wooden_1.gltf`).
+
+### `assets/inventario_assets/pickups/`
+| Archivo | Contenido | Formato | Uso sugerido en el juego |
+|---|---|---|---|
+| `first_aid_kit.glb` | Botiquín estándar | `.glb` | Recogible de vida (`data/pickups/medkit.tres` en `features/pickups/`) |
+| `tactical_first_aid_kit.glb` | Botiquín táctico alternativo | `.glb` | Alternativa visual para botiquín (`medkit.tres`) |
+| `military_armor_vest.glb` | Chaleco antibalas militar | `.glb` | Recogible de escudo/chaleco (`data/pickups/armor.tres` en `features/pickups/`) |
+| `tactical_armor_vest.glb` | Chaleco antibalas táctico alternativo | `.glb` | Alternativa visual para chaleco (`armor.tres`) |
 
 ### `assets/inventario_assets/vehicles/`
 | Subcarpeta | Contenido | Formatos / Texturas | Uso sugerido en el juego |
