@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://86hd4veo3840"]
+
+[ext_resource type="Script" uid="uid://c2gehid30jwli" path="res://features/enemies/monkey/monkey.gd" id="1_716p1"]
+[ext_resource type="Resource" path="res://data/enemies/monkey.tres" id="2_plprc"]
+[ext_resource type="PackedScene" uid="uid://cqa6lga4fftyr" path="res://assets/models/monkey.glb" id="3_hnyrc"]
+[ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="3_whcbi"]
+[ext_resource type="AnimationLibrary" path="res://assets/animations/libraries/monkey.tres" id="4_fng6d"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4qcoi"]
+radius = 0.3
+height = 1.0
+
+[node name="Monkey" type="CharacterBody3D" unique_id=368412868]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_716p1")
+stats = ExtResource("2_plprc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1931457784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_4qcoi")
+
+[node name="Visual" type="Node3D" parent="." unique_id=704220138 instance=ExtResource("3_hnyrc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1211701444]
+libraries/ = ExtResource("4_fng6d")
+autoplay = &"walk"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=890740157]
+script = ExtResource("3_whcbi")
+max_health = 60
