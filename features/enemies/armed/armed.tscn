@@ -29,7 +29,7 @@ script = ExtResource("6_anim")
 aim_pose = true
 
 [node name="RifleWeapon" type="Node3D" parent="." unique_id=1731427963 instance=ExtResource("5_rifle")]
-transform = Transform3D(-6.99382e-09, 0, 0.16, 0, 0.16, 0, -0.16, 0, -6.99382e-09, 0.18, 1.25, -0.45)
+transform = Transform3D(-0.045, 0, -3.93402e-09, 0, 0.045, 0, 3.93402e-09, 0, -0.045, 0.2, 1.3, -0.42)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=634020996]
 script = ExtResource("3_hcd5f")

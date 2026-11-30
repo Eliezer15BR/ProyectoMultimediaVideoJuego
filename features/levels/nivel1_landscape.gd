@@ -24,6 +24,7 @@ func _ready() -> void:
 	_add_outer_ground()
 	_add_perimeter_fences()
 	_add_dense_vegetation()
+	_add_roadside_trees_and_bushes()
 	_add_chapare_mountains()
 
 
@@ -89,6 +90,52 @@ func _add_dense_vegetation() -> void:
 			if bush_scene != null and i % 2 == 0:
 				var bx: float = side * (22.0 + float((i * 5) % 18))
 				_spawn(bush_scene, Vector3(bx, 0.0, z - 1.5), 1.4 + float(i % 2) * 0.4, float((i * 31) % 360))
+
+
+## Árboles con colisión sólida junto/en el camino y montones de arbustos.
+func _add_roadside_trees_and_bushes() -> void:
+	var tree_scenes: Array[PackedScene] = []
+	for f: String in TREES:
+		var path: String = NATURE + "glTF/" + f
+		if ResourceLoader.exists(path):
+			tree_scenes.append(load(path) as PackedScene)
+	var bush_scene: PackedScene = load(BUSH) as PackedScene if ResourceLoader.exists(BUSH) else null
+	if tree_scenes.is_empty():
+		return
+	var road_trees: Array[Vector3] = [
+		Vector3(-9.5, 0, -22), Vector3(10.5, 0, -34), Vector3(-7.5, 0, -52),
+		Vector3(8.0, 0, -68), Vector3(-11.0, 0, -88), Vector3(7.0, 0, -104),
+		Vector3(-8.5, 0, -126), Vector3(11.5, 0, -142), Vector3(-7.0, 0, -162),
+		Vector3(9.0, 0, -184), Vector3(-10.5, 0, -204), Vector3(7.5, 0, -224),
+		Vector3(-8.0, 0, -246), Vector3(10.5, 0, -268), Vector3(-9.0, 0, -288),
+		Vector3(8.5, 0, -308), Vector3(-11.0, 0, -328), Vector3(11.0, 0, -338),
+	]
+	for i: int in road_trees.size():
+		var p: Vector3 = road_trees[i]
+		_spawn_solid_tree(tree_scenes[i % tree_scenes.size()], p, 1.55 + float(i % 3) * 0.25, float((i * 53) % 360))
+		if bush_scene != null:
+			_spawn(bush_scene, p + Vector3(1.6 if p.x < 0 else -1.6, 0, 1.2), 1.35, float(i * 37))
+	if bush_scene != null:
+		for j: int in 65:
+			var bz: float = -8.0 - float(j) * 5.2
+			var side: float = -1.0 if j % 2 == 0 else 1.0
+			var bx: float = side * (9.5 + float((j * 9) % 24))
+			_spawn(bush_scene, Vector3(bx, 0, bz), 1.2 + float(j % 3) * 0.35, float((j * 61) % 360))
+
+
+func _spawn_solid_tree(scene: PackedScene, pos: Vector3, s: float, rot_y: float) -> void:
+	_spawn(scene, pos, s, rot_y)
+	var body := StaticBody3D.new()
+	body.position = pos + Vector3(0.0, 2.2, 0.0)
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var col := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 0.55
+	cyl.height = 4.4
+	col.shape = cyl
+	body.add_child(col)
+	add_child(body)
 
 
 ## Anillo de montañas low-poly facetadas alrededor del valle del Chapare.

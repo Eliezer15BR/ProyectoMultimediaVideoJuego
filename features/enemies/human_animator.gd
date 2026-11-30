@@ -56,12 +56,22 @@ func _build_library() -> void:
 
 ## Rota un hueso respecto a su reposo usando un eje en el espacio del modelo.
 func _rot_bone(bone_name: String, axis: Vector3, angle_rad: float) -> Quaternion:
+	return _rot_bone_q(bone_name, Quaternion(axis.normalized(), angle_rad))
+
+
+func _rot_bone_q(bone_name: String, q_world: Quaternion) -> Quaternion:
 	var idx: int = _sk.find_bone(bone_name)
 	if idx == -1:
 		return Quaternion.IDENTITY
-	var q_world: Quaternion = Quaternion(axis.normalized(), angle_rad)
 	var g_inv: Quaternion = _g_rest[idx].inverse()
 	return (_l_rest[idx] * g_inv * q_world * _g_rest[idx]).normalized()
+
+
+## Lleva el brazo desde T-pose: drop_z lo baja al costado; fwd_y lo gira al frente.
+func _arm_pose(is_right: bool, drop_z: float, fwd_y: float) -> Quaternion:
+	var s: float = 1.0 if is_right else -1.0
+	var q: Quaternion = Quaternion(Vector3.UP, s * fwd_y) * Quaternion(Vector3.BACK, s * drop_z)
+	return q
 
 
 func _add_rot_key(anim: Animation, bone: String, time: float, q: Quaternion) -> void:
@@ -76,13 +86,11 @@ func _add_rot_key(anim: Animation, bone: String, time: float, q: Quaternion) -> 
 
 
 func _apply_aim_arms(anim: Animation, t: float, recoil: float = 0.0) -> void:
-	var pitch: float = -1.35 - recoil
-	_add_rot_key(anim, "upperarm_r", t, _rot_bone("upperarm_r", Vector3.RIGHT, pitch))
-	_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.RIGHT, -0.35))
-	_add_rot_key(
-		anim, "upperarm_l", t, _rot_bone("upperarm_l", Vector3.RIGHT, -1.25 - recoil * 0.6)
-	)
-	_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.RIGHT, -0.65))
+	var drop: float = 0.35 - recoil
+	_add_rot_key(anim, "upperarm_r", t, _rot_bone_q("upperarm_r", _arm_pose(true, drop, 1.35)))
+	_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.UP, 0.35))
+	_add_rot_key(anim, "upperarm_l", t, _rot_bone_q("upperarm_l", _arm_pose(false, drop, 1.20)))
+	_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.UP, -0.75))
 
 
 func _make_idle() -> Animation:
@@ -96,8 +104,10 @@ func _make_idle() -> Animation:
 		if aim_pose:
 			_apply_aim_arms(anim, t)
 		else:
-			_add_rot_key(anim, "upperarm_r", t, _rot_bone("upperarm_r", Vector3.RIGHT, -0.25))
-			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.RIGHT, -0.45))
+			_add_rot_key(anim, "upperarm_r", t, _rot_bone_q("upperarm_r", _arm_pose(true, 1.22, 0.25)))
+			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.UP, 0.55))
+			_add_rot_key(anim, "upperarm_l", t, _rot_bone_q("upperarm_l", _arm_pose(false, 1.25, 0.1)))
+			_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.UP, -0.25))
 	return anim
 
 
@@ -120,29 +130,30 @@ func _make_locomotion(dur: float, stride: float, is_run: bool) -> Animation:
 			_apply_aim_arms(anim, t)
 		else:
 			_add_rot_key(
-				anim, "upperarm_l", t, _rot_bone("upperarm_l", Vector3.RIGHT, phase * stride * 0.8)
+				anim, "upperarm_l", t, _rot_bone_q("upperarm_l", _arm_pose(false, 1.22, phase * stride * 0.9))
 			)
+			_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.UP, -0.35))
 			_add_rot_key(
-				anim, "upperarm_r", t, _rot_bone("upperarm_r", Vector3.RIGHT, -0.35 - phase * 0.25)
+				anim, "upperarm_r", t, _rot_bone_q("upperarm_r", _arm_pose(true, 1.15, 0.35 - phase * 0.3))
 			)
-			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.RIGHT, -0.5))
+			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.UP, 0.6))
 	return anim
 
 
 func _make_melee() -> Animation:
 	var anim: Animation = Animation.new()
 	anim.length = 0.5
-	# Alza el palo, golpea hacia adelante y regresa.
+	# Alza el palo desde el costado, golpea hacia adelante y regresa.
 	var keys: Array[Array] = [
-		[0.0, -0.3, -0.4, 0.0],
-		[0.15, -2.1, -0.3, -0.15],
-		[0.32, 0.25, -0.2, 0.25],
-		[0.5, -0.3, -0.4, 0.0]
+		[0.0, 1.15, 0.25, 0.5, 0.0],
+		[0.15, -0.35, 0.85, 0.3, -0.12],
+		[0.32, 0.95, 1.35, 0.2, 0.25],
+		[0.5, 1.15, 0.25, 0.5, 0.0],
 	]
 	for k: Array in keys:
-		_add_rot_key(anim, "upperarm_r", k[0], _rot_bone("upperarm_r", Vector3.RIGHT, k[1]))
-		_add_rot_key(anim, "lowerarm_r", k[0], _rot_bone("lowerarm_r", Vector3.RIGHT, k[2]))
-		_add_rot_key(anim, "spine_01", k[0], _rot_bone("spine_01", Vector3.RIGHT, k[3]))
+		_add_rot_key(anim, "upperarm_r", k[0], _rot_bone_q("upperarm_r", _arm_pose(true, k[1], k[2])))
+		_add_rot_key(anim, "lowerarm_r", k[0], _rot_bone("lowerarm_r", Vector3.UP, k[3]))
+		_add_rot_key(anim, "spine_01", k[0], _rot_bone("spine_01", Vector3.RIGHT, k[4]))
 	return anim
 
 

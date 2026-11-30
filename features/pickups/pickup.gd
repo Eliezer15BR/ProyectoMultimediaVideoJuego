@@ -64,17 +64,51 @@ func _setup_visual() -> void:
 		_visual.add_child(inst)
 		_normalize_size(inst)
 		return
+	if stats.kind == PickupStats.Kind.AMMO:
+		_build_ammo_model()
+		return
 	var fallback := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = Vector3(0.36, 0.26, 0.36)
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
-	mat.emission_enabled = true
-	mat.emission = color
-	mat.emission_energy_multiplier = 0.6
 	box.material = mat
 	fallback.mesh = box
 	_visual.add_child(fallback)
+
+
+## Caja militar verde-oliva con franja amarilla y 3 cartuchos dorados arriba.
+func _build_ammo_model() -> void:
+	var olive := StandardMaterial3D.new()
+	olive.albedo_color = Color(0.22, 0.30, 0.16)
+	olive.roughness = 0.7
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.95, 0.78, 0.22)
+	brass.metallic = 0.85
+	brass.roughness = 0.28
+	var crate := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.42, 0.24, 0.28)
+	box.material = olive
+	crate.mesh = box
+	_visual.add_child(crate)
+	var stripe := MeshInstance3D.new()
+	var s_box := BoxMesh.new()
+	s_box.size = Vector3(0.43, 0.05, 0.29)
+	s_box.material = brass
+	stripe.mesh = s_box
+	stripe.position = Vector3(0, 0.02, 0)
+	_visual.add_child(stripe)
+	for i: int in 3:
+		var shell := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.028
+		cyl.bottom_radius = 0.032
+		cyl.height = 0.16
+		cyl.material = brass
+		shell.mesh = cyl
+		shell.position = Vector3((i - 1) * 0.09, 0.18, 0)
+		_visual.add_child(shell)
 
 
 ## Aro emisivo sutil en el suelo para destacar el botiquín/chaleco/munición.
