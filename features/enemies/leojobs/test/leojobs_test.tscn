@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ct55vltn5bdr2"]
+
+[ext_resource type="Script" uid="uid://8ahp3s3tqe6" path="res://features/enemies/leojobs/test/leojobs_test.gd" id="1_b5bo7"]
+[ext_resource type="Script" uid="uid://bitbc3fy2sv5v" path="res://features/enemies/test_helpers/dummy_player.gd" id="2_vsflh"]
+[ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="3_5608s"]
+[ext_resource type="PackedScene" uid="uid://dypowb6sr5uvw" path="res://features/enemies/leojobs/leojobs.tscn" id="4_hrbra"]
+[ext_resource type="Script" uid="uid://nes6nutxretc" path="res://features/enemies/leojobs/leojobs.gd" id="5_75a7h"]
+[ext_resource type="Resource" path="res://data/enemies/leojobs.tres" id="6_3t47h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5bo7"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vsflh"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5608s"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrbra"]
+albedo_color = Color(0.2, 0.4, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_75a7h"]
+material = SubResource("StandardMaterial3D_hrbra")
+radius = 0.4
+height = 1.8
+
+[node name="Leojobs Test" type="Node3D" unique_id=1712892812]
+script = ExtResource("1_b5bo7")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1790526530]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=846257345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_b5bo7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=76079030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_vsflh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2055125515]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 10, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1018615503]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 8, 14)
+
+[node name="DummyPlayer" type="StaticBody3D" parent="." unique_id=2124613413]
+collision_layer = 2
+script = ExtResource("2_vsflh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DummyPlayer" unique_id=1004941025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_5608s")
+
+[node name="Visual" type="MeshInstance3D" parent="DummyPlayer" unique_id=360127318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_75a7h")
+
+[node name="HealthComponent" type="Node" parent="DummyPlayer" unique_id=384978342]
+script = ExtResource("3_5608s")
+
+[node name="Leojobs" type="CharacterBody3D" parent="." unique_id=694682068 instance=ExtResource("4_hrbra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("5_75a7h")
+stats = ExtResource("6_3t47h")

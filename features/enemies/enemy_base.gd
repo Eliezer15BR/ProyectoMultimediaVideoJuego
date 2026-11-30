@@ -13,6 +13,7 @@ var _patrol_target: Vector3 = Vector3.ZERO
 var _attack_timer: float = 0.0
 
 @onready var _health: HealthComponent = $HealthComponent
+@onready var _anim: AnimationPlayer = get_node_or_null("Visual/AnimationPlayer")
 
 
 func _ready() -> void:
@@ -33,12 +34,19 @@ func _physics_process(delta: float) -> void:
 	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
 	match _state:
 		State.PATROL:
+			_play_anim("walk")
 			_process_patrol(player)
 		State.CHASE:
+			_play_anim("run")
 			_process_chase(player)
 		State.ATTACK:
 			_process_attack(player)
 	move_and_slide()
+
+
+func _play_anim(anim_name: String) -> void:
+	if _anim != null and _anim.has_animation(anim_name) and _anim.current_animation != anim_name:
+		_anim.play(anim_name)
 
 
 ## Aplica gravedad cuando el enemigo está en el aire.
@@ -81,6 +89,7 @@ func _process_attack(player: Node3D) -> void:
 	_stop_horizontal()
 	_look_at_flat(player.global_position)
 	if _attack_timer <= 0.0:
+		_play_anim("melee")
 		_perform_attack(player)
 		_attack_timer = stats.attack_cooldown
 

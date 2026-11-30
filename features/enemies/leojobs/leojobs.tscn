@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dypowb6sr5uvw"]
+
+[ext_resource type="Script" uid="uid://nes6nutxretc" path="res://features/enemies/leojobs/leojobs.gd" id="1_dkchb"]
+[ext_resource type="Resource" path="res://data/enemies/leojobs.tres" id="2_htlgc"]
+[ext_resource type="PackedScene" uid="uid://denvxpdp5c7wo" path="res://assets/models/leojobs.glb" id="3_3iocb"]
+[ext_resource type="AnimationLibrary" uid="uid://dgppl1qmifevp" path="res://assets/animations/libraries/leojobs.tres" id="4_2gtpv"]
+[ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="5_lapyv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dkchb"]
+height = 2.2
+
+[node name="Leojobs" type="CharacterBody3D" unique_id=694682068]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_dkchb")
+stats = ExtResource("2_htlgc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1734563022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_dkchb")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1121079126 instance=ExtResource("3_3iocb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1485296144]
+libraries/ = ExtResource("4_2gtpv")
+autoplay = &"walk"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=20700925]
+script = ExtResource("5_lapyv")
+max_health = 500
