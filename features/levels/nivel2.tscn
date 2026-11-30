@@ -8,14 +8,28 @@
 [ext_resource type="Script" uid="uid://bp58fl2hcymsh" path="res://features/pickups/pickup.gd" id="5_6i0i5"]
 [ext_resource type="Resource" path="res://data/pickups/medkit.tres" id="6_3ixcl"]
 [ext_resource type="Texture2D" uid="uid://cmahb1rgqtabl" path="res://assets/inventario_assets/nature/stylized_nature_megakit/Textures/PathRocks_Diffuse.png" id="7_o83jt"]
+[ext_resource type="PackedScene" uid="uid://72go7bwp26mp" path="res://assets/inventario_assets/vehicles/Training_Helicopter_Free/heli_trainer/glb/heli_trainer_lod0.glb" id="8_hgltm"]
+[ext_resource type="PackedScene" uid="uid://chtttuppnb2bk" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/Bush_Common.gltf" id="9_3fbpn"]
 [ext_resource type="Script" uid="uid://cdadb6n7xt3ec" path="res://features/pickups/drop_spawner.gd" id="9_fkj2o"]
 [ext_resource type="Resource" path="res://data/pickups/ammo.tres" id="10_aw7h8"]
+[ext_resource type="PackedScene" uid="uid://gnbrb6xpm5ab" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/Fern_1.gltf" id="10_m8mqr"]
 [ext_resource type="Resource" path="res://data/pickups/armor.tres" id="11_v1k1h"]
+[ext_resource type="PackedScene" uid="uid://dxxff7ar7yhm4" path="res://assets/inventario_assets/nature/survival_camp_pack/Glb/Leaf.glb" id="11_xwq77"]
 [ext_resource type="PackedScene" path="res://features/player/player.tscn" id="12_8p5wp"]
+[ext_resource type="PackedScene" uid="uid://dyyqp5f0lnywc" path="res://assets/inventario_assets/nature/survival_camp_pack/Glb/Tent wood halve.glb" id="12_qfmft"]
 [ext_resource type="Script" uid="uid://fqjllevcjxv1" path="res://features/player/player.gd" id="13_283ue"]
+[ext_resource type="PackedScene" uid="uid://bepw3wp7hj2hs" path="res://assets/inventario_assets/nature/survival_camp_pack/Glb/Bondfire + flame.glb" id="13_fpyui"]
 [ext_resource type="Resource" uid="uid://bli77s35e16dh" path="res://data/player/player_stats.tres" id="14_pukcq"]
+[ext_resource type="PackedScene" uid="uid://s7x58umtjnfw" path="res://assets/inventario_assets/nature/survival_camp_pack/Glb/Tree log 1.glb" id="14_wfxe0"]
+[ext_resource type="PackedScene" uid="uid://dedm7lr18igro" path="res://assets/inventario_assets/nature/survival_camp_pack/Glb/Tree stump.glb" id="15_2bp3u"]
 [ext_resource type="PackedScene" uid="uid://dqqvligfeg4jf" path="res://features/ui/hud/hud.tscn" id="15_8unqw"]
+[ext_resource type="PackedScene" uid="uid://b1i2qi1l40pte" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/CommonTree_1.gltf" id="16_0fl1q"]
 [ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="16_o0lfc"]
+[ext_resource type="PackedScene" uid="uid://c3vyxmygcyoqu" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/CommonTree_3.gltf" id="17_3j8qw"]
+[ext_resource type="PackedScene" uid="uid://j2fnjnvd65al" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/CommonTree_4.gltf" id="18_d6omv"]
+[ext_resource type="PackedScene" uid="uid://lobidhg66pvk" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/CommonTree_2.gltf" id="19_fosct"]
+[ext_resource type="PackedScene" uid="uid://cdct0rtnd0hrw" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/CommonTree_5.gltf" id="20_yh4cm"]
+[ext_resource type="PackedScene" uid="uid://cokurrqkm2va6" path="res://assets/inventario_assets/nature/stylized_nature_megakit/glTF/Grass_Common_Short.gltf" id="21_i7tfh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hgltm"]
 size = Vector3(70, 0.2, 70)
@@ -231,8 +245,8 @@ sky = SubResource("Sky_gokey")
 ambient_light_source = 3
 ambient_light_energy = 0.55
 fog_enabled = true
-fog_light_color = Color(0.86, 0.56, 0.38, 1)
-fog_density = 0.0045
+fog_light_color = Color(0.88, 0.56, 0.36, 1)
+fog_density = 0.0055
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8qh7"]
 albedo_color = Color(0.2, 0.3, 0.16, 1)
@@ -242,7 +256,7 @@ uv1_scale = Vector3(0.1, 0.1, 0.1)
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_ugtub"]
-size = Vector3(220, 0.1, 220)
+size = Vector3(360, 0.1, 360)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ursik"]
 albedo_color = Color(0.56, 0.4, 0.26, 1)
@@ -430,247 +444,582 @@ size = Vector3(14.5, 1.4, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_hho1n"]
 size = Vector3(10.2, 5.5, 0.5)
 
-[node name="Nivel2" type="Node3D" unique_id=785547070]
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0hwk"]
+size = Vector3(5.2, 3, 7.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ba6x"]
+size = Vector3(4.6, 1.8, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5k250"]
+albedo_color = Color(0.56, 0.38, 0.22, 1)
+albedo_texture = ExtResource("3_1q3fg")
+roughness = 0.92
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_jiwwk"]
+size = Vector3(1.6, 1.2, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oq8q2"]
+size = Vector3(1.7, 1.2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5t4gl"]
+albedo_color = Color(0.2, 0.48, 0.18, 1)
+albedo_texture = ExtResource("2_4p6os")
+roughness = 0.92
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_pro5v"]
+size = Vector3(2.2, 0.75, 1.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xpue3"]
+size = Vector3(4.6, 1.8, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u243v"]
+size = Vector3(1.6, 1.2, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ajvo6"]
+size = Vector3(1.7, 1.2, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t64ll"]
+size = Vector3(2.2, 0.75, 1.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dh3rb"]
+albedo_color = Color(0.82, 0.72, 0.58, 1)
+albedo_texture = ExtResource("2_4p6os")
+roughness = 0.92
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_7fm0s"]
+size = Vector3(20, 6.4, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gj631"]
+albedo_color = Color(0.46, 0.22, 0.14, 1)
+albedo_texture = ExtResource("3_1q3fg")
+roughness = 0.92
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_emmow"]
+size = Vector3(21.6, 1, 12.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6lnxs"]
+albedo_color = Color(0.38, 0.24, 0.14, 1)
+albedo_texture = ExtResource("3_1q3fg")
+roughness = 0.92
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_cvedj"]
+size = Vector3(16, 0.6, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cp5ya"]
+size = Vector3(0.5, 3.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pvt1l"]
+size = Vector3(0.5, 3.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4c2xo"]
+size = Vector3(0.5, 3.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_do6gb"]
+size = Vector3(0.5, 3.6, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ios3f"]
+albedo_color = Color(0.18, 0.3, 0.17, 1)
+albedo_texture = ExtResource("2_4p6os")
+roughness = 0.92
+uv1_scale = Vector3(0.06, 0.06, 0.06)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0xaky"]
+top_radius = 3.312
+bottom_radius = 20.7
+height = 18.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_urj4o"]
+top_radius = 5.765333
+bottom_radius = 36.033333
+height = 31.333334
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cjtc2"]
+top_radius = 4.784
+bottom_radius = 29.9
+height = 26.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ylryk"]
+top_radius = 3.8026667
+bottom_radius = 23.766666
+height = 20.666666
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ym0y5"]
+top_radius = 6.256
+bottom_radius = 39.1
+height = 34.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qc28a"]
+top_radius = 5.274667
+bottom_radius = 32.966667
+height = 28.666666
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u70io"]
+top_radius = 4.2933335
+bottom_radius = 26.833334
+height = 23.333334
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vsi2q"]
+top_radius = 3.312
+bottom_radius = 20.7
+height = 18.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wmgwa"]
+top_radius = 5.765333
+bottom_radius = 36.033333
+height = 31.333334
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kg1qk"]
+top_radius = 4.784
+bottom_radius = 29.9
+height = 26.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nn6au"]
+top_radius = 3.8026667
+bottom_radius = 23.766666
+height = 20.666666
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dlxsm"]
+top_radius = 6.256
+bottom_radius = 39.1
+height = 34.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_13mxu"]
+top_radius = 5.274667
+bottom_radius = 32.966667
+height = 28.666666
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hw5ym"]
+top_radius = 4.2933335
+bottom_radius = 26.833334
+height = 23.333334
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8gw7a"]
+top_radius = 3.312
+bottom_radius = 20.7
+height = 18.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_knnyt"]
+top_radius = 5.765333
+bottom_radius = 36.033333
+height = 31.333334
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljnpp"]
+albedo_color = Color(0.24, 0.3, 0.26, 1)
+albedo_texture = ExtResource("2_4p6os")
+roughness = 0.92
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_px2sb"]
+top_radius = 5.52
+bottom_radius = 34.5
+height = 30.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_051mf"]
+top_radius = 8.893333
+bottom_radius = 55.583332
+height = 48.333332
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p6iwy"]
+top_radius = 7.544
+bottom_radius = 47.15
+height = 41.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rdu2v"]
+top_radius = 6.194667
+bottom_radius = 38.716667
+height = 33.666668
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eet2f"]
+top_radius = 9.568
+bottom_radius = 59.8
+height = 52.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_80ck4"]
+top_radius = 8.218667
+bottom_radius = 51.366665
+height = 44.666668
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yewdt"]
+top_radius = 6.8693333
+bottom_radius = 42.933334
+height = 37.333332
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_481xv"]
+top_radius = 5.52
+bottom_radius = 34.5
+height = 30.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ag12q"]
+top_radius = 8.893333
+bottom_radius = 55.583332
+height = 48.333332
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7gjyw"]
+top_radius = 7.544
+bottom_radius = 47.15
+height = 41.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uyci8"]
+top_radius = 6.194667
+bottom_radius = 38.716667
+height = 33.666668
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e2nco"]
+top_radius = 9.568
+bottom_radius = 59.8
+height = 52.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3e12b"]
+top_radius = 8.218667
+bottom_radius = 51.366665
+height = 44.666668
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qcyo3"]
+top_radius = 6.8693333
+bottom_radius = 42.933334
+height = 37.333332
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0sba3"]
+top_radius = 5.52
+bottom_radius = 34.5
+height = 30.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wn21g"]
+top_radius = 8.893333
+bottom_radius = 55.583332
+height = 48.333332
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jlsxn"]
+top_radius = 7.544
+bottom_radius = 47.15
+height = 41.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dmc5f"]
+top_radius = 6.194667
+bottom_radius = 38.716667
+height = 33.666668
+radial_segments = 7
+rings = 1
+
+[node name="Nivel2" type="Node3D" unique_id=1433946374]
 script = ExtResource("1_543pm")
 
-[node name="PlayerStart" type="Marker3D" parent="." unique_id=1935797329]
+[node name="PlayerStart" type="Marker3D" parent="." unique_id=236843411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
 
-[node name="Ground" type="StaticBody3D" parent="." unique_id=1823679581]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1503694615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1904840618]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1150939393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_hgltm")
 
-[node name="Visual" type="MeshInstance3D" parent="Ground" unique_id=1550781214]
+[node name="Visual" type="MeshInstance3D" parent="Ground" unique_id=38776643]
 material_override = SubResource("StandardMaterial3D_3fbpn")
 mesh = SubResource("PlaneMesh_m8mqr")
 
-[node name="N2_Z1" type="StaticBody3D" parent="." unique_id=1996972616]
+[node name="N2_Z1" type="StaticBody3D" parent="." unique_id=221509696]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_Z1" unique_id=978827963]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_Z1" unique_id=1451307241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_xwq77")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_Z1" unique_id=593909010]
+[node name="Visual" type="MeshInstance3D" parent="N2_Z1" unique_id=1075391728]
 visible = false
 material_override = SubResource("StandardMaterial3D_qfmft")
 mesh = SubResource("PlaneMesh_fpyui")
 
-[node name="N2_C01" type="StaticBody3D" parent="." unique_id=510495465]
+[node name="N2_C01" type="StaticBody3D" parent="." unique_id=1010897615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 18)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C01" unique_id=774981403]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C01" unique_id=1248047486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_wfxe0")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C01" unique_id=219707548]
+[node name="Visual" type="MeshInstance3D" parent="N2_C01" unique_id=1694567926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_2bp3u")
 mesh = SubResource("BoxMesh_0fl1q")
 
-[node name="N2_C02" type="StaticBody3D" parent="." unique_id=771084016]
+[node name="N2_C02" type="StaticBody3D" parent="." unique_id=1474575290]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -10, 0, 12)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C02" unique_id=2097760696]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C02" unique_id=1209526474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_3j8qw")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C02" unique_id=1042839865]
+[node name="Visual" type="MeshInstance3D" parent="N2_C02" unique_id=1828693583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_d6omv")
 mesh = SubResource("BoxMesh_fosct")
 
-[node name="N2_C03" type="StaticBody3D" parent="." unique_id=354227305]
+[node name="N2_C03" type="StaticBody3D" parent="." unique_id=2771530]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 10, 0, 12)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C03" unique_id=2006841833]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C03" unique_id=637841950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_yh4cm")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C03" unique_id=1002723970]
+[node name="Visual" type="MeshInstance3D" parent="N2_C03" unique_id=1052474633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 material_override = SubResource("StandardMaterial3D_i7tfh")
 mesh = SubResource("BoxMesh_61rfl")
 
-[node name="N2_C04" type="StaticBody3D" parent="." unique_id=120485541]
+[node name="N2_C04" type="StaticBody3D" parent="." unique_id=1203719451]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22, 0, 18)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C04" unique_id=2145417895]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C04" unique_id=490980653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_43k5e")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C04" unique_id=687192028]
+[node name="Visual" type="MeshInstance3D" parent="N2_C04" unique_id=1883539417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_bnvd3")
 mesh = SubResource("BoxMesh_5mtfh")
 
-[node name="N2_C05" type="StaticBody3D" parent="." unique_id=1220150669]
+[node name="N2_C05" type="StaticBody3D" parent="." unique_id=546781630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 2)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C05" unique_id=416356517]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C05" unique_id=1478269830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_urgd7")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C05" unique_id=1613038953]
+[node name="Visual" type="MeshInstance3D" parent="N2_C05" unique_id=121545244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_iun0i")
 mesh = SubResource("BoxMesh_jrfk5")
 
-[node name="N2_C06" type="StaticBody3D" parent="." unique_id=360149942]
+[node name="N2_C06" type="StaticBody3D" parent="." unique_id=85148358]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -8, 0, -2)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C06" unique_id=721356315]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C06" unique_id=18157227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_wl64c")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C06" unique_id=886289118]
+[node name="Visual" type="MeshInstance3D" parent="N2_C06" unique_id=1849453104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 material_override = SubResource("StandardMaterial3D_phiil")
 mesh = SubResource("BoxMesh_xyyuf")
 
-[node name="N2_C07" type="StaticBody3D" parent="." unique_id=537082059]
+[node name="N2_C07" type="StaticBody3D" parent="." unique_id=446456893]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 8, 0, -2)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C07" unique_id=1390278693]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C07" unique_id=939419636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_mf1ph")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C07" unique_id=1902948933]
+[node name="Visual" type="MeshInstance3D" parent="N2_C07" unique_id=497881047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_dkigb")
 mesh = SubResource("BoxMesh_xtfk7")
 
-[node name="N2_C08" type="StaticBody3D" parent="." unique_id=1112596239]
+[node name="N2_C08" type="StaticBody3D" parent="." unique_id=1848662375]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24, 0, 2)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C08" unique_id=1139686625]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C08" unique_id=521435921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_cmotc")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C08" unique_id=576252074]
+[node name="Visual" type="MeshInstance3D" parent="N2_C08" unique_id=1536414574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_8kt0s")
 mesh = SubResource("BoxMesh_sv7si")
 
-[node name="N2_C09" type="StaticBody3D" parent="." unique_id=786475812]
+[node name="N2_C09" type="StaticBody3D" parent="." unique_id=404378322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -14)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C09" unique_id=1280481257]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C09" unique_id=626954860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_xhpqh")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C09" unique_id=581156186]
+[node name="Visual" type="MeshInstance3D" parent="N2_C09" unique_id=1455340400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 material_override = SubResource("StandardMaterial3D_ymfdq")
 mesh = SubResource("BoxMesh_65rtb")
 
-[node name="N2_C10" type="StaticBody3D" parent="." unique_id=2044318768]
+[node name="N2_C10" type="StaticBody3D" parent="." unique_id=79271547]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 16, 0, -14)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C10" unique_id=351318142]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C10" unique_id=304935166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_oa5mk")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C10" unique_id=1529866352]
+[node name="Visual" type="MeshInstance3D" parent="N2_C10" unique_id=246670111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_mxphd")
 mesh = SubResource("BoxMesh_56fbq")
 
-[node name="N2_C11" type="StaticBody3D" parent="." unique_id=613916899]
+[node name="N2_C11" type="StaticBody3D" parent="." unique_id=885068368]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 6)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C11" unique_id=1100122070]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C11" unique_id=1250023962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_xg32s")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C11" unique_id=1583793801]
+[node name="Visual" type="MeshInstance3D" parent="N2_C11" unique_id=1099219658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 material_override = SubResource("StandardMaterial3D_01k4y")
 mesh = SubResource("BoxMesh_6ev2h")
 
-[node name="N2_C12" type="StaticBody3D" parent="." unique_id=990022323]
+[node name="N2_C12" type="StaticBody3D" parent="." unique_id=1692036142]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 22)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C12" unique_id=178207177]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_C12" unique_id=1511736840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_cjrxc")
 
-[node name="Visual" type="MeshInstance3D" parent="N2_C12" unique_id=545465641]
+[node name="Visual" type="MeshInstance3D" parent="N2_C12" unique_id=268373344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 material_override = SubResource("StandardMaterial3D_eabyo")
 mesh = SubResource("BoxMesh_pl03v")
 
-[node name="N2_BOSS_CHUCHUS" type="Marker3D" parent="." unique_id=2019828671]
+[node name="N2_BOSS_CHUCHUS" type="Marker3D" parent="." unique_id=814496309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
 metadata/tipo = "chuchus"
 metadata/comportamiento = "ver GDD 6.2, fases 1 a 3"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R01" type="Marker3D" parent="." unique_id=686973792]
+[node name="N2_R01" type="Marker3D" parent="." unique_id=1402327991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -26)
 metadata/tipo = "guardia"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R02" type="Marker3D" parent="." unique_id=988115854]
+[node name="N2_R02" type="Marker3D" parent="." unique_id=739653677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -26)
 metadata/tipo = "guardia"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R03" type="Marker3D" parent="." unique_id=1368491930]
+[node name="N2_R03" type="Marker3D" parent="." unique_id=452934754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -4)
 metadata/tipo = "guardia"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R04" type="Marker3D" parent="." unique_id=1526294889]
+[node name="N2_R04" type="Marker3D" parent="." unique_id=1829399764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -4)
 metadata/tipo = "guardia"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R05" type="Marker3D" parent="." unique_id=1878719230]
+[node name="N2_R05" type="Marker3D" parent="." unique_id=669660800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -18)
 metadata/tipo = "mono"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R06" type="Marker3D" parent="." unique_id=205972638]
+[node name="N2_R06" type="Marker3D" parent="." unique_id=1405883014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -18)
 metadata/tipo = "mono"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R07" type="Marker3D" parent="." unique_id=620966489]
+[node name="N2_R07" type="Marker3D" parent="." unique_id=2067045471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -30)
 metadata/tipo = "mono"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_R08" type="Marker3D" parent="." unique_id=1235870514]
+[node name="N2_R08" type="Marker3D" parent="." unique_id=1641117848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -30)
 metadata/tipo = "mono"
 metadata/comportamiento = "aparece al pasar ChuChus a la fase 2 (500 de vida)"
 metadata/zona = "N2_Z1"
 
-[node name="N2_M01" type="Marker3D" parent="." unique_id=1126849721]
+[node name="N2_M01" type="Marker3D" parent="." unique_id=1698554334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0, 10)
 metadata/zona = "N2_Z1"
 
@@ -680,355 +1029,969 @@ collision_mask = 2
 script = ExtResource("5_6i0i5")
 stats = ExtResource("6_3ixcl")
 
-[node name="N2_M02" type="Marker3D" parent="." unique_id=249925899]
+[node name="N2_M02" type="Marker3D" parent="." unique_id=589522938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 10)
 metadata/zona = "N2_Z1"
 
-[node name="Medkit" type="Area3D" parent="N2_M02" unique_id=116861499 instance=ExtResource("2_p6ua7")]
+[node name="Medkit" type="Area3D" parent="N2_M02" unique_id=1934285343 instance=ExtResource("2_p6ua7")]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("5_6i0i5")
 stats = ExtResource("6_3ixcl")
 
-[node name="N2_M03" type="Marker3D" parent="." unique_id=208206989]
+[node name="N2_M03" type="Marker3D" parent="." unique_id=2011780875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 metadata/zona = "N2_Z1"
 
-[node name="Medkit" type="Area3D" parent="N2_M03" unique_id=622497389 instance=ExtResource("2_p6ua7")]
+[node name="Medkit" type="Area3D" parent="N2_M03" unique_id=193374642 instance=ExtResource("2_p6ua7")]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("5_6i0i5")
 stats = ExtResource("6_3ixcl")
 
-[node name="N2_HELI" type="Marker3D" parent="." unique_id=1494254503]
+[node name="N2_HELI" type="Marker3D" parent="." unique_id=1388401423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -31)
 metadata/tipo = "helicoptero"
 
-[node name="N2_PLANTA_1" type="Marker3D" parent="." unique_id=1671945714]
+[node name="N2_PLANTA_1" type="Marker3D" parent="." unique_id=223363249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -31)
 metadata/tipo = "cajas_planta"
 
-[node name="N2_PLANTA_2" type="Marker3D" parent="." unique_id=2049091594]
+[node name="N2_PLANTA_2" type="Marker3D" parent="." unique_id=1728452661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -31)
 metadata/tipo = "cajas_planta"
 
-[node name="N2_T_START" type="Area3D" parent="." unique_id=682301203]
+[node name="N2_T_START" type="Area3D" parent="." unique_id=2051412817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
 collision_layer = 32
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_T_START" unique_id=1550996001]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_T_START" unique_id=1813870906]
 shape = SubResource("BoxShape3D_3uomk")
 
-[node name="N2_T_FASE2" type="Area3D" parent="." unique_id=878388991]
+[node name="N2_T_FASE2" type="Area3D" parent="." unique_id=1327776289]
 collision_layer = 32
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_T_FASE2" unique_id=1134850117]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_T_FASE2" unique_id=293197121]
 shape = SubResource("BoxShape3D_htfhs")
 
-[node name="N2_T_FIN" type="Area3D" parent="." unique_id=481265613]
+[node name="N2_T_FIN" type="Area3D" parent="." unique_id=803951338]
 collision_layer = 32
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_T_FIN" unique_id=1935900606]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="N2_T_FIN" unique_id=1432652874]
 shape = SubResource("BoxShape3D_vu3it")
 
-[node name="WALL_X_0" type="StaticBody3D" parent="." unique_id=1706500654]
+[node name="WALL_X_0" type="StaticBody3D" parent="." unique_id=914853348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_X_0" unique_id=445047212]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_X_0" unique_id=204121305]
 shape = SubResource("BoxShape3D_aaike")
 
-[node name="WALL_X_1" type="StaticBody3D" parent="." unique_id=676554293]
+[node name="WALL_X_1" type="StaticBody3D" parent="." unique_id=1200946346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_X_1" unique_id=991425162]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_X_1" unique_id=1154788815]
 shape = SubResource("BoxShape3D_hgim8")
 
-[node name="WALL_Z_0" type="StaticBody3D" parent="." unique_id=1315442849]
+[node name="WALL_Z_0" type="StaticBody3D" parent="." unique_id=955091168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -35)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_Z_0" unique_id=591417964]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_Z_0" unique_id=220606000]
 shape = SubResource("BoxShape3D_hgliq")
 
-[node name="WALL_Z_1" type="StaticBody3D" parent="." unique_id=740731185]
+[node name="WALL_Z_1" type="StaticBody3D" parent="." unique_id=1200327125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 35)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_Z_1" unique_id=989510528]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WALL_Z_1" unique_id=672124769]
 shape = SubResource("BoxShape3D_6vxc3")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1105456820]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2136352264]
 transform = Transform3D(0.7880108, -0.2504121, 0.56243473, 0, 0.9135454, 0.40673664, -0.6156615, -0.32051286, 0.7198836, 0, 0, 0)
 light_color = Color(1, 0.78, 0.52, 1)
 light_energy = 1.35
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1498956951]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2094489137]
 environment = SubResource("Environment_yua50")
 
-[node name="GroundDetails" type="Node3D" parent="." unique_id=821954533]
+[node name="GroundDetails" type="Node3D" parent="." unique_id=1048752039]
 
-[node name="OuterGround" type="MeshInstance3D" parent="GroundDetails" unique_id=950293805]
+[node name="OuterGround" type="MeshInstance3D" parent="GroundDetails" unique_id=612828902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
 material_override = SubResource("StandardMaterial3D_d8qh7")
 mesh = SubResource("BoxMesh_ugtub")
 
-[node name="EntrancePath" type="MeshInstance3D" parent="GroundDetails" unique_id=2123240821]
+[node name="EntrancePath" type="MeshInstance3D" parent="GroundDetails" unique_id=78145486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 14)
 material_override = SubResource("StandardMaterial3D_ursik")
 mesh = SubResource("BoxMesh_icq8m")
 
-[node name="CenterPlaza" type="MeshInstance3D" parent="GroundDetails" unique_id=1665243845]
+[node name="CenterPlaza" type="MeshInstance3D" parent="GroundDetails" unique_id=1813124667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -2)
 material_override = SubResource("StandardMaterial3D_ursik")
 mesh = SubResource("CylinderMesh_aa47m")
 
-[node name="Helipad" type="MeshInstance3D" parent="GroundDetails" unique_id=1464955578]
+[node name="Helipad" type="MeshInstance3D" parent="GroundDetails" unique_id=851136920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -31)
 material_override = SubResource("StandardMaterial3D_p0ewn")
 mesh = SubResource("CylinderMesh_4tcrt")
 
-[node name="HeliH_L" type="MeshInstance3D" parent="GroundDetails" unique_id=493023467]
+[node name="HeliH_L" type="MeshInstance3D" parent="GroundDetails" unique_id=1354536667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.049999997, -31)
 material_override = SubResource("StandardMaterial3D_55jth")
 mesh = SubResource("BoxMesh_nn06t")
 
-[node name="HeliH_R" type="MeshInstance3D" parent="GroundDetails" unique_id=751037607]
+[node name="HeliH_R" type="MeshInstance3D" parent="GroundDetails" unique_id=2001286239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.049999997, -31)
 material_override = SubResource("StandardMaterial3D_55jth")
 mesh = SubResource("BoxMesh_x3v4s")
 
-[node name="HeliH_Mid" type="MeshInstance3D" parent="GroundDetails" unique_id=1921398594]
+[node name="HeliH_Mid" type="MeshInstance3D" parent="GroundDetails" unique_id=861367399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999997, -31)
 material_override = SubResource("StandardMaterial3D_55jth")
 mesh = SubResource("BoxMesh_mynuk")
 
-[node name="HaciendaPerimeter" type="Node3D" parent="." unique_id=837977382]
+[node name="HaciendaPerimeter" type="Node3D" parent="." unique_id=753959490]
 
-[node name="NorthPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1237718767]
+[node name="NorthPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=940212358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_q1op2")
 
-[node name="NorthPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1351544431]
+[node name="NorthPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=274508038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_hifqd")
 
-[node name="NorthPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=403143707]
+[node name="NorthPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=419540479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_h3c7v")
 
-[node name="NorthPillar_3" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=182863465]
+[node name="NorthPillar_3" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1898320714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_tc02y")
 
-[node name="NorthPillar_4" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1960934722]
+[node name="NorthPillar_4" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1836802772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_lm2v6")
 
-[node name="NorthPillar_5" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1588875292]
+[node name="NorthPillar_5" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1954312416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_svuky")
 
-[node name="NorthPillar_6" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1922098749]
+[node name="NorthPillar_6" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=104464747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_p57bo")
 
-[node name="NorthPillar_7" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1517723608]
+[node name="NorthPillar_7" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=354331571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.3, -35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_es3od")
 
-[node name="NorthRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1511913564]
+[node name="NorthRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=943475075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -35.6)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_1crye")
 
-[node name="NorthRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=531002690]
+[node name="NorthRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=575529361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -35.6)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_3ab8a")
 
-[node name="WestPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=269677084]
+[node name="WestPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=983922202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, -35)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_gsiag")
 
-[node name="WestPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1813030850]
+[node name="WestPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=554468596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, -25)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_bcst6")
 
-[node name="WestPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=579140453]
+[node name="WestPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1485275720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, -15)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_coqln")
 
-[node name="WestPillar_3" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=494090758]
+[node name="WestPillar_3" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1605955981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, -5)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_lf8q3")
 
-[node name="WestPillar_4" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=524969248]
+[node name="WestPillar_4" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=709485969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, 5)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_culgf")
 
-[node name="WestPillar_5" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1629826933]
+[node name="WestPillar_5" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1183591383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, 15)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_k2w0j")
 
-[node name="WestPillar_6" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1713607133]
+[node name="WestPillar_6" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=123686759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, 25)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_ndn75")
 
-[node name="WestPillar_7" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1294693817]
+[node name="WestPillar_7" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1434917533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.3, 35)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_qap4p")
 
-[node name="WestRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=2057904707]
+[node name="WestRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=134156640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 0.9, 0)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_fuqbk")
 
-[node name="WestRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1304727179]
+[node name="WestRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1263124888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.6, 1.85, 0)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_3htyb")
 
-[node name="EastPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=58151199]
+[node name="EastPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=472760516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, -35)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_ttdg0")
 
-[node name="EastPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=2083959526]
+[node name="EastPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1324349521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, -25)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_k5d7t")
 
-[node name="EastPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=43215634]
+[node name="EastPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=110502814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, -15)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_vvs3g")
 
-[node name="EastPillar_3" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=636503738]
+[node name="EastPillar_3" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=921425708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, -5)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_c4fan")
 
-[node name="EastPillar_4" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=671959566]
+[node name="EastPillar_4" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=522339368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, 5)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_46ctx")
 
-[node name="EastPillar_5" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1010861749]
+[node name="EastPillar_5" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1449980094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, 15)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_8en3a")
 
-[node name="EastPillar_6" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1054495046]
+[node name="EastPillar_6" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1425876772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, 25)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_b2dh0")
 
-[node name="EastPillar_7" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=2013894968]
+[node name="EastPillar_7" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=543209184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.3, 35)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_l3o42")
 
-[node name="EastRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1052611101]
+[node name="EastRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=834753534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 0.9, 0)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_4yxrj")
 
-[node name="EastRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=327648726]
+[node name="EastRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1134714595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 1.85, 0)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_r672c")
 
-[node name="SouthLeftPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1442267218]
+[node name="SouthLeftPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1293492153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1.3, 35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_f4ynq")
 
-[node name="SouthLeftPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=689943878]
+[node name="SouthLeftPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=681122133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.3, 35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_iho6t")
 
-[node name="SouthLeftPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1419021878]
+[node name="SouthLeftPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=116400556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.3, 35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_28s36")
 
-[node name="SouthLeftRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=661063479]
+[node name="SouthLeftRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1109702151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 0.9, 35.6)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_6n5f1")
 
-[node name="SouthLeftRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=552491514]
+[node name="SouthLeftRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=796025890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 1.85, 35.6)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_eqbue")
 
-[node name="SouthRightPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=443546326]
+[node name="SouthRightPillar_0" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1287408842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, 35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_y4f3h")
 
-[node name="SouthRightPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=447814796]
+[node name="SouthRightPillar_1" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=2080843748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.3, 35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_ns3qd")
 
-[node name="SouthRightPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1200302806]
+[node name="SouthRightPillar_2" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=600554727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1.3, 35.6)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_x6fx4")
 
-[node name="SouthRightRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=489942577]
+[node name="SouthRightRailLow" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1945845782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0.9, 35.6)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_dps8e")
 
-[node name="SouthRightRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1912530889]
+[node name="SouthRightRailHigh" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=408140512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1.85, 35.6)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_f53am")
 
-[node name="GatePillarL" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1611019633]
+[node name="GatePillarL" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1379773491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 35.9)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_rpwiu")
 
-[node name="GatePillarR" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1520764342]
+[node name="GatePillarR" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=922053204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 35.9)
 material_override = SubResource("StandardMaterial3D_qk8n0")
 mesh = SubResource("BoxMesh_k1u22")
 
-[node name="GateBeam" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=2024445092]
+[node name="GateBeam" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=1929326649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 35.9)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_page7")
 
-[node name="GateDoor" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=237948781]
+[node name="GateDoor" type="MeshInstance3D" parent="HaciendaPerimeter" unique_id=945745172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 36.1)
 material_override = SubResource("StandardMaterial3D_rmdvr")
 mesh = SubResource("BoxMesh_hho1n")
+
+[node name="HaciendaProps" type="Node3D" parent="." unique_id=1255427270]
+
+[node name="HelicopterModel" type="Node3D" parent="HaciendaProps" unique_id=950376621 instance=ExtResource("8_hgltm")]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 0, 0.05, -31)
+
+[node name="HelicopterCollider" type="StaticBody3D" parent="HaciendaProps" unique_id=1396887568]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 0, 1.5, -31)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HaciendaProps/HelicopterCollider" unique_id=1225331685]
+shape = SubResource("BoxShape3D_e0hwk")
+
+[node name="PlantReserve_1" type="Node3D" parent="HaciendaProps" unique_id=1924184709]
+
+[node name="Collider" type="StaticBody3D" parent="HaciendaProps/PlantReserve_1" unique_id=1231599172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.9, -32.2)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HaciendaProps/PlantReserve_1/Collider" unique_id=1410773851]
+shape = SubResource("BoxShape3D_6ba6x")
+
+[node name="CrateL" type="MeshInstance3D" parent="HaciendaProps/PlantReserve_1" unique_id=1716610063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.3, 0.6, -32.2)
+material_override = SubResource("StandardMaterial3D_5k250")
+mesh = SubResource("BoxMesh_jiwwk")
+
+[node name="CrateR" type="MeshInstance3D" parent="HaciendaProps/PlantReserve_1" unique_id=1421962524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8, 0.6, -32.100002)
+material_override = SubResource("StandardMaterial3D_5k250")
+mesh = SubResource("BoxMesh_oq8q2")
+
+[node name="BaleTop" type="MeshInstance3D" parent="HaciendaProps/PlantReserve_1" unique_id=38351433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.55, -32.3)
+material_override = SubResource("StandardMaterial3D_5t4gl")
+mesh = SubResource("BoxMesh_pro5v")
+
+[node name="BushL" type="Node3D" parent="HaciendaProps/PlantReserve_1" unique_id=897365930 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(1.0336618, 0, 0.37622213, 0, 1.1, 0, -0.37622213, 0, 1.0336618, -20.1, 0, -31.800001)
+
+[node name="FernR" type="Node3D" parent="HaciendaProps/PlantReserve_1" unique_id=1753319485 instance=ExtResource("10_m8mqr")]
+transform = Transform3D(1.1258329, 0, -0.65, 0, 1.3, 0, 0.65, 0, 1.1258329, -16, 0, -31.7)
+
+[node name="LeafTop" type="Node3D" parent="HaciendaProps/PlantReserve_1" unique_id=1586752221 instance=ExtResource("11_xwq77")]
+transform = Transform3D(1.0606601, 0, 1.0606601, 0, 1.5, 0, -1.0606601, 0, 1.0606601, -18, 1.9, -32.3)
+
+[node name="PlantReserve_2" type="Node3D" parent="HaciendaProps" unique_id=1941930917]
+
+[node name="Collider" type="StaticBody3D" parent="HaciendaProps/PlantReserve_2" unique_id=1856998523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.9, -32.2)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HaciendaProps/PlantReserve_2/Collider" unique_id=1953206629]
+shape = SubResource("BoxShape3D_xpue3")
+
+[node name="CrateL" type="MeshInstance3D" parent="HaciendaProps/PlantReserve_2" unique_id=2060842302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 0.6, -32.2)
+material_override = SubResource("StandardMaterial3D_5k250")
+mesh = SubResource("BoxMesh_u243v")
+
+[node name="CrateR" type="MeshInstance3D" parent="HaciendaProps/PlantReserve_2" unique_id=1819022114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0.6, -32.100002)
+material_override = SubResource("StandardMaterial3D_5k250")
+mesh = SubResource("BoxMesh_ajvo6")
+
+[node name="BaleTop" type="MeshInstance3D" parent="HaciendaProps/PlantReserve_2" unique_id=1275049405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.55, -32.3)
+material_override = SubResource("StandardMaterial3D_5t4gl")
+mesh = SubResource("BoxMesh_t64ll")
+
+[node name="BushL" type="Node3D" parent="HaciendaProps/PlantReserve_2" unique_id=1138023688 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(1.0336618, 0, 0.37622213, 0, 1.1, 0, -0.37622213, 0, 1.0336618, 15.9, 0, -31.800001)
+
+[node name="FernR" type="Node3D" parent="HaciendaProps/PlantReserve_2" unique_id=128640520 instance=ExtResource("10_m8mqr")]
+transform = Transform3D(1.1258329, 0, -0.65, 0, 1.3, 0, 0.65, 0, 1.1258329, 20, 0, -31.7)
+
+[node name="LeafTop" type="Node3D" parent="HaciendaProps/PlantReserve_2" unique_id=703610639 instance=ExtResource("11_xwq77")]
+transform = Transform3D(1.0606601, 0, 1.0606601, 0, 1.5, 0, -1.0606601, 0, 1.0606601, 18, 1.9, -32.3)
+
+[node name="HaciendaHouse" type="Node3D" parent="HaciendaProps" unique_id=1502426121]
+
+[node name="MainBody" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=982967795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.2, -47)
+material_override = SubResource("StandardMaterial3D_dh3rb")
+mesh = SubResource("BoxMesh_7fm0s")
+
+[node name="MainRoof" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=1706105256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6.8, -47)
+material_override = SubResource("StandardMaterial3D_gj631")
+mesh = SubResource("BoxMesh_emmow")
+
+[node name="PorchBeam" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=993043074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.6, -40.6)
+material_override = SubResource("StandardMaterial3D_6lnxs")
+mesh = SubResource("BoxMesh_cvedj")
+
+[node name="Post_-7" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=526223156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.8, -39.8)
+material_override = SubResource("StandardMaterial3D_6lnxs")
+mesh = SubResource("BoxMesh_cp5ya")
+
+[node name="Post_-2" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=247895444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.8, -39.8)
+material_override = SubResource("StandardMaterial3D_6lnxs")
+mesh = SubResource("BoxMesh_pvt1l")
+
+[node name="Post_2" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=205050402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 1.8, -39.8)
+material_override = SubResource("StandardMaterial3D_6lnxs")
+mesh = SubResource("BoxMesh_4c2xo")
+
+[node name="Post_7" type="MeshInstance3D" parent="HaciendaProps/HaciendaHouse" unique_id=1211016801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.8, -39.8)
+material_override = SubResource("StandardMaterial3D_6lnxs")
+mesh = SubResource("BoxMesh_do6gb")
+
+[node name="OuterCampAndVehicles" type="Node3D" parent="HaciendaProps" unique_id=1660434768]
+
+[node name="CampTent1" type="Node3D" parent="HaciendaProps/OuterCampAndVehicles" unique_id=909210773 instance=ExtResource("12_qfmft")]
+transform = Transform3D(0.7524443, 0, 2.0673237, 0, 2.2, 0, -2.0673237, 0, 0.7524443, -42, 0, -24)
+
+[node name="CampTent2" type="Node3D" parent="HaciendaProps/OuterCampAndVehicles" unique_id=1423889526 instance=ExtResource("12_qfmft")]
+transform = Transform3D(-0.75244427, 0, -2.0673237, 0, 2.2, 0, 2.0673237, 0, -0.75244427, 42, 0, 18)
+
+[node name="CampFire1" type="Node3D" parent="HaciendaProps/OuterCampAndVehicles" unique_id=1989336348 instance=ExtResource("13_fpyui")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -39.5, 0, -18)
+
+[node name="CampFire2" type="Node3D" parent="HaciendaProps/OuterCampAndVehicles" unique_id=379554796 instance=ExtResource("13_fpyui")]
+transform = Transform3D(1.0724622, 0, 0.8999026, 0, 1.4, 0, -0.8999026, 0, 1.0724622, 39.5, 0, 12)
+
+[node name="LogWest" type="Node3D" parent="HaciendaProps/OuterCampAndVehicles" unique_id=397371103 instance=ExtResource("14_wfxe0")]
+transform = Transform3D(0.1307337, 0, 1.494292, 0, 1.5, 0, -1.494292, 0, 0.1307337, -40, 0, -15)
+
+[node name="StumpEast" type="Node3D" parent="HaciendaProps/OuterCampAndVehicles" unique_id=913270184 instance=ExtResource("15_2bp3u")]
+transform = Transform3D(1.3522961, 0, 0.36234665, 0, 1.4, 0, -0.36234665, 0, 1.3522961, 39, 0, 8)
+
+[node name="JungleRing" type="Node3D" parent="HaciendaProps" unique_id=1114819797]
+
+[node name="WestTree_0" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=170755336 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(1.65, 0, 0, 0, 1.65, 0, 0, 0, 1.65, -42, 0, -38)
+
+[node name="EastTree_0" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=841358937 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-0.5926204, 0, 2.0667126, 0, 2.15, 0, -2.0667126, 0, -0.5926204, 47, 0, -38)
+
+[node name="SouthTree_0" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1418828513 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-1.5404078, 0, 0.59130704, 0, 1.65, 0, -0.59130704, 0, -1.5404078, -38, 0, 42)
+
+[node name="NorthTree_0" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1237673835 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.1434486, 0, 1.5174075, 0, 1.9, 0, -1.5174075, 0, 1.1434486, -38, 0, -43)
+
+[node name="WestTree_1" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1660132531 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.1434486, 0, 1.5174075, 0, 1.9, 0, -1.5174075, 0, 1.1434486, -47, 0, -32.8)
+
+[node name="EastTree_1" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1544532972 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-1.5404078, 0, 0.59130704, 0, 1.65, 0, -0.59130704, 0, -1.5404078, 52, 0, -32.8)
+
+[node name="SouthTree_1" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=2057866174 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-1.6112914, 0, -1.0068465, 0, 1.9, 0, 1.0068465, 0, -1.6112914, -32.8, 0, 46.5)
+
+[node name="NorthTree_1" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=144789462 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-0.5926204, 0, 2.0667126, 0, 2.15, 0, -2.0667126, 0, -0.5926204, -32.8, 0, -48)
+
+[node name="WestTree_2" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=876550183 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-0.5926204, 0, 2.0667126, 0, 2.15, 0, -2.0667126, 0, -0.5926204, -52, 0, -27.6)
+
+[node name="EastTree_2" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=25504191 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-1.6112914, 0, -1.0068465, 0, 1.9, 0, 1.0068465, 0, -1.6112914, 42, 0, -27.6)
+
+[node name="SouthTree_2" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=134159086 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(-0.1873848, 0, -2.1418188, 0, 2.15, 0, 2.1418188, 0, -0.1873848, -27.6, 0, 51)
+
+[node name="NorthTree_2" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1620889490 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-1.5404078, 0, 0.59130704, 0, 1.65, 0, -0.59130704, 0, -1.5404078, -27.6, 0, -53)
+
+[node name="WestTree_3" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=916369732 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-1.5404078, 0, 0.59130704, 0, 1.65, 0, -0.59130704, 0, -1.5404078, -42, 0, -22.4)
+
+[node name="EastTree_3" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=2100280712 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(-0.1873848, 0, -2.1418188, 0, 2.15, 0, 2.1418188, 0, -0.1873848, 47, 0, -22.4)
+
+[node name="SouthTree_3" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1172197802 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.226189, 0, -1.1040654, 0, 1.65, 0, 1.1040654, 0, 1.226189, -22.4, 0, 42)
+
+[node name="NorthTree_3" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1956549165 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-1.6112914, 0, -1.0068465, 0, 1.9, 0, 1.0068465, 0, -1.6112914, -22.4, 0, -43)
+
+[node name="WestTree_4" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=155865318 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-1.6112914, 0, -1.0068465, 0, 1.9, 0, 1.0068465, 0, -1.6112914, -47, 0, -17.2)
+
+[node name="EastTree_4" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=767555758 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.226189, 0, -1.1040654, 0, 1.65, 0, 1.1040654, 0, 1.226189, 52, 0, -17.2)
+
+[node name="SouthTree_4" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1570058937 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(1.8650916, 0, 0.3625371, 0, 1.9, 0, -0.3625371, 0, 1.8650916, -17.2, 0, 46.5)
+
+[node name="NorthTree_4" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1526796552 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(-0.1873848, 0, -2.1418188, 0, 2.15, 0, 2.1418188, 0, -0.1873848, -17.2, 0, -48)
+
+[node name="WestTree_5" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1852962815 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(-0.1873848, 0, -2.1418188, 0, 2.15, 0, 2.1418188, 0, -0.1873848, -52, 0, -12)
+
+[node name="EastTree_5" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=984959515 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(1.8650916, 0, 0.3625371, 0, 1.9, 0, -0.3625371, 0, 1.8650916, 42, 0, -12)
+
+[node name="SouthTree_5" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1430788510 instance=ExtResource("18_d6omv")]
+transform = Transform3D(0.942498, 0, 1.9324073, 0, 2.15, 0, -1.9324073, 0, 0.942498, -12, 0, 51)
+
+[node name="NorthTree_5" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=879462742 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.226189, 0, -1.1040654, 0, 1.65, 0, 1.1040654, 0, 1.226189, -12, 0, -53)
+
+[node name="WestTree_6" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1359971365 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.226189, 0, -1.1040654, 0, 1.65, 0, 1.1040654, 0, 1.226189, -42, 0, -6.8)
+
+[node name="EastTree_6" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=79594546 instance=ExtResource("18_d6omv")]
+transform = Transform3D(0.942498, 0, 1.9324073, 0, 2.15, 0, -1.9324073, 0, 0.942498, 47, 0, -6.8)
+
+[node name="NorthTree_6" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=777431504 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(1.8650916, 0, 0.3625371, 0, 1.9, 0, -0.3625371, 0, 1.8650916, -6.8, 0, -43)
+
+[node name="WestTree_7" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1394426453 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(1.8650916, 0, 0.3625371, 0, 1.9, 0, -0.3625371, 0, 1.8650916, -47, 0, -1.6)
+
+[node name="EastTree_7" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1876613424 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.7490842, 0, 1.4701608, 0, 1.65, 0, -1.4701608, 0, -0.7490842, 52, 0, -1.6)
+
+[node name="NorthTree_7" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=56688834 instance=ExtResource("18_d6omv")]
+transform = Transform3D(0.942498, 0, 1.9324073, 0, 2.15, 0, -1.9324073, 0, 0.942498, -1.6, 0, -48)
+
+[node name="WestTree_8" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=854946905 instance=ExtResource("18_d6omv")]
+transform = Transform3D(0.942498, 0, 1.9324073, 0, 2.15, 0, -1.9324073, 0, 0.942498, -52, 0, 3.6)
+
+[node name="EastTree_8" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=75854802 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(-1.8711346, 0, 0.32993177, 0, 1.9, 0, -0.32993177, 0, -1.8711346, 42, 0, 3.6)
+
+[node name="NorthTree_8" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=28050064 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.7490842, 0, 1.4701608, 0, 1.65, 0, -1.4701608, 0, -0.7490842, 3.6, 0, -53)
+
+[node name="WestTree_9" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1066668718 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.7490842, 0, 1.4701608, 0, 1.65, 0, -1.4701608, 0, -0.7490842, -42, 0, 8.8)
+
+[node name="EastTree_9" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=539945021 instance=ExtResource("19_fosct")]
+transform = Transform3D(-1.5724107, 0, -1.4662963, 0, 2.15, 0, 1.4662963, 0, -1.5724107, 47, 0, 8.8)
+
+[node name="WestTree_10" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=105350767 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(-1.8711346, 0, 0.32993177, 0, 1.9, 0, -0.32993177, 0, -1.8711346, -47, 0, 14)
+
+[node name="EastTree_10" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1971930090 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(0.17247179, 0, -1.6409612, 0, 1.65, 0, 1.6409612, 0, 0.17247179, 52, 0, 14)
+
+[node name="SouthTree_10" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=425367132 instance=ExtResource("18_d6omv")]
+transform = Transform3D(1.6286178, 0, -0.9785724, 0, 1.9, 0, 0.9785724, 0, 1.6286178, 14, 0, 46.5)
+
+[node name="WestTree_11" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1420784583 instance=ExtResource("19_fosct")]
+transform = Transform3D(-1.5724107, 0, -1.4662963, 0, 2.15, 0, 1.4662963, 0, -1.5724107, -52, 0, 19.2)
+
+[node name="EastTree_11" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=712820929 instance=ExtResource("18_d6omv")]
+transform = Transform3D(1.6286178, 0, -0.9785724, 0, 1.9, 0, 0.9785724, 0, 1.6286178, 42, 0, 19.2)
+
+[node name="SouthTree_11" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=480678356 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(1.9934454, 0, 0.8054042, 0, 2.15, 0, -0.8054042, 0, 1.9934454, 19.2, 0, 51)
+
+[node name="WestTree_12" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1848501913 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(0.17247179, 0, -1.6409612, 0, 1.65, 0, 1.6409612, 0, 0.17247179, -42, 0, 24.4)
+
+[node name="EastTree_12" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1259555909 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(1.9934454, 0, 0.8054042, 0, 2.15, 0, -0.8054042, 0, 1.9934454, 47, 0, 24.4)
+
+[node name="SouthTree_12" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=2102447508 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(0.42705145, 0, 1.5937775, 0, 1.65, 0, -1.5937775, 0, 0.42705145, 24.4, 0, 42)
+
+[node name="WestTree_13" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=610037112 instance=ExtResource("18_d6omv")]
+transform = Transform3D(1.6286178, 0, -0.9785724, 0, 1.9, 0, 0.9785724, 0, 1.6286178, -47, 0, 29.6)
+
+[node name="EastTree_13" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1843815461 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(0.42705145, 0, 1.5937775, 0, 1.65, 0, -1.5937775, 0, 0.42705145, 52, 0, 29.6)
+
+[node name="SouthTree_13" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=824341357 instance=ExtResource("19_fosct")]
+transform = Transform3D(-1.1697568, 0, 1.4972204, 0, 1.9, 0, -1.4972204, 0, -1.1697568, 29.6, 0, 46.5)
+
+[node name="WestTree_14" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1125234284 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(1.9934454, 0, 0.8054042, 0, 2.15, 0, -0.8054042, 0, 1.9934454, -52, 0, 34.8)
+
+[node name="EastTree_14" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1252982068 instance=ExtResource("19_fosct")]
+transform = Transform3D(-1.1697568, 0, 1.4972204, 0, 1.9, 0, -1.4972204, 0, -1.1697568, 42, 0, 34.8)
+
+[node name="SouthTree_14" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1172647267 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-2.1496727, 0, -0.03752265, 0, 2.15, 0, 0.03752265, 0, -2.1496727, 34.8, 0, 51)
+
+[node name="WestTree_15" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=549482942 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(0.42705145, 0, 1.5937775, 0, 1.65, 0, -1.5937775, 0, 0.42705145, -42, 0, 40)
+
+[node name="EastTree_15" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=9471472 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-2.1496727, 0, -0.03752265, 0, 2.15, 0, 0.03752265, 0, -2.1496727, 47, 0, 40)
+
+[node name="SouthTree_15" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=72232781 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-0.96984595, 0, -1.3348777, 0, 1.65, 0, 1.3348777, 0, -0.96984595, 40, 0, 42)
+
+[node name="EdgeFlora_0" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=490847218 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 33, 0, 0)
+
+[node name="EdgeFlora_1" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1816479784 instance=ExtResource("21_i7tfh")]
+transform = Transform3D(0.9982944, 0, 0.75226873, 0, 1.25, 0, -0.75226873, 0, 0.9982944, 29.731972, 0, 14.318163)
+
+[node name="EdgeFlora_2" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=820411568 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(0.34454674, 0, 1.2015771, 0, 1.25, 0, -1.2015771, 0, 0.34454674, 20.575163, 0, 25.80044)
+
+[node name="EdgeFlora_5" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1244147793 instance=ExtResource("21_i7tfh")]
+transform = Transform3D(-1.2452434, 0, -0.108944766, 0, 1.25, 0, 0.108944766, 0, -1.2452434, -20.575163, 0, 25.80044)
+
+[node name="EdgeFlora_6" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=2065778485 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(-0.928931, 0, -0.83641326, 0, 1.25, 0, 0.83641326, 0, -0.928931, -29.731972, 0, 14.318163)
+
+[node name="EdgeFlora_7" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=884085858 instance=ExtResource("21_i7tfh")]
+transform = Transform3D(-0.23851106, 0, -1.2270341, 0, 1.25, 0, 1.2270341, 0, -0.23851106, -33, 0, 4.041201e-15)
+
+[node name="EdgeFlora_8" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1384065947 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(0.54796374, 0, -1.1234926, 0, 1.25, 0, 1.1234926, 0, 0.54796374, -29.731972, 0, -14.318163)
+
+[node name="EdgeFlora_9" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=75589830 instance=ExtResource("21_i7tfh")]
+transform = Transform3D(1.1137582, 0, -0.56748813, 0, 1.25, 0, 0.56748813, 0, 1.1137582, -20.575163, 0, -25.80044)
+
+[node name="EdgeFlora_10" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1438977583 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(1.2310097, 0, 0.21706039, 0, 1.25, 0, -0.21706039, 0, 1.2310097, -7.3431907, 0, -32.172623)
+
+[node name="EdgeFlora_11" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=1256304800 instance=ExtResource("21_i7tfh")]
+transform = Transform3D(0.8524981, 0, 0.91419196, 0, 1.25, 0, -0.91419196, 0, 0.8524981, 7.3431907, 0, -32.172623)
+
+[node name="EdgeFlora_12" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=319363043 instance=ExtResource("9_3fbpn")]
+transform = Transform3D(0.13066061, 0, 1.2431524, 0, 1.25, 0, -1.2431524, 0, 0.13066061, 20.575163, 0, -25.80044)
+
+[node name="EdgeFlora_13" type="Node3D" parent="HaciendaProps/JungleRing" unique_id=2007975432 instance=ExtResource("21_i7tfh")]
+transform = Transform3D(-0.64379776, 0, 1.071459, 0, 1.25, 0, -1.071459, 0, -0.64379776, 29.731972, 0, -14.318163)
+
+[node name="ChapareHorizon" type="Node3D" parent="." unique_id=1504972458]
+
+[node name="DeepForest" type="Node3D" parent="ChapareHorizon" unique_id=1944619092]
+
+[node name="DeepTree_0" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1487395838 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 56.769306, 0, 5.1230774)
+
+[node name="DeepTree_1" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=2043109587 instance=ExtResource("19_fosct")]
+transform = Transform3D(0.92786914, 0, 2.694728, 0, 2.85, 0, -2.694728, 0, 0.92786914, 60.32592, 0, 16.341154)
+
+[node name="DeepTree_2" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1660177967 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-2.5216346, 0, 1.9701166, 0, 3.2, 0, -1.9701166, 0, -2.5216346, 61.550144, 0, 28.906399)
+
+[node name="DeepTree_3" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1544636524 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-2.9772806, 0, -1.9334683, 0, 3.55, 0, 1.9334683, 0, -2.9772806, 46.602123, 0, 32.82137)
+
+[node name="DeepTree_4" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=269874784 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(0.6048049, 0, -2.4257393, 0, 2.5, 0, 2.4257393, 0, 0.6048049, 44.073204, 0, 44.314816)
+
+[node name="DeepTree_5" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1902141565 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(2.8391547, 0, -0.24839467, 0, 2.85, 0, 0.24839467, 0, 2.8391547, 38.85079, 0, 55.808746)
+
+[node name="DeepTree_6" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1087882087 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.3015572, 0, 2.9233456, 0, 3.2, 0, -2.9233456, 0, 1.3015572, 23.947937, 0, 51.7252)
+
+[node name="DeepTree_7" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1374752152 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-2.5963058, 0, 2.421094, 0, 3.55, 0, -2.421094, 0, -2.5963058, 16.011105, 0, 60.414356)
+
+[node name="DeepTree_8" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1775702378 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-2.207369, 0, -1.1736788, 0, 2.5, 0, 1.1736788, 0, -2.207369, 5.7413955, 0, 67.75719)
+
+[node name="DeepTree_9" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=732655955 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(0.44583842, 0, -2.8149116, 0, 2.85, 0, 2.8149116, 0, 0.44583842, -5.1230774, 0, 56.769306)
+
+[node name="DeepTree_10" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=702413966 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(3.1513848, 0, -0.555675, 0, 3.2, 0, 0.555675, 0, 3.1513848, -16.341154, 0, 60.32592)
+
+[node name="DeepTree_11" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1793754598 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.721074, 0, 3.1049, 0, 3.55, 0, -3.1049, 0, 1.721074, -28.906399, 0, 61.550144)
+
+[node name="DeepTree_12" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=800953696 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-1.6728268, 0, 1.857862, 0, 2.5, 0, -1.857862, 0, -1.6728268, -32.82137, 0, 46.602123)
+
+[node name="DeepTree_13" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=621376911 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-2.6234388, 0, -1.1135836, 0, 2.85, 0, 1.1135836, 0, -2.6234388, -44.314816, 0, 44.073204)
+
+[node name="DeepTree_14" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=39092291 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(0.22322102, 0, -3.192205, 0, 3.2, 0, 3.192205, 0, 0.22322102, -55.808746, 0, 38.85079)
+
+[node name="DeepTree_15" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=496132150 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(3.4290364, 0, -0.91880846, 0, 3.55, 0, 0.91880846, 0, 3.4290364, -51.7252, 0, 23.947937)
+
+[node name="DeepTree_16" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=391260750 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.3979822, 0, 2.072594, 0, 2.5, 0, -2.072594, 0, 1.3979822, -60.414356, 0, 16.011105)
+
+[node name="DeepTree_17" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1534712802 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-1.715173, 0, 2.2761111, 0, 2.85, 0, -2.2761111, 0, -1.715173, -67.75719, 0, 5.7413955)
+
+[node name="DeepTree_18" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=816084565 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-3.043381, 0, -0.98885435, 0, 3.2, 0, 0.98885435, 0, -3.043381, -56.769306, 0, -5.1230774)
+
+[node name="DeepTree_19" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=486646215 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.06195565, 0, -3.5494592, 0, 3.55, 0, 3.5494592, 0, -0.06195565, -60.32592, 0, -16.341154)
+
+[node name="DeepTree_20" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1398092823 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(2.3492315, 0, -0.8550509, 0, 2.5, 0, 0.8550509, 0, 2.3492315, -61.550144, 0, -28.906399)
+
+[node name="DeepTree_21" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1465219124 instance=ExtResource("19_fosct")]
+transform = Transform3D(1.7935632, 0, 2.214866, 0, 2.85, 0, -2.214866, 0, 1.7935632, -46.602123, 0, -32.82137)
+
+[node name="DeepTree_22" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1303957668 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-1.6957419, 0, 2.7137537, 0, 3.2, 0, -2.7137537, 0, -1.6957419, -44.073204, 0, -44.314816)
+
+[node name="DeepTree_23" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=687193231 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-3.4590137, 0, -0.7985762, 0, 3.55, 0, 0.7985762, 0, -3.4590137, -38.85079, 0, -55.808746)
+
+[node name="DeepTree_24" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1558878273 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.26132083, 0, -2.4863048, 0, 2.5, 0, 2.4863048, 0, -0.26132083, -23.947937, 0, -51.7252)
+
+[node name="DeepTree_25" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1632403562 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(2.5829768, 0, -1.2044625, 0, 2.85, 0, 1.2044625, 0, 2.5829768, -16.011105, 0, -60.414356)
+
+[node name="DeepTree_26" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=2041140380 instance=ExtResource("19_fosct")]
+transform = Transform3D(2.2229068, 0, 2.3018873, 0, 3.2, 0, -2.3018873, 0, 2.2229068, -5.7413955, 0, -67.75719)
+
+[node name="DeepTree_27" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=337893402 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-1.6116658, 0, 3.1630733, 0, 3.55, 0, -3.1630733, 0, -1.6116658, 5.1230774, 0, -56.769306)
+
+[node name="DeepTree_28" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1586593110 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-2.47567, 0, -0.34793276, 0, 2.5, 0, 0.34793276, 0, -2.47567, 16.341154, 0, -60.32592)
+
+[node name="DeepTree_29" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=683511569 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.5438052, 0, -2.7976375, 0, 2.85, 0, 2.7976375, 0, -0.5438052, 28.906399, 0, -61.550144)
+
+[node name="DeepTree_30" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1731974556 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(2.771281, 0, -1.6000006, 0, 3.2, 0, 1.6000006, 0, 2.771281, 32.82137, 0, -46.602123)
+
+[node name="DeepTree_31" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1132824816 instance=ExtResource("19_fosct")]
+transform = Transform3D(2.679219, 0, 2.3290095, 0, 3.55, 0, -2.3290095, 0, 2.679219, 44.314816, 0, -44.073204)
+
+[node name="DeepTree_32" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1133507559 instance=ExtResource("17_3j8qw")]
+transform = Transform3D(-0.9365165, 0, 2.3179598, 0, 2.5, 0, -2.3179598, 0, -0.9365165, 55.808746, 0, -38.85079)
+
+[node name="DeepTree_33" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=814354819 instance=ExtResource("18_d6omv")]
+transform = Transform3D(-2.846094, 0, -0.14915755, 0, 2.85, 0, 0.14915755, 0, -2.846094, 51.7252, 0, -23.947937)
+
+[node name="DeepTree_34" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=325997669 instance=ExtResource("20_yh4cm")]
+transform = Transform3D(-0.88203907, 0, -3.0760376, 0, 3.2, 0, 3.0760376, 0, -0.88203907, 60.414356, 0, -16.011105)
+
+[node name="DeepTree_35" type="Node3D" parent="ChapareHorizon/DeepForest" unique_id=1273561737 instance=ExtResource("16_0fl1q")]
+transform = Transform3D(2.9079893, 0, -2.0361967, 0, 3.55, 0, 2.0361967, 0, 2.9079893, 67.75719, 0, -5.7413955)
+
+[node name="NearHill_0" type="MeshInstance3D" parent="ChapareHorizon" unique_id=216323014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 8.1, 0)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_0xaky")
+
+[node name="NearHill_1" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1773093433]
+transform = Transform3D(0.7313537, 0, 0.6819984, 0, 1, 0, -0.6819984, 0, 0.7313537, 76.68529, 14.1, 43.166733)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_urj4o")
+
+[node name="NearHill_2" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1113847595]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 67.17515, 11.7, 67.17515)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_cjtc2")
+
+[node name="NearHill_3" type="MeshInstance3D" parent="ChapareHorizon" unique_id=238882960]
+transform = Transform3D(-0.6293203, 0, 0.77714604, 0, 1, 0, -0.77714604, 0, -0.6293203, 23.431864, 9.3, 83.785126)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_ylryk")
+
+[node name="NearHill_4" type="MeshInstance3D" parent="ChapareHorizon" unique_id=916759129]
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 5.75565e-15, 15.3, 94)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_ym0y5")
+
+[node name="NearHill_5" type="MeshInstance3D" parent="ChapareHorizon" unique_id=715725479]
+transform = Transform3D(-0.81915206, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, -0.81915206, -42.185673, 12.9, 74.94244)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_qc28a")
+
+[node name="NearHill_6" type="MeshInstance3D" parent="ChapareHorizon" unique_id=139277118]
+transform = Transform3D(-0.20791192, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791192, -65.76093, 10.5, 65.76093)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_u70io")
+
+[node name="NearHill_7" type="MeshInstance3D" parent="ChapareHorizon" unique_id=264460518]
+transform = Transform3D(0.5150379, 0, -0.8571674, 0, 1, 0, 0.8571674, 0, 0.5150379, -81.85903, 8.1, 22.8932)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_vsi2q")
+
+[node name="NearHill_8" type="MeshInstance3D" parent="ChapareHorizon" unique_id=658283779]
+transform = Transform3D(0.96126163, 0, -0.2756375, 0, 1, 0, 0.2756375, 0, 0.96126163, -92, 14.1, 1.12663785e-14)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_wmgwa")
+
+[node name="NearHill_9" type="MeshInstance3D" parent="ChapareHorizon" unique_id=452343501]
+transform = Transform3D(0.8910065, 0, 0.4539905, 0, 1, 0, -0.4539905, 0, 0.8910065, -73.19959, 11.7, -41.20461)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_kg1qk")
+
+[node name="NearHill_10" type="MeshInstance3D" parent="ChapareHorizon" unique_id=871432996]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -64.34672, 9.3, -64.34672)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_nn6au")
+
+[node name="NearHill_11" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1592472825]
+transform = Transform3D(-0.39073116, 0, 0.92050487, 0, 1, 0, -0.92050487, 0, -0.39073116, -22.354536, 15.3, -79.93294)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_dlxsm")
+
+[node name="NearHill_12" type="MeshInstance3D" parent="ChapareHorizon" unique_id=331876855]
+transform = Transform3D(-0.9135455, 0, 0.40673658, 0, 1, 0, -0.40673658, 0, -0.9135455, -1.6532186e-14, 12.9, -90)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_13mxu")
+
+[node name="NearHill_13" type="MeshInstance3D" parent="ChapareHorizon" unique_id=714068336]
+transform = Transform3D(-0.9455186, 0, -0.32556805, 0, 1, 0, 0.32556805, 0, -0.9455186, 40.22355, 10.5, -71.45674)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_hw5ym")
+
+[node name="NearHill_14" type="MeshInstance3D" parent="ChapareHorizon" unique_id=523459591]
+transform = Transform3D(-0.46947163, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, -0.46947163, 62.932503, 8.1, -62.932503)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_8gw7a")
+
+[node name="NearHill_15" type="MeshInstance3D" parent="ChapareHorizon" unique_id=542917798]
+transform = Transform3D(0.258819, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.258819, 78.00684, 14.1, -21.815872)
+material_override = SubResource("StandardMaterial3D_ios3f")
+mesh = SubResource("CylinderMesh_knnyt")
+
+[node name="FarPeak_0" type="MeshInstance3D" parent="ChapareHorizon" unique_id=40853377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 13.5, 0)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_px2sb")
+
+[node name="FarPeak_1" type="MeshInstance3D" parent="ChapareHorizon" unique_id=295775649]
+transform = Transform3D(0.7313537, 0, 0.6819984, 0, 1, 0, -0.6819984, 0, 0.7313537, 117.742805, 21.75, 59.67103)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_051mf")
+
+[node name="FarPeak_2" type="MeshInstance3D" parent="ChapareHorizon" unique_id=900573279]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 106.48018, 18.45, 89.34748)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_p6iwy")
+
+[node name="FarPeak_3" type="MeshInstance3D" parent="ChapareHorizon" unique_id=879661426]
+transform = Transform3D(-0.6293203, 0, 0.77714604, 0, 1, 0, -0.77714604, 0, -0.6293203, 51.447697, 15.15, 120.474625)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_rdu2v")
+
+[node name="FarPeak_4" type="MeshInstance3D" parent="ChapareHorizon" unique_id=677100988]
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 23.963448, 23.4, 135.90347)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_eet2f")
+
+[node name="FarPeak_5" type="MeshInstance3D" parent="ChapareHorizon" unique_id=263687855]
+transform = Transform3D(-0.81915206, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, -0.81915206, -37.73808, 20.1, 124.40192)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_80ck4")
+
+[node name="FarPeak_6" type="MeshInstance3D" parent="ChapareHorizon" unique_id=894947022]
+transform = Transform3D(-0.20791192, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791192, -68.5, 16.8, 118.64548)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_yewdt")
+
+[node name="FarPeak_7" type="MeshInstance3D" parent="ChapareHorizon" unique_id=712211581]
+transform = Transform3D(0.5150379, 0, -0.8571674, 0, 1, 0, 0.8571674, 0, 0.5150379, -108.035576, 13.5, 70.49337)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_481xv")
+
+[node name="FarPeak_8" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1413546685]
+transform = Transform3D(0.96126163, 0, -0.2756375, 0, 1, 0, 0.2756375, 0, 0.96126163, -127.798195, 21.75, 46.51474)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_ag12q")
+
+[node name="FarPeak_9" type="MeshInstance3D" parent="ChapareHorizon" unique_id=2098628942]
+transform = Transform3D(0.8910065, 0, 0.4539905, 0, 1, 0, -0.4539905, 0, 0.8910065, -127.079506, 18.45, -15.323162)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_7gjyw")
+
+[node name="FarPeak_10" type="MeshInstance3D" parent="ChapareHorizon" unique_id=398134811]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -126.858505, 15.15, -46.172718)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_uyci8")
+
+[node name="FarPeak_11" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1387870124]
+transform = Transform3D(-0.39073116, 0, 0.92050487, 0, 1, 0, -0.92050487, 0, -0.39073116, -86.81542, 23.4, -92.69348)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_e2nco")
+
+[node name="FarPeak_12" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1719303230]
+transform = Transform3D(-0.9135455, 0, 0.40673658, 0, 1, 0, -0.40673658, 0, -0.9135455, -67, 20.1, -116.0474)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_3e12b")
+
+[node name="FarPeak_13" type="MeshInstance3D" parent="ChapareHorizon" unique_id=103431646]
+transform = Transform3D(-0.9455186, 0, -0.32556805, 0, 1, 0, 0.32556805, 0, -0.9455186, -6.8677435, 16.8, -125.81269)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_qcyo3")
+
+[node name="FarPeak_14" type="MeshInstance3D" parent="ChapareHorizon" unique_id=305092072]
+transform = Transform3D(-0.46947163, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, -0.46947163, 23.095207, 13.5, -130.97943)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_0sba3")
+
+[node name="FarPeak_15" type="MeshInstance3D" parent="ChapareHorizon" unique_id=2131708701]
+transform = Transform3D(0.258819, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.258819, 75.009766, 21.75, -99.992676)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_wn21g")
+
+[node name="FarPeak_16" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1736113587]
+transform = Transform3D(0.8480481, 0, -0.52991927, 0, 1, 0, 0.52991927, 0, 0.8480481, 101.11787, 18.45, -84.84796)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_jlsxn")
+
+[node name="FarPeak_17" type="MeshInstance3D" parent="ChapareHorizon" unique_id=1673676594]
+transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, 135.36917, 15.15, -31.562435)
+material_override = SubResource("StandardMaterial3D_ljnpp")
+mesh = SubResource("CylinderMesh_dmc5f")
 
 [node name="DropSpawner" type="Node" parent="." unique_id=36910100 instance=ExtResource("3_wd0ut")]
 script = ExtResource("9_fkj2o")

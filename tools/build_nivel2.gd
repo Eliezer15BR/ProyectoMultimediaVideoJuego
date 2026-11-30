@@ -15,6 +15,7 @@ const MEDKIT_SCENE: String = "res://features/pickups/pickup.tscn"
 const DROPS_SCENE: String = "res://features/pickups/drop_spawner.tscn"
 const HUD_SCENE: String = "res://features/ui/hud/hud.tscn"
 const DECOR: GDScript = preload("res://tools/nivel2_decor.gd")
+const PROPS: GDScript = preload("res://tools/nivel2_props.gd")
 
 
 func _run() -> void:
@@ -27,6 +28,7 @@ func _run() -> void:
 	DECOR.add_environment(root)
 	DECOR.add_ground_details(root)
 	DECOR.add_perimeter(root)
+	PROPS.add_all(root)
 	for medkit: Dictionary in level.get("botiquines", []):
 		_add_child_scene(root.get_node(String(medkit["id"])), MEDKIT_SCENE, "Medkit")
 	_add_child_scene(root, DROPS_SCENE, "DropSpawner")

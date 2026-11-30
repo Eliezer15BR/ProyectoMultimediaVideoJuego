@@ -54,8 +54,8 @@ static func add_environment(root: Node3D) -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 0.55
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.86, 0.56, 0.38)
-	env.fog_density = 0.0045
+	env.fog_light_color = Color(0.88, 0.56, 0.36)
+	env.fog_density = 0.0055
 	var world_env: WorldEnvironment = WorldEnvironment.new()
 	world_env.name = "WorldEnvironment"
 	world_env.environment = env
@@ -81,7 +81,7 @@ static func add_ground_details(root: Node3D) -> void:
 	var dirt: StandardMaterial3D = material(Color(0.56, 0.40, 0.26), TEX_PATH, 0.30)
 	var pad: StandardMaterial3D = material(Color(0.32, 0.32, 0.34), TEX_ROCK, 0.40)
 	var mark: StandardMaterial3D = material(Color(0.92, 0.72, 0.18))
-	_box(details, "OuterGround", Vector3(0.0, -0.11, 0.0), Vector3(220.0, 0.1, 220.0), outer)
+	_box(details, "OuterGround", Vector3(0.0, -0.11, 0.0), Vector3(360.0, 0.1, 360.0), outer)
 	_box(details, "EntrancePath", Vector3(0.0, 0.01, 14.0), Vector3(8.5, 0.03, 40.0), dirt)
 	_cylinder(details, "CenterPlaza", Vector3(0.0, 0.012, -2.0), 11.5, 0.03, dirt)
 	_cylinder(details, "Helipad", HELIPAD_POS, 5.8, 0.04, pad)
