@@ -4,6 +4,9 @@ extends Node3D
 ## El golpe es un rayo corto que sale del pecho hacia donde mira el cuerpo.
 ## El jugador le asigna "shooter" (llamada hacia abajo).
 
+## Avisa que dio un golpe (lo escucha la animación del jugador).
+signal swung
+
 ## Capas que detecta el golpe: 1 world y 3 enemies (docs/capas_colision.md).
 const HIT_MASK: int = 0b101
 ## Altura del pecho desde los pies, de donde sale el golpe.
@@ -31,6 +34,7 @@ func try_hit() -> void:
 	if not _cooldown_timer.is_stopped():
 		return
 	_cooldown_timer.start(stats.cooldown)
+	swung.emit()
 	_play_punch()
 	var hit: Dictionary = _cast_ray()
 	if hit.is_empty():

@@ -4,6 +4,9 @@ extends Node3D
 ## cámara, cargador, reserva y recarga. Avisa la munición por Events.
 ## El jugador le asigna "camera" y "shooter" (llamada hacia abajo).
 
+## Avisa que salió una bala (lo escucha la animación del jugador).
+signal fired
+
 ## Capas que detecta la bala: 1 world y 3 enemies (docs/capas_colision.md).
 const HIT_MASK: int = 0b101
 
@@ -47,6 +50,7 @@ func try_fire() -> void:
 		return
 	in_magazine -= 1
 	_fire_timer.start(1.0 / stats.fire_rate)
+	fired.emit()
 	var points: Array[Vector3] = _aim_points()
 	var hit: Dictionary = _cast_ray(points[0], points[1])
 	_hit_target(hit)
