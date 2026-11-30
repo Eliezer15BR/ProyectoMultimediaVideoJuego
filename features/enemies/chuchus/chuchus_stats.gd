@@ -50,6 +50,8 @@ extends Resource
 @export var reinforcement_detection_range: float = 80.0
 ## Rango de detección y disparo de los guardias refuerzo en Fase 2, en m.
 @export var guard_radar_range: float = 45.0
+## Margen extra sobre el radar antes de que un refuerzo pierda de vista al jugador, en m.
+@export var reinforcement_lose_target_margin: float = 10.0
 ## Multiplicador de velocidad en Fase 3 (+20% = 1.2, docs/decisiones.md).
 @export var phase3_speed_multiplier: float = 1.2
 ## Multiplicador de daño cuerpo a cuerpo en Fase 3 (+20% = 1.2, docs/decisiones.md).

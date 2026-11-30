@@ -1,17 +1,14 @@
 class_name Chuchus
 extends CharacterBody3D
 ## Jefe final General ChuChus: persigue, golpea cuerpo a cuerpo y delega
-## lanzamientos a ChuchusThrower y transiciones de fase a ChuchusPhases.
+## lanzamientos a ChuchusThrower y la lógica de fases 2 y 3 a ChuchusPhases.
 
 enum State { IDLE, CHASE, MELEE, THROW, RETREAT, PHASE2_HOLD, PHASE_ROAR, DEAD }
-
-const RETREAT_ARRIVE_DIST: float = 2.0
 
 @export var stats: ChuchusStats
 
 var _state: State = State.IDLE
 var _melee_timer: float = 0.0
-var _retreat_target: Vector3 = Vector3.ZERO
 
 @onready var _health: HealthComponent = $HealthComponent
 @onready var _thrower: ChuchusThrower = $ChuchusThrower
@@ -27,7 +24,9 @@ func _ready() -> void:
 	_health.died.connect(_on_died)
 	_thrower.throw_finished.connect(_on_throw_finished)
 	_phases.phase_transition.connect(_on_phase_transition)
-	_phases.roar_finished.connect(_on_roar_finished)
+	_phases.retreat_arrived.connect(_transition_if.bind(State.RETREAT, State.PHASE2_HOLD))
+	_phases.phase2_throw_requested.connect(_begin_throw)
+	_phases.roar_finished.connect(_transition_if.bind(State.PHASE_ROAR, State.CHASE))
 	if stats != null:
 		_health.max_health = stats.max_health
 		_health.reset()
@@ -44,47 +43,42 @@ func _physics_process(delta: float) -> void:
 	_melee_timer = maxf(_melee_timer - delta, 0.0)
 	_thrower.tick_cooldown(delta)
 	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
-	_run_state(player, delta)
+	var dist: float = (
+		ChuchusMotion.flat_distance(global_position, player.global_position)
+		if player != null
+		else INF
+	)
+	_run_state(player, dist, delta)
 	move_and_slide()
 
 
-func _run_state(player: Node3D, delta: float) -> void:
+func _run_state(player: Node3D, dist: float, delta: float) -> void:
 	match _state:
 		State.IDLE:
 			velocity = Vector3(0.0, velocity.y, 0.0)
 			ChuchusMotion.play_anim(_anim, "idle")
-			if (
-				player != null
-				and (
-					ChuchusMotion.flat_distance(global_position, player.global_position)
-					<= stats.detection_range
-				)
-			):
+			if dist <= stats.detection_range:
 				_state = State.CHASE
 		State.CHASE:
-			_process_chase(player)
+			_process_chase(player, dist)
 		State.MELEE:
-			_process_melee(player)
+			_process_melee(player, dist)
 		State.THROW:
 			velocity = Vector3(0.0, velocity.y, 0.0)
 			if not _thrower.is_released() and player != null:
 				ChuchusMotion.look_at_flat(self, player.global_position)
 			_thrower.process_throw(player, delta)
 		State.RETREAT:
-			_process_retreat()
+			_phases.process_retreat()
 		State.PHASE2_HOLD:
-			_process_phase2_hold(player)
+			_phases.process_phase2_hold(player, _thrower)
 		State.PHASE_ROAR:
 			velocity = Vector3(0.0, velocity.y, 0.0)
 			_phases.process_roar(delta)
 
 
-func _process_chase(player: Node3D) -> void:
-	if player == null:
-		_state = State.IDLE
-		return
-	var dist: float = ChuchusMotion.flat_distance(global_position, player.global_position)
-	if dist > stats.detection_range:
+func _process_chase(player: Node3D, dist: float) -> void:
+	if player == null or dist > stats.detection_range:
 		_state = State.IDLE
 		return
 	if dist <= stats.melee_range:
@@ -94,31 +88,8 @@ func _process_chase(player: Node3D) -> void:
 		_begin_throw(player)
 		return
 	ChuchusMotion.play_anim(_anim, "run")
-	ChuchusMotion.move_towards(
-		self, player.global_position, stats.move_speed * _phases.get_speed_multiplier()
-	)
-
-
-func _process_retreat() -> void:
-	if ChuchusMotion.flat_distance(global_position, _retreat_target) <= RETREAT_ARRIVE_DIST:
-		velocity = Vector3(0.0, velocity.y, 0.0)
-		_state = State.PHASE2_HOLD
-		return
-	ChuchusMotion.play_anim(_anim, "run")
-	ChuchusMotion.move_towards(self, _retreat_target, stats.move_speed)
-
-
-func _process_phase2_hold(player: Node3D) -> void:
-	velocity = Vector3(0.0, velocity.y, 0.0)
-	if player == null:
-		ChuchusMotion.play_anim(_anim, "idle")
-		return
-	ChuchusMotion.look_at_flat(self, player.global_position)
-	var dist: float = ChuchusMotion.flat_distance(global_position, player.global_position)
-	if _thrower.can_throw(dist, _phases.get_throw_range_multiplier()):
-		_begin_throw(player)
-		return
-	ChuchusMotion.play_anim(_anim, "idle")
+	var speed: float = stats.move_speed * _phases.get_speed_multiplier()
+	ChuchusMotion.move_towards(self, player.global_position, speed)
 
 
 func _begin_throw(player: Node3D) -> void:
@@ -128,11 +99,8 @@ func _begin_throw(player: Node3D) -> void:
 	_thrower.start()
 
 
-func _process_melee(player: Node3D) -> void:
-	if (
-		player == null
-		or ChuchusMotion.flat_distance(global_position, player.global_position) > stats.melee_range
-	):
+func _process_melee(player: Node3D, dist: float) -> void:
+	if player == null or dist > stats.melee_range:
 		_state = State.CHASE
 		return
 	velocity = Vector3(0.0, velocity.y, 0.0)
@@ -147,24 +115,19 @@ func _process_melee(player: Node3D) -> void:
 	_melee_timer = stats.melee_cooldown
 
 
+func _transition_if(expected: State, next_state: State) -> void:
+	if _state == expected:
+		_state = next_state
+
+
 func _on_throw_finished() -> void:
 	if _state == State.THROW:
 		_state = State.PHASE2_HOLD if _phases.phase == 2 else State.CHASE
 
 
-func _on_phase_transition(new_phase: int, retreat_pos: Vector3) -> void:
-	if _state == State.DEAD:
-		return
-	if new_phase == 2:
-		_retreat_target = retreat_pos
-		_state = State.RETREAT
-	elif new_phase == 3:
-		_state = State.PHASE_ROAR
-
-
-func _on_roar_finished() -> void:
-	if _state == State.PHASE_ROAR:
-		_state = State.CHASE
+func _on_phase_transition(new_phase: int) -> void:
+	if _state != State.DEAD:
+		_state = State.RETREAT if new_phase == 2 else State.PHASE_ROAR
 
 
 func _on_health_changed(current: int, maximum: int) -> void:

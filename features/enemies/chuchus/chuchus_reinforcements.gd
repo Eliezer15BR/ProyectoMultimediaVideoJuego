@@ -78,7 +78,7 @@ static func _make_arena_stats(base_stats: Resource, boss_stats: ChuchusStats) ->
 		boss_stats.guard_radar_range if is_ranged else boss_stats.reinforcement_detection_range
 	)
 	copy.set("detection_range", radar)
-	copy.set("lose_target_range", radar + 10.0)
+	copy.set("lose_target_range", radar + boss_stats.reinforcement_lose_target_margin)
 	if is_ranged:
 		copy.set("attack_range", radar)
 	return copy

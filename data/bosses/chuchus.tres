@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ChuchusStats" format=3]
+[gd_resource type="Resource" script_class="ChuchusStats" format=3 uid="uid://bamiq62vvrip5"]
 
-[ext_resource type="Script" path="res://features/enemies/chuchus/chuchus_stats.gd" id="1_chuchus_stats"]
+[ext_resource type="Script" uid="uid://dxiwc7ogcmb7l" path="res://features/enemies/chuchus/chuchus_stats.gd" id="1_chuchus_stats"]
 
 [resource]
 script = ExtResource("1_chuchus_stats")
@@ -24,5 +24,6 @@ phase2_health_threshold = 500
 phase2_throw_range_multiplier = 2.0
 reinforcement_detection_range = 80.0
 guard_radar_range = 45.0
+reinforcement_lose_target_margin = 10.0
 phase3_speed_multiplier = 1.2
 phase3_damage_multiplier = 1.2
