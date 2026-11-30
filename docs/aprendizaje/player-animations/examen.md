@@ -11,6 +11,7 @@ Responde **sin IA**, con tus palabras. Después compara con `respuestas.md`.
 6. Recoges un botiquín y la vida sube de 60 a 100. ¿Sale `hit`? ¿Por qué?
 7. ¿Por qué se quitó el avance de la cadera en las animaciones de caminar y correr?
 8. ¿Para qué sirve el segundo número en `play("walk", 0.15)`?
+9. ¿Por qué el salto se repetía y cómo se arregló? ¿Por qué se usa `assigned_animation` y no `current_animation`?
 
 ## Práctica (en el editor, sin IA)
 1. Haz que corra la animación desde 3,5 m/s en vez de 4,5. ¿Qué cambiaste?

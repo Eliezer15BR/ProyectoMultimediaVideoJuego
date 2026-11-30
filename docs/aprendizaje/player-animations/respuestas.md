@@ -8,5 +8,6 @@
 6. No. `_on_health_changed` solo pone `hit` si `current < _last_health`, y 100 no es menor que 60.
 7. Porque al jugador lo mueve el `CharacterBody3D`. Si la animación también avanzara, el modelo se iría por delante de la colisión y volvería al reiniciar el bucle.
 8. Es el tiempo de mezcla: durante 0,15 s se mezclan la animación anterior y la nueva para que el cambio sea suave.
+9. El clip dura 0,6 s y el salto más; como se llamaba `play("jump")` siempre que estaba en el aire, al terminar volvía a empezar (y el clip encoge las rodillas al inicio y al final). Ahora se pone una vez y se congela con `pause()` en 0,27 s. Mientras está en pausa `current_animation` es "", así que se pregunta por `assigned_animation` (la última asignada) para no ponerlo otra vez.
 
 Práctica: 1, `RUN_THRESHOLD = 3.5` en `player_animator.gd`. 3, quitar (o comentar) la línea `_rifle.fired.connect(...)` en `_ready()` del animador.
