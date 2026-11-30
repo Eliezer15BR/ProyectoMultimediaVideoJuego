@@ -3,19 +3,9 @@
 [ext_resource type="Script" path="res://features/weapons/melee.gd" id="1_hd7d4"]
 [ext_resource type="Resource" path="res://data/weapons/melee.tres" id="2_2spxo"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fg5w"]
-albedo_color = Color(0.85, 0.6, 0.45, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_kbbd5"]
-material = SubResource("StandardMaterial3D_0fg5w")
-size = Vector3(0.12, 0.12, 0.25)
-
 [node name="Melee" type="Node3D" unique_id=805534469]
 script = ExtResource("1_hd7d4")
 stats = ExtResource("2_2spxo")
 
 [node name="CooldownTimer" type="Timer" parent="." unique_id=760247630]
 one_shot = true
-
-[node name="Visual" type="MeshInstance3D" parent="." unique_id=2078292501]
-mesh = SubResource("BoxMesh_kbbd5")
