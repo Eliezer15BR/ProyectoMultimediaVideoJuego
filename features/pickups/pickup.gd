@@ -1,24 +1,30 @@
 extends Area3D
 ## Objeto recogible (botiquín, balas o escudo). Capa 5 (pickups), detecta
-## al jugador (capa 2). Con el jugador cerca muestra "E: recoger"; con E
-## (interact) le pide al jugador que lo recoja. Si ya tiene el máximo, el
-## objeto se queda en el suelo.
+## al jugador (capa 2). Usa modelos 3D reales para botiquín y chaleco, más un
+## brillo suave del color correspondiente para distinguirlos en el mapa.
 
-## Color del placeholder según el tipo.
-const COLORS: Dictionary = {
-	PickupStats.Kind.HEALTH: Color(0.2, 0.85, 0.3),
-	PickupStats.Kind.AMMO: Color(0.95, 0.8, 0.2),
-	PickupStats.Kind.ARMOR: Color(0.25, 0.5, 1.0),
+const MODELS: Dictionary = {
+	PickupStats.Kind.HEALTH: "res://assets/inventario_assets/pickups/first_aid_kit.glb",
+	PickupStats.Kind.ARMOR: "res://assets/inventario_assets/pickups/tactical_armor_vest.glb",
 }
-## Vueltas por segundo del placeholder (solo para que se note).
+const COLORS: Dictionary = {
+	PickupStats.Kind.HEALTH: Color(0.2, 1.0, 0.35),
+	PickupStats.Kind.AMMO: Color(0.95, 0.8, 0.2),
+	PickupStats.Kind.ARMOR: Color(0.25, 0.55, 1.0),
+}
+const TARGET_SIZE: float = 0.58
 const SPIN_SPEED: float = 1.5
+const BOB_AMPLITUDE: float = 0.08
+const BOB_SPEED: float = 2.4
 
 @export var stats: PickupStats
 
-## El jugador mientras está dentro del área (null si no hay nadie).
 var _player: Node3D = null
+var _time: float = 0.0
+var _base_y: float = 0.0
 
-@onready var _visual: MeshInstance3D = $Visual
+@onready var _visual: Node3D = $Visual
+@onready var _glow: OmniLight3D = $GlowLight
 @onready var _prompt: Label3D = $Prompt
 
 
@@ -26,13 +32,15 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_prompt.visible = false
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = COLORS[stats.kind]
-	_visual.material_override = material
+	_base_y = _visual.position.y
+	if stats != null:
+		_setup_visual()
 
 
 func _process(delta: float) -> void:
+	_time += delta
 	_visual.rotate_y(SPIN_SPEED * delta)
+	_visual.position.y = _base_y + sin(_time * BOB_SPEED) * BOB_AMPLITUDE
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -44,6 +52,66 @@ func _unhandled_input(event: InputEvent) -> void:
 func try_collect() -> void:
 	if _player != null and _player.collect(stats):
 		queue_free()
+
+
+func _setup_visual() -> void:
+	var color: Color = COLORS.get(stats.kind, Color.WHITE)
+	_glow.light_color = color
+	_add_base_halo(color)
+	var model_path: String = MODELS.get(stats.kind, "")
+	if model_path != "" and ResourceLoader.exists(model_path):
+		var inst: Node3D = (load(model_path) as PackedScene).instantiate() as Node3D
+		_visual.add_child(inst)
+		_normalize_size(inst)
+		return
+	var fallback := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.36, 0.26, 0.36)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = 0.6
+	box.material = mat
+	fallback.mesh = box
+	_visual.add_child(fallback)
+
+
+## Aro emisivo sutil en el suelo para destacar el botiquín/chaleco/munición.
+func _add_base_halo(color: Color) -> void:
+	var halo := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.42
+	cyl.bottom_radius = 0.46
+	cyl.height = 0.02
+	var mat := StandardMaterial3D.new()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(color.r, color.g, color.b, 0.38)
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = 1.4
+	cyl.material = mat
+	halo.mesh = cyl
+	halo.position = Vector3(0, 0.02, 0)
+	add_child(halo)
+
+
+func _normalize_size(node: Node3D) -> void:
+	var total := AABB()
+	var has_mesh := false
+	for child: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := child as MeshInstance3D
+		if mi.mesh != null:
+			var b: AABB = mi.mesh.get_aabb()
+			total = b if not has_mesh else total.merge(b)
+			has_mesh = true
+	if not has_mesh:
+		return
+	var max_dim: float = maxf(total.size.x, maxf(total.size.y, total.size.z))
+	if max_dim > 0.001:
+		var factor: float = TARGET_SIZE / max_dim
+		node.scale = Vector3.ONE * factor
+		node.position = -total.get_center() * factor
 
 
 func _on_body_entered(body: Node3D) -> void:

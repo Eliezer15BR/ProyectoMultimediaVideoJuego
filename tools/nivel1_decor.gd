@@ -121,6 +121,16 @@ static func add_gate(root: Node3D) -> void:
 	_box(gate, "GateDoor", Vector3(0, 2.75, -353.2), Vector3(10, 5.5, 0.6), wood)
 
 
+## Paredes de roca perimetrales para cerrar visualmente los bordes del Nivel 1.
+static func add_perimeter_walls(root: Node3D) -> void:
+	var walls: Node3D = _group(root, "PerimeterWalls")
+	var cliff: StandardMaterial3D = material(Color(0.38, 0.36, 0.33), TEX_ROCK)
+	_box(walls, "WallWest", Vector3(-46, 3.5, -175), Vector3(2, 7.5, 382), cliff)
+	_box(walls, "WallEast", Vector3(46, 3.5, -175), Vector3(2, 7.5, 382), cliff)
+	_box(walls, "WallSouth", Vector3(0, 3.5, 16), Vector3(94, 7.5, 2), cliff)
+	_box(walls, "WallNorth", Vector3(0, 3.5, -366), Vector3(94, 7.5, 2), cliff)
+
+
 static func _group(root: Node3D, group_name: String) -> Node3D:
 	var group: Node3D = Node3D.new()
 	group.name = group_name

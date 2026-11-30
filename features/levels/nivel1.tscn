@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://dqqvligfeg4jf" path="res://features/ui/hud/hud.tscn" id="20_yuc3p"]
 [ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="21_7vq57"]
 [ext_resource type="PackedScene" path="res://features/pickups/drop_spawner.tscn" id="22_drops"]
+[ext_resource type="Script" path="res://features/levels/ambient_birds.gd" id="23_birds"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lhmwp"]
 size = Vector3(90, 0.2, 380)
@@ -678,6 +679,25 @@ size = Vector3(10, 5.5, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pmmcl"]
 size = Vector3(10, 5.5, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cliff"]
+albedo_color = Color(0.38, 0.36, 0.33, 1)
+albedo_texture = ExtResource("2_lgdi8")
+roughness = 0.92
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
+size = Vector3(2, 7.5, 382)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_side"]
+size = Vector3(2, 7.5, 382)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
+size = Vector3(94, 7.5, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_end"]
+size = Vector3(94, 7.5, 2)
 
 [node name="Nivel1" type="Node3D" unique_id=535069950]
 script = ExtResource("1_dyb45")
@@ -1678,6 +1698,55 @@ shape = SubResource("BoxShape3D_ypvep")
 [node name="Visual" type="MeshInstance3D" parent="HaciendaGate/GateDoor" unique_id=1789758008]
 material_override = SubResource("StandardMaterial3D_mttek")
 mesh = SubResource("BoxMesh_pmmcl")
+
+[node name="PerimeterWalls" type="Node3D" parent="."]
+
+[node name="WallWest" type="StaticBody3D" parent="PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 3.5, -175)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallWest"]
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallWest"]
+material_override = SubResource("StandardMaterial3D_cliff")
+mesh = SubResource("BoxMesh_wall_side")
+
+[node name="WallEast" type="StaticBody3D" parent="PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 3.5, -175)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallEast"]
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallEast"]
+material_override = SubResource("StandardMaterial3D_cliff")
+mesh = SubResource("BoxMesh_wall_side")
+
+[node name="WallSouth" type="StaticBody3D" parent="PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 16)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallSouth"]
+shape = SubResource("BoxShape3D_wall_end")
+
+[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallSouth"]
+material_override = SubResource("StandardMaterial3D_cliff")
+mesh = SubResource("BoxMesh_wall_end")
+
+[node name="WallNorth" type="StaticBody3D" parent="PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -366)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterWalls/WallNorth"]
+shape = SubResource("BoxShape3D_wall_end")
+
+[node name="Visual" type="MeshInstance3D" parent="PerimeterWalls/WallNorth"]
+material_override = SubResource("StandardMaterial3D_cliff")
+mesh = SubResource("BoxMesh_wall_end")
+
+[node name="AmbientBirds" type="Node3D" parent="."]
+script = ExtResource("23_birds")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=180177837 instance=ExtResource("17_0n4t5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

@@ -18,6 +18,7 @@ const PLAYER_SCENE: String = "res://features/player/player.tscn"
 const MEDKIT_SCENE: String = "res://features/pickups/pickup.tscn"
 const DROP_SPAWNER_SCENE: String = "res://features/pickups/drop_spawner.tscn"
 const HUD_SCENE: String = "res://features/ui/hud/hud.tscn"
+const BIRDS_SCRIPT: String = "res://features/levels/ambient_birds.gd"
 ## Decorado del Nivel 1 (preload por ruta: no depende de la caché de class_name).
 const Decor: GDScript = preload("res://tools/nivel1_decor.gd")
 const GROUND_COLOR: Color = Color(0.24, 0.44, 0.18)
@@ -34,6 +35,11 @@ func _run() -> void:
 	Decor.add_road(root, level.get("camino_tierra", []), level.get("ancho_camino", 8.0))
 	Decor.add_scenery(root)
 	Decor.add_gate(root)
+	Decor.add_perimeter_walls(root)
+	var birds := Node3D.new()
+	birds.name = "AmbientBirds"
+	birds.set_script(load(BIRDS_SCRIPT))
+	root.add_child(birds)
 	for medkit in level.get("botiquines", []):
 		_add_child_scene(root.get_node(String(medkit["id"])), MEDKIT_SCENE, "Medkit")
 	var player: Node3D = _add_child_scene(root, PLAYER_SCENE, "Player")
