@@ -26,6 +26,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Objetos recogibles y drops (botiquín, balas, escudo) | eliseo | `features/pickups/` | `pickup.tscn`, `pickup.gd`, `pickup_stats.gd`, `drop_spawner.tscn`, `drop_spawner.gd`, `data/pickups/{medkit,ammo,armor}.tres`; en el jugador: `collect()` | hecho |
 | Constructor de niveles y arena del Nivel 2 | edwin | `features/levels/` | `level_builder.gd` (lee `data/levels/niveles.json`), `level_pieces.gd` (piezas), `nivel2.tscn` (generada, con `DropSpawner` y botiquines) | hecho |
 | Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
+| HUD conectado al juego (valores iniciales, cambio de arma, recarga) | eliseo (HUD de edwin) | `features/ui/hud/` | `hud.gd` (`_connect_events`, `_on_weapon_changed`); `player.gd` `_announce_state()`; `rifle.gd` emite `player_reload_started` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -50,7 +51,9 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |
 | Distancia de la cámara | `features/player/player.tscn` | nodo `SpringArm3D`, `Spring Length` |
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
+| Texto del arma en el HUD | `features/ui/hud/hud.gd` | `_on_weapon_changed()` |
+| Qué señales escucha el HUD | `features/ui/hud/hud.gd` | `_connect_events()` |
 | Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 
 ## Señales importantes (`Events`)
-`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`, `player_reload_started`.
