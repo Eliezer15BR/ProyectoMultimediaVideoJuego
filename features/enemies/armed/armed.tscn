@@ -3,33 +3,29 @@
 [ext_resource type="Script" uid="uid://c1w1qiyfae6qb" path="res://features/enemies/armed/armed.gd" id="1_cvqpd"]
 [ext_resource type="Resource" path="res://data/enemies/armed.tres" id="2_npaxv"]
 [ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="3_hcd5f"]
+[ext_resource type="PackedScene" uid="uid://j1dts7bemixs" path="res://assets/inventario_assets/characters_and_creatures/universal_base_characters/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="4_char"]
+[ext_resource type="PackedScene" uid="uid://u66ohr6jc0yx" path="res://assets/inventario_assets/weapons/firearms/M4A1.fbx" id="5_rifle"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wn863"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cvqpd"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0w64"]
-albedo_color = Color(0.5, 0, 0.8, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_c4daj"]
-material = SubResource("StandardMaterial3D_m0w64")
-radius = 0.4
-height = 1.8
-
-[node name="Armed" type="CharacterBody3D" unique_id=1470698245]
+[node name="Armed" type="CharacterBody3D" unique_id=590594103]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_cvqpd")
 stats = ExtResource("2_npaxv")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=651378514]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=376643795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_wn863")
+shape = SubResource("CapsuleShape3D_cvqpd")
 
-[node name="Visual" type="MeshInstance3D" parent="." unique_id=1606441940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_c4daj")
+[node name="Visual" type="Node3D" parent="." unique_id=1731427962 instance=ExtResource("4_char")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="HealthComponent" type="Node" parent="." unique_id=1281710558]
+[node name="RifleWeapon" type="Node3D" parent="." unique_id=1731427963 instance=ExtResource("5_rifle")]
+transform = Transform3D(-1.5299e-08, 0, 0.35, 0, 0.35, 0, -0.35, 0, -1.5299e-08, 0.28, 1.15, -0.4)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=634020996]
 script = ExtResource("3_hcd5f")
 max_health = 60
