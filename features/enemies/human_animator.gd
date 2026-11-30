@@ -1,9 +1,9 @@
 extends AnimationPlayer
-## Generador de animaciones procedurales en tiempo de carga para el esqueleto
-## de Superhero_Male_FullBody.gltf (club y armed). Construye una librería con
-## idle, walk, run, melee, shoot, hit y die compatibles con EnemyBase.
+## Generador de animaciones procedurales para Superhero_Male_FullBody.gltf.
+## Construye idle, walk, run, melee, shoot, hit y die en tiempo de carga.
+## Funciona para enemigos con palo (aim_pose=false) y armados (aim_pose=true).
 
-## Si es true (enemigo armado), mantiene los brazos apuntando al frente.
+## Si es true (enemigo armado), mantiene los brazos en postura de apuntado.
 @export var aim_pose: bool = false
 
 var _sk: Skeleton3D
@@ -46,15 +46,19 @@ func _build_library() -> void:
 	var lib: AnimationLibrary = AnimationLibrary.new()
 	lib.add_animation("idle", _make_idle())
 	lib.add_animation("walk", _make_locomotion(0.9, 0.45, false))
-	lib.add_animation("run", _make_locomotion(0.55, 0.75, true))
+	lib.add_animation("run",  _make_run())
 	lib.add_animation("melee", _make_shoot() if aim_pose else _make_melee())
 	lib.add_animation("shoot", _make_shoot())
-	lib.add_animation("hit", _make_hit())
-	lib.add_animation("die", _make_die())
+	lib.add_animation("hit",  _make_hit())
+	lib.add_animation("die",  _make_die())
 	add_animation_library("", lib)
 
 
-## Rota un hueso respecto a su reposo usando un eje en el espacio del modelo.
+# ---------------------------------------------------------------------------
+# Helpers de rotación de huesos
+# ---------------------------------------------------------------------------
+
+## Rota un hueso respecto a su reposo usando eje+ángulo en espacio del modelo.
 func _rot_bone(bone_name: String, axis: Vector3, angle_rad: float) -> Quaternion:
 	return _rot_bone_q(bone_name, Quaternion(axis.normalized(), angle_rad))
 
@@ -68,13 +72,12 @@ func _rot_bone_q(bone_name: String, q_world: Quaternion) -> Quaternion:
 
 
 ## Lleva el brazo desde A-pose al costado del cuerpo.
-## drop_z: cuánto bajar (1.42 ≈ brazos pegados al costado).
-## fwd_y:  rotación hacia adelante/atrás (swing del brazo).
+## drop_z ≈ 1.45 → brazos completamente pegados al costado.
+## fwd_y → swing hacia adelante/atrás.
 func _arm_pose(is_right: bool, drop_z: float, fwd_y: float) -> Quaternion:
 	var s: float = 1.0 if is_right else -1.0
-	# Primero bajamos el brazo con Z (eje de caída lateral), luego swing con Y.
 	var q_drop: Quaternion = Quaternion(Vector3(0.0, 0.0, 1.0), s * drop_z)
-	var q_fwd: Quaternion = Quaternion(Vector3(0.0, 1.0, 0.0), fwd_y)
+	var q_fwd:  Quaternion = Quaternion(Vector3(0.0, 1.0, 0.0), fwd_y)
 	return q_fwd * q_drop
 
 
@@ -89,13 +92,45 @@ func _add_rot_key(anim: Animation, bone: String, time: float, q: Quaternion) -> 
 	anim.rotation_track_insert_key(t, time, q)
 
 
+# ---------------------------------------------------------------------------
+# Postura de apuntado mejorada — brazos levantados al frente sujetando el arma
+# ---------------------------------------------------------------------------
+## Aplica la postura de apuntado con ambos brazos.
+## recoil: retroceso extra en el brazo derecho (disparo).
 func _apply_aim_arms(anim: Animation, t: float, recoil: float = 0.0) -> void:
-	var drop: float = 0.35 - recoil
-	_add_rot_key(anim, "upperarm_r", t, _rot_bone_q("upperarm_r", _arm_pose(true, drop, 1.35)))
-	_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.UP, 0.35))
-	_add_rot_key(anim, "upperarm_l", t, _rot_bone_q("upperarm_l", _arm_pose(false, drop, 1.20)))
-	_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.UP, -0.75))
+	# Brazo derecho: eleva al frente apuntando, codo doblado
+	_add_rot_key(anim, "upperarm_r", t,
+		_rot_bone_q("upperarm_r", _aim_arm_pose(true, recoil)))
+	_add_rot_key(anim, "lowerarm_r", t,
+		_rot_bone("lowerarm_r", Vector3.RIGHT, -0.30 - recoil * 0.4))
+	# Brazo izquierdo: soporte del arma, ligeramente más cerrado
+	_add_rot_key(anim, "upperarm_l", t,
+		_rot_bone_q("upperarm_l", _aim_arm_pose(false, 0.0)))
+	_add_rot_key(anim, "lowerarm_l", t,
+		_rot_bone("lowerarm_l", Vector3.RIGHT, -0.55))
+	# Inclinar levemente la columna hacia adelante en postura de combate
+	_add_rot_key(anim, "spine_01", t, _rot_bone("spine_01", Vector3.RIGHT, 0.08))
+	_add_rot_key(anim, "spine_02", t, _rot_bone("spine_02", Vector3.RIGHT, 0.06))
 
+
+## Quaternion de postura de apuntado para un brazo.
+## Levanta el upperarm hacia adelante (Y) y lo alinea al frente (Z mínimo).
+func _aim_arm_pose(is_right: bool, recoil: float) -> Quaternion:
+	var s: float = 1.0 if is_right else -1.0
+	# Levantar el brazo hacia el frente: drop_z pequeño (casi horizontal),
+	# fwd_y grande (hacia adelante del cuerpo).
+	var drop_z: float = 0.28 + recoil * 0.18    # cuánto baja del horizontal
+	var fwd_y:  float = s * (1.30 if is_right else 1.15)  # hacia el eje central
+	var q_drop: Quaternion = Quaternion(Vector3(0.0, 0.0, 1.0), s * drop_z)
+	var q_fwd:  Quaternion = Quaternion(Vector3(0.0, 1.0, 0.0), fwd_y)
+	# Rotación adicional X para elevar el brazo hacia adelante
+	var q_up: Quaternion = Quaternion(Vector3(1.0, 0.0, 0.0), -0.70)
+	return q_up * q_fwd * q_drop
+
+
+# ---------------------------------------------------------------------------
+# Animaciones
+# ---------------------------------------------------------------------------
 
 func _make_idle() -> Animation:
 	var anim: Animation = Animation.new()
@@ -104,45 +139,93 @@ func _make_idle() -> Animation:
 	for i: int in 3:
 		var t: float = i * 0.8
 		var sway: float = 0.04 if i == 1 else 0.0
-		_add_rot_key(anim, "spine_01", t, _rot_bone("spine_01", Vector3.RIGHT, sway))
 		if aim_pose:
 			_apply_aim_arms(anim, t)
+			# Leve balanceo de peso (caderas) mientras está quieto apuntando
+			_add_rot_key(anim, "pelvis", t,
+				_rot_bone("pelvis", Vector3.UP, sway * 0.5))
 		else:
-			# drop_z 1.45 → brazos completamente pegados al costado (A-pose corregida)
-			_add_rot_key(anim, "upperarm_r", t, _rot_bone_q("upperarm_r", _arm_pose(true,  1.45, 0.18)))
-			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.UP,  0.40))
-			_add_rot_key(anim, "upperarm_l", t, _rot_bone_q("upperarm_l", _arm_pose(false, 1.45, 0.08)))
-			_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.UP, -0.20))
+			_add_rot_key(anim, "spine_01", t, _rot_bone("spine_01", Vector3.RIGHT, sway))
+			# drop_z 1.45 → brazos completamente pegados al costado
+			_add_rot_key(anim, "upperarm_r", t,
+				_rot_bone_q("upperarm_r", _arm_pose(true,  1.45, 0.18)))
+			_add_rot_key(anim, "lowerarm_r", t,
+				_rot_bone("lowerarm_r", Vector3.UP, 0.40))
+			_add_rot_key(anim, "upperarm_l", t,
+				_rot_bone_q("upperarm_l", _arm_pose(false, 1.45, 0.08)))
+			_add_rot_key(anim, "lowerarm_l", t,
+				_rot_bone("lowerarm_l", Vector3.UP, -0.20))
 	return anim
 
 
-func _make_locomotion(dur: float, stride: float, is_run: bool) -> Animation:
+## Caminar: piernas y brazos correctos para ambos tipos de enemigo.
+func _make_locomotion(dur: float, stride: float, _is_run: bool) -> Animation:
 	var anim: Animation = Animation.new()
 	anim.length = dur
 	anim.loop_mode = Animation.LOOP_LINEAR
-	var lean: float = 0.18 if is_run and not aim_pose else 0.05
+	var lean: float = 0.05
 	for step: int in 5:
 		var t: float = (step / 4.0) * dur
 		var phase: float = sin(step * PI * 0.5)
-		_add_rot_key(anim, "spine_01", t, _rot_bone("spine_01", Vector3.RIGHT, lean))
 		_add_rot_key(anim, "thigh_l", t, _rot_bone("thigh_l", Vector3.RIGHT, -phase * stride))
-		_add_rot_key(anim, "thigh_r", t, _rot_bone("thigh_r", Vector3.RIGHT, phase * stride))
-		_add_rot_key(anim, "calf_l", t, _rot_bone("calf_l", Vector3.RIGHT, maxf(0.0, phase) * 0.55))
-		_add_rot_key(
-			anim, "calf_r", t, _rot_bone("calf_r", Vector3.RIGHT, maxf(0.0, -phase) * 0.55)
-		)
+		_add_rot_key(anim, "thigh_r", t, _rot_bone("thigh_r", Vector3.RIGHT,  phase * stride))
+		_add_rot_key(anim, "calf_l",  t, _rot_bone("calf_l",  Vector3.RIGHT, maxf(0.0,  phase) * 0.55))
+		_add_rot_key(anim, "calf_r",  t, _rot_bone("calf_r",  Vector3.RIGHT, maxf(0.0, -phase) * 0.55))
 		if aim_pose:
+			# Mientras camina apuntando: mantiene postura de aim y balancea caderas
 			_apply_aim_arms(anim, t)
+			_add_rot_key(anim, "pelvis", t,
+				_rot_bone("pelvis", Vector3.UP, phase * 0.06))
 		else:
-			# Brazos swingando al lado del cuerpo mientras camina/corre
-			_add_rot_key(
-				anim, "upperarm_l", t, _rot_bone_q("upperarm_l", _arm_pose(false, 1.42, phase * stride * 0.85))
-			)
-			_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.UP, -0.30))
-			_add_rot_key(
-				anim, "upperarm_r", t, _rot_bone_q("upperarm_r", _arm_pose(true, 1.42, 0.22 - phase * 0.28))
-			)
-			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.UP, 0.45))
+			_add_rot_key(anim, "spine_01", t, _rot_bone("spine_01", Vector3.RIGHT, lean))
+			_add_rot_key(anim, "upperarm_l", t,
+				_rot_bone_q("upperarm_l", _arm_pose(false, 1.42, phase * stride * 0.85)))
+			_add_rot_key(anim, "lowerarm_l", t,
+				_rot_bone("lowerarm_l", Vector3.UP, -0.30))
+			_add_rot_key(anim, "upperarm_r", t,
+				_rot_bone_q("upperarm_r", _arm_pose(true, 1.42, 0.22 - phase * 0.28)))
+			_add_rot_key(anim, "lowerarm_r", t,
+				_rot_bone("lowerarm_r", Vector3.UP, 0.45))
+	return anim
+
+
+## Correr: igual que walk pero más rápido, con lean y stride mayores.
+## Los armados corren mientras siguen apuntando (postura táctica).
+func _make_run() -> Animation:
+	var anim: Animation = Animation.new()
+	anim.length = 0.52
+	anim.loop_mode = Animation.LOOP_LINEAR
+	var stride: float = 0.80
+	for step: int in 5:
+		var t: float = (step / 4.0) * anim.length
+		var phase: float = sin(step * PI * 0.5)
+		_add_rot_key(anim, "thigh_l", t, _rot_bone("thigh_l", Vector3.RIGHT, -phase * stride))
+		_add_rot_key(anim, "thigh_r", t, _rot_bone("thigh_r", Vector3.RIGHT,  phase * stride))
+		_add_rot_key(anim, "calf_l",  t, _rot_bone("calf_l",  Vector3.RIGHT, maxf(0.0,  phase) * 0.75))
+		_add_rot_key(anim, "calf_r",  t, _rot_bone("calf_r",  Vector3.RIGHT, maxf(0.0, -phase) * 0.75))
+		if aim_pose:
+			# Al correr armado: postura táctica inclinada, brazos con arma
+			_apply_aim_arms(anim, t)
+			# Lean de torso hacia adelante al correr
+			_add_rot_key(anim, "spine_01", t,
+				_rot_bone("spine_01", Vector3.RIGHT, 0.22))
+			_add_rot_key(anim, "spine_02", t,
+				_rot_bone("spine_02", Vector3.RIGHT, 0.14))
+			# Balanceo de cadera mientras corre
+			_add_rot_key(anim, "pelvis", t,
+				_rot_bone("pelvis", Vector3.UP, phase * 0.08))
+		else:
+			_add_rot_key(anim, "spine_01", t,
+				_rot_bone("spine_01", Vector3.RIGHT, 0.20))
+			# Braceo pronunciado al correr
+			_add_rot_key(anim, "upperarm_l", t,
+				_rot_bone_q("upperarm_l", _arm_pose(false, 1.35, phase * stride * 1.1)))
+			_add_rot_key(anim, "lowerarm_l", t,
+				_rot_bone("lowerarm_l", Vector3.UP, -0.55 + phase * 0.25))
+			_add_rot_key(anim, "upperarm_r", t,
+				_rot_bone_q("upperarm_r", _arm_pose(true, 1.35, 0.30 - phase * 0.45)))
+			_add_rot_key(anim, "lowerarm_r", t,
+				_rot_bone("lowerarm_r", Vector3.UP, 0.60 - phase * 0.25))
 	return anim
 
 
@@ -150,71 +233,111 @@ func _make_melee() -> Animation:
 	var anim: Animation = Animation.new()
 	anim.length = 0.5
 	# Alza el palo desde el costado, golpea hacia adelante y regresa.
+	# [tiempo, drop_z, fwd_y, lowerarm_bend, spine_lean]
 	var keys: Array[Array] = [
-		[0.0, 1.15, 0.25, 0.5, 0.0],
-		[0.15, -0.35, 0.85, 0.3, -0.12],
-		[0.32, 0.95, 1.35, 0.2, 0.25],
-		[0.5, 1.15, 0.25, 0.5, 0.0],
+		[0.00, 1.45, 0.18, 0.40,  0.00],
+		[0.12, 0.60, 0.80, 0.25, -0.10],
+		[0.28, -0.20, 1.40, 0.15,  0.22],
+		[0.40, 0.90, 1.20, 0.30,  0.18],
+		[0.50, 1.45, 0.18, 0.40,  0.00],
 	]
 	for k: Array in keys:
-		_add_rot_key(anim, "upperarm_r", k[0], _rot_bone_q("upperarm_r", _arm_pose(true, k[1], k[2])))
-		_add_rot_key(anim, "lowerarm_r", k[0], _rot_bone("lowerarm_r", Vector3.UP, k[3]))
-		_add_rot_key(anim, "spine_01", k[0], _rot_bone("spine_01", Vector3.RIGHT, k[4]))
+		_add_rot_key(anim, "upperarm_r", k[0],
+			_rot_bone_q("upperarm_r", _arm_pose(true, k[1], k[2])))
+		_add_rot_key(anim, "lowerarm_r", k[0],
+			_rot_bone("lowerarm_r", Vector3.UP, k[3]))
+		_add_rot_key(anim, "spine_01",   k[0],
+			_rot_bone("spine_01", Vector3.RIGHT, k[4]))
 	return anim
 
 
+## Disparar: brazo derecho da recoil, luego vuelve.
 func _make_shoot() -> Animation:
 	var anim: Animation = Animation.new()
-	anim.length = 0.28
-	_apply_aim_arms(anim, 0.0, 0.0)
-	_apply_aim_arms(anim, 0.08, 0.22)
-	_apply_aim_arms(anim, 0.28, 0.0)
+	anim.length = 0.35
+	anim.loop_mode = Animation.LOOP_NONE
+	# Pose de apuntado normal
+	_apply_aim_arms(anim, 0.00, 0.00)
+	# Recoil al disparar (brazo sube un poco)
+	_apply_aim_arms(anim, 0.07, 0.30)
+	# Vuelve a postura normal
+	_apply_aim_arms(anim, 0.20, 0.08)
+	_apply_aim_arms(anim, 0.35, 0.00)
 	return anim
 
 
 func _make_hit() -> Animation:
 	var anim: Animation = Animation.new()
-	anim.length = 0.3
-	_add_rot_key(anim, "spine_01", 0.0, _rot_bone("spine_01", Vector3.RIGHT, 0.0))
-	_add_rot_key(anim, "spine_01", 0.1, _rot_bone("spine_01", Vector3.RIGHT, -0.35))
-	_add_rot_key(anim, "spine_01", 0.3, _rot_bone("spine_01", Vector3.RIGHT, 0.0))
+	anim.length = 0.30
+	anim.loop_mode = Animation.LOOP_NONE
+	_add_rot_key(anim, "spine_01", 0.00, _rot_bone("spine_01", Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "spine_01", 0.10, _rot_bone("spine_01", Vector3.RIGHT, -0.38))
+	_add_rot_key(anim, "spine_01", 0.30, _rot_bone("spine_01", Vector3.RIGHT,  0.00))
 	return anim
 
 
+## Caída progresiva hacia adelante / lateral según tipo de enemigo.
+## Movimiento multihuesо en 4 fotogramas: de pie → dobla rodillas →
+## torso cae → pose en el suelo.
 func _make_die() -> Animation:
 	var anim: Animation = Animation.new()
-	anim.length = 0.80
+	anim.length = 0.90
 	anim.loop_mode = Animation.LOOP_NONE
-	# Caída natural hacia adelante: pelvis colapsa, rodillas se doblan, luego todo al suelo.
-	# t=0.0: postura normal
-	_add_rot_key(anim, "pelvis",   0.0,  _rot_bone("pelvis",   Vector3.RIGHT,  0.0))
-	_add_rot_key(anim, "spine_01", 0.0,  _rot_bone("spine_01", Vector3.RIGHT,  0.0))
-	_add_rot_key(anim, "spine_02", 0.0,  _rot_bone("spine_02", Vector3.RIGHT,  0.0))
-	_add_rot_key(anim, "thigh_r",  0.0,  _rot_bone("thigh_r",  Vector3.RIGHT,  0.0))
-	_add_rot_key(anim, "thigh_l",  0.0,  _rot_bone("thigh_l",  Vector3.RIGHT,  0.0))
-	_add_rot_key(anim, "calf_r",   0.0,  _rot_bone("calf_r",   Vector3.RIGHT,  0.0))
-	_add_rot_key(anim, "calf_l",   0.0,  _rot_bone("calf_l",   Vector3.RIGHT,  0.0))
-	# t=0.25: empieza a doblarse (rodillas ceden, espalda se arquea)
-	_add_rot_key(anim, "pelvis",   0.25, _rot_bone("pelvis",   Vector3.RIGHT, -0.55))
-	_add_rot_key(anim, "spine_01", 0.25, _rot_bone("spine_01", Vector3.RIGHT, -0.35))
-	_add_rot_key(anim, "thigh_r",  0.25, _rot_bone("thigh_r",  Vector3.RIGHT,  0.45))
-	_add_rot_key(anim, "thigh_l",  0.25, _rot_bone("thigh_l",  Vector3.RIGHT,  0.45))
-	_add_rot_key(anim, "calf_r",   0.25, _rot_bone("calf_r",   Vector3.RIGHT,  0.65))
-	_add_rot_key(anim, "calf_l",   0.25, _rot_bone("calf_l",   Vector3.RIGHT,  0.65))
-	# t=0.55: casi en el suelo (cuerpo ladeado)
-	_add_rot_key(anim, "pelvis",   0.55, _rot_bone("pelvis",   Vector3.RIGHT, -1.20))
-	_add_rot_key(anim, "spine_01", 0.55, _rot_bone("spine_01", Vector3.RIGHT, -0.60))
-	_add_rot_key(anim, "spine_02", 0.55, _rot_bone("spine_02", Vector3.RIGHT, -0.30))
-	_add_rot_key(anim, "thigh_r",  0.55, _rot_bone("thigh_r",  Vector3.RIGHT,  0.80))
-	_add_rot_key(anim, "thigh_l",  0.55, _rot_bone("thigh_l",  Vector3.RIGHT,  0.80))
-	_add_rot_key(anim, "calf_r",   0.55, _rot_bone("calf_r",   Vector3.RIGHT,  1.10))
-	_add_rot_key(anim, "calf_l",   0.55, _rot_bone("calf_l",   Vector3.RIGHT,  1.10))
-	# t=0.80: en el suelo (pose final)
-	_add_rot_key(anim, "pelvis",   0.80, _rot_bone("pelvis",   Vector3.RIGHT, -1.55))
-	_add_rot_key(anim, "spine_01", 0.80, _rot_bone("spine_01", Vector3.RIGHT, -0.75))
-	_add_rot_key(anim, "spine_02", 0.80, _rot_bone("spine_02", Vector3.RIGHT, -0.40))
-	_add_rot_key(anim, "thigh_r",  0.80, _rot_bone("thigh_r",  Vector3.RIGHT,  0.95))
-	_add_rot_key(anim, "thigh_l",  0.80, _rot_bone("thigh_l",  Vector3.RIGHT,  0.95))
-	_add_rot_key(anim, "calf_r",   0.80, _rot_bone("calf_r",   Vector3.RIGHT,  1.30))
-	_add_rot_key(anim, "calf_l",   0.80, _rot_bone("calf_l",   Vector3.RIGHT,  1.30))
+
+	# ----- t = 0.00 : pose de pie -----
+	_add_rot_key(anim, "pelvis",   0.00, _rot_bone("pelvis",   Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "spine_01", 0.00, _rot_bone("spine_01", Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "spine_02", 0.00, _rot_bone("spine_02", Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "thigh_r",  0.00, _rot_bone("thigh_r",  Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "thigh_l",  0.00, _rot_bone("thigh_l",  Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "calf_r",   0.00, _rot_bone("calf_r",   Vector3.RIGHT,  0.00))
+	_add_rot_key(anim, "calf_l",   0.00, _rot_bone("calf_l",   Vector3.RIGHT,  0.00))
+	if aim_pose:
+		# Armado: brazos caen al costado al morir
+		_add_rot_key(anim, "upperarm_r", 0.00,
+			_rot_bone_q("upperarm_r", _aim_arm_pose(true, 0.0)))
+		_add_rot_key(anim, "upperarm_l", 0.00,
+			_rot_bone_q("upperarm_l", _aim_arm_pose(false, 0.0)))
+
+	# ----- t = 0.22 : rodillas ceden -----
+	_add_rot_key(anim, "pelvis",   0.22, _rot_bone("pelvis",   Vector3.RIGHT, -0.50))
+	_add_rot_key(anim, "spine_01", 0.22, _rot_bone("spine_01", Vector3.RIGHT, -0.30))
+	_add_rot_key(anim, "thigh_r",  0.22, _rot_bone("thigh_r",  Vector3.RIGHT,  0.40))
+	_add_rot_key(anim, "thigh_l",  0.22, _rot_bone("thigh_l",  Vector3.RIGHT,  0.40))
+	_add_rot_key(anim, "calf_r",   0.22, _rot_bone("calf_r",   Vector3.RIGHT,  0.60))
+	_add_rot_key(anim, "calf_l",   0.22, _rot_bone("calf_l",   Vector3.RIGHT,  0.60))
+	if aim_pose:
+		# Brazos empiezan a caer
+		_add_rot_key(anim, "upperarm_r", 0.22,
+			_rot_bone_q("upperarm_r", _arm_pose(true,  0.80, 0.50)))
+		_add_rot_key(anim, "upperarm_l", 0.22,
+			_rot_bone_q("upperarm_l", _arm_pose(false, 0.80, 0.30)))
+
+	# ----- t = 0.52 : torso cae, casi en el suelo -----
+	_add_rot_key(anim, "pelvis",   0.52, _rot_bone("pelvis",   Vector3.RIGHT, -1.15))
+	_add_rot_key(anim, "spine_01", 0.52, _rot_bone("spine_01", Vector3.RIGHT, -0.58))
+	_add_rot_key(anim, "spine_02", 0.52, _rot_bone("spine_02", Vector3.RIGHT, -0.28))
+	_add_rot_key(anim, "thigh_r",  0.52, _rot_bone("thigh_r",  Vector3.RIGHT,  0.78))
+	_add_rot_key(anim, "thigh_l",  0.52, _rot_bone("thigh_l",  Vector3.RIGHT,  0.78))
+	_add_rot_key(anim, "calf_r",   0.52, _rot_bone("calf_r",   Vector3.RIGHT,  1.10))
+	_add_rot_key(anim, "calf_l",   0.52, _rot_bone("calf_l",   Vector3.RIGHT,  1.10))
+	if aim_pose:
+		_add_rot_key(anim, "upperarm_r", 0.52,
+			_rot_bone_q("upperarm_r", _arm_pose(true,  1.20, 0.18)))
+		_add_rot_key(anim, "upperarm_l", 0.52,
+			_rot_bone_q("upperarm_l", _arm_pose(false, 1.20, 0.08)))
+
+	# ----- t = 0.90 : pose final en el suelo -----
+	_add_rot_key(anim, "pelvis",   0.90, _rot_bone("pelvis",   Vector3.RIGHT, -1.57))
+	_add_rot_key(anim, "spine_01", 0.90, _rot_bone("spine_01", Vector3.RIGHT, -0.72))
+	_add_rot_key(anim, "spine_02", 0.90, _rot_bone("spine_02", Vector3.RIGHT, -0.38))
+	_add_rot_key(anim, "thigh_r",  0.90, _rot_bone("thigh_r",  Vector3.RIGHT,  0.95))
+	_add_rot_key(anim, "thigh_l",  0.90, _rot_bone("thigh_l",  Vector3.RIGHT,  0.95))
+	_add_rot_key(anim, "calf_r",   0.90, _rot_bone("calf_r",   Vector3.RIGHT,  1.30))
+	_add_rot_key(anim, "calf_l",   0.90, _rot_bone("calf_l",   Vector3.RIGHT,  1.30))
+	if aim_pose:
+		_add_rot_key(anim, "upperarm_r", 0.90,
+			_rot_bone_q("upperarm_r", _arm_pose(true,  1.45, 0.18)))
+		_add_rot_key(anim, "upperarm_l", 0.90,
+			_rot_bone_q("upperarm_l", _arm_pose(false, 1.45, 0.08)))
 	return anim
