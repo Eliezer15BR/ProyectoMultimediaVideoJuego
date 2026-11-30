@@ -27,6 +27,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Constructor de niveles y arena del Nivel 2 | edwin | `features/levels/` | `level_builder.gd` (lee `data/levels/niveles.json`), `level_pieces.gd` (piezas), `nivel2.tscn` (generada, con `DropSpawner` y botiquines) | hecho |
 | Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
 | HUD conectado al juego (valores iniciales, cambio de arma, recarga) | eliseo (HUD de edwin) | `features/ui/hud/` | `hud.gd` (`_connect_events`, `_on_weapon_changed`); `player.gd` `_announce_state()`; `rifle.gd` emite `player_reload_started` | hecho |
+| Docmasita (recoger con E, inmunidad 10 s con F) | eliseo | `features/player/`, `features/pickups/` | `docmasita_power.gd` (creado en `player.gd` `_add_docmasita_power()`), `docmasita_pickup.tscn/.gd`, `player_stats.gd` `docmasita_duration`; el HUD escucha `docmasita_collected` y `docmasita_activated` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -53,7 +54,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | La tecla o botón de una acción | Editor: Proyecto > Configuración del proyecto > Mapa de entradas | la acción (se guarda en `project.godot` `[input]`) |
 | Texto del arma en el HUD | `features/ui/hud/hud.gd` | `_on_weapon_changed()` |
 | Qué señales escucha el HUD | `features/ui/hud/hud.gd` | `_connect_events()` |
+| Duración de la inmunidad de la Docmasita | `data/player/player_stats.tres` | `docmasita_duration` |
 | Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 
 ## Señales importantes (`Events`)
-`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`, `player_reload_started`.
+`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`, `player_reload_started`, `docmasita_collected`, `docmasita_activated`.
