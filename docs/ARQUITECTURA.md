@@ -28,6 +28,9 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
 | HUD conectado al juego (valores iniciales, cambio de arma, recarga) | eliseo (HUD de edwin) | `features/ui/hud/` | `hud.gd` (`_connect_events`, `_on_weapon_changed`); `player.gd` `_announce_state()`; `rifle.gd` emite `player_reload_started` | hecho |
 | Docmasita (recoger con E, inmunidad 10 s con F) | eliseo | `features/player/`, `features/pickups/` | `docmasita_power.gd` (creado en `player.gd` `_add_docmasita_power()`), `docmasita_pickup.tscn/.gd`, `player_stats.gd` `docmasita_duration`; el HUD escucha `docmasita_collected` y `docmasita_activated` | hecho |
+| General ChuChus, fase 1 (persecución, melee y objetos lanzados) | edwin | `features/enemies/chuchus/` | `chuchus.gd`, `chuchus_thrower.gd`, `chuchus.tscn`, `chuchus_stats.gd`, `thrown_object.gd`, `thrown_visuals.gd`, `thrown_object.tscn`, `data/bosses/chuchus.tres`, `test/chuchus_test.{gd,tscn}`, `tools/{build_chuchus_scenes,chuchus_test_builder}.gd` | hecho |
+| General ChuChus, fases 2 y 3 (escudo, reservas, 8 refuerzos, rugido y +20%) | edwin | `features/enemies/chuchus/` | `chuchus_phases.gd`, `chuchus_reinforcements.gd`, `chuchus_phase_visuals.gd`, `chuchus_motion.gd`, nodo `ChuchusPhases` en `chuchus.tscn`, `data/bosses/chuchus.tres` | hecho |
+| Nivel 2: La hacienda de ChuChus (terreno, atardecer, props y jefe) | edwin | `features/levels/` | `nivel2.gd`, `nivel2.tscn`, `tools/build_nivel2.gd`, `tools/nivel2_decor.gd`, `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` (usa `level_builder.gd`; Player, HUD, botiquines, DropSpawner y spawn de ChuChus) | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -56,6 +59,12 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Qué señales escucha el HUD | `features/ui/hud/hud.gd` | `_connect_events()` |
 | Duración de la inmunidad de la Docmasita | `data/player/player_stats.tres` | `docmasita_duration` |
 | Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
+| Vida, velocidad, melee, lanzamiento, tiempos de vuelo o radio de molotov de ChuChus | `data/bosses/chuchus.tres` | Inspector (`max_health`, `move_speed`, `melee_*`, `throw_*`, `min_flight_time`, `max_flight_time`, `molotov_*`, `crate_damage`, `can_damage`) |
+| Apariencia placeholder de molotov, caja, lata o explosión | `features/enemies/chuchus/thrown_visuals.gd` | `apply_mesh()`, `play_blast()` |
+| Umbral Fase 2, alcance con escudo, radar de refuerzos o bonos Fase 3 | `data/bosses/chuchus.tres` | Inspector (`phase2_health_threshold`, `phase2_throw_range_multiplier`, `reinforcement_detection_range`, `guard_radar_range`, `phase3_*_multiplier`) |
+| Color o tamaño del escudo de Fase 2 y aura rojiza de Fase 3 | `features/enemies/chuchus/chuchus_phase_visuals.gd` | `set_phase_aura()` |
+| Atardecer, texturas, perímetro o helipuerto del Nivel 2 | `tools/nivel2_decor.gd` | `add_environment()`, `skin_level()`, `add_ground_details()`, `add_perimeter()` (y regenerar con `tools/build_nivel2.gd`) |
+| Helicóptero, reservas de planta, selva o cerros del Nivel 2 | `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` | `_add_helicopter()`, `_add_plant_reserves()`, `OUTER_PROPS`, `add_all()` (y regenerar con `tools/build_nivel2.gd`) |
 
 ## Señales importantes (`Events`)
 `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`, `player_reload_started`, `docmasita_collected`, `docmasita_activated`.
