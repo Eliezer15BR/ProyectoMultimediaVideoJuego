@@ -1,0 +1,87 @@
+extends AnimationPlayer
+## Animaciones del jugador. Solo MIRA el estado del jugador y elige qué
+## animación poner; nunca cambia el movimiento. Va dentro del modelo
+## (Visual) y usa la librería assets/animations/libraries/eliseo.tres.
+##
+## Prioridad: die > acción (hit, melee, reload > shoot) > en el aire (jump)
+## > agachado (crouch) > run / walk / idle según la velocidad.
+
+## Por debajo de esta velocidad (m/s) está quieto.
+const MOVE_THRESHOLD: float = 0.5
+## Desde esta velocidad (m/s) corre (camina a 3, corre a 6).
+const RUN_THRESHOLD: float = 4.5
+## Segundos para mezclar una animación con la siguiente.
+const BLEND_TIME: float = 0.15
+
+## Animación de una sola vez que se está mostrando ("" si ninguna).
+var _action: String = ""
+var _dead: bool = false
+var _last_health: int = 0
+
+@onready var _player: CharacterBody3D = owner
+@onready var _rifle: Rifle = owner.get_node("CameraPivot/Rifle")
+@onready var _melee: Melee = owner.get_node("CameraPivot/Melee")
+@onready var _health: HealthComponent = owner.get_node("HealthComponent")
+
+
+func _ready() -> void:
+	_rifle.fired.connect(_play_action.bind("shoot"))
+	_melee.swung.connect(_play_action.bind("melee"))
+	_health.health_changed.connect(_on_health_changed)
+	_health.died.connect(_on_died)
+	_last_health = _health.max_health
+	animation_finished.connect(_on_animation_finished)
+
+
+func _process(_delta: float) -> void:
+	if _dead:
+		return
+	if _action == "reload" and not _rifle.is_reloading():
+		_action = ""  # se canceló (por ejemplo, al cambiar de arma)
+	if _rifle.is_reloading() and _action in ["", "shoot"]:
+		# La animación dura más que la recarga: se acelera para que coincidan.
+		_play_action("reload", get_animation("reload").length / _rifle.stats.reload_time)
+	if _action != "":
+		return
+	play(_locomotion(), BLEND_TIME)
+
+
+## Elige la animación de moverse según el estado del jugador.
+func _locomotion() -> String:
+	if not _player.is_on_floor():
+		return "jump"
+	if _player.is_crouching():
+		return "crouch"
+	var speed: float = Vector2(_player.velocity.x, _player.velocity.z).length()
+	if speed >= RUN_THRESHOLD:
+		return "run"
+	if speed >= MOVE_THRESHOLD:
+		return "walk"
+	return "idle"
+
+
+## Pone una animación de una sola vez (disparo, golpe, recarga...).
+func _play_action(anim_name: String, speed: float = 1.0) -> void:
+	if _dead:
+		return
+	_action = anim_name
+	play(anim_name, BLEND_TIME, speed)
+	if anim_name == "shoot":
+		seek(0.0, true)
+
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if anim_name == _action:
+		_action = ""
+
+
+## Solo cuando la vida BAJA (curarse no hace "hit").
+func _on_health_changed(current: int, _maximum: int) -> void:
+	if current < _last_health and current > 0:
+		_play_action("hit")
+	_last_health = current
+
+
+func _on_died() -> void:
+	_dead = true
+	play("die", BLEND_TIME)
