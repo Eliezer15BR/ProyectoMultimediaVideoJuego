@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PickupStats" format=3]
+
+[ext_resource type="Script" path="res://features/pickups/pickup_stats.gd" id="1_irf2p"]
+
+[resource]
+script = ExtResource("1_irf2p")
+kind = 1
+amount = 15

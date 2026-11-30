@@ -31,10 +31,12 @@ Nadie accede a la vida de otro de otra forma.
 - Todos los enemigos y jefes están en el grupo `enemies`.
 - Para encontrar al jugador: `get_tree().get_first_node_in_group("player")`.
 ## 3. Señales globales (`Events`, en `core/events.gd`)
-Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_died`, `enemy_died(enemy: Node)`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed(weapon_name: String)`, `player_died`, `enemy_died(enemy: Node)`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
 - El **jugador** emite `player_*` cuando cambia su estado (el HUD solo escucha).
+- `player_weapon_changed` lleva `"rifle"` o `"melee"`. El jugador la emite al empezar (fusil) y cada vez que cambia de arma con Q.
 - Todo enemigo y jefe emite `enemy_died(self)` al morir, **antes** de borrarse (para que otros lean `enemy.global_position`).
 - Los **objetos recogibles** (Eliseo) escuchan `enemy_died` para soltar balas o escudos. Leonel y Edwin no necesitan conocer ese código.
+- **En cada nivel** (Leonel y Edwin): instanciar **una vez** `res://features/pickups/drop_spawner.tscn` como hijo directo de la raíz del nivel. Los botiquines fijos son instancias de `res://features/pickups/pickup.tscn` (ya traen `data/pickups/medkit.tres`) colocadas en los `Marker3D` `N1_M01`… / `N2_M01`….
 - Los jefes emiten `boss_health_changed` y `boss_phase_changed`.
 - Agregar una señal nueva a `Events`: solo añadiendo líneas al final, en un PR pequeño y avisado.
 ## 4. Escenas de enemigos (para que los niveles los coloquen)

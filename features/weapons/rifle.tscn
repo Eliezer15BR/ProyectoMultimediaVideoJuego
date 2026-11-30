@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/weapons/rifle.gd" id="1_yx6a5"]
+[ext_resource type="Resource" path="res://data/weapons/rifle.tres" id="2_etvec"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3b8px"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nay1a"]
+material = SubResource("StandardMaterial3D_3b8px")
+size = Vector3(0.08, 0.12, 0.7)
+
+[node name="Rifle" type="Node3D" unique_id=1063519676]
+script = ExtResource("1_yx6a5")
+stats = ExtResource("2_etvec")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=1930970279]
+one_shot = true
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=979781498]
+one_shot = true
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=961659926]
+mesh = SubResource("BoxMesh_nay1a")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1537739482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)

@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://features/player/test/player_test.gd" id="1_deibd"]
 [ext_resource type="PackedScene" path="res://features/player/player.tscn" id="2_3f36o"]
 [ext_resource type="Script" path="res://features/player/test/damage_pad.gd" id="3_k6asn"]
+[ext_resource type="Script" path="res://features/player/test/target.gd" id="4_3f36o"]
+[ext_resource type="Script" path="res://core/health_component.gd" id="5_ppkdh"]
+[ext_resource type="PackedScene" path="res://features/pickups/pickup.tscn" id="6_8e8u0"]
+[ext_resource type="Resource" path="res://data/pickups/ammo.tres" id="7_u51wf"]
+[ext_resource type="Resource" path="res://data/pickups/armor.tres" id="8_h4jth"]
+[ext_resource type="PackedScene" path="res://features/pickups/drop_spawner.tscn" id="9_2r5h8"]
 
 [sub_resource type="Environment" id="Environment_fruqm"]
 background_mode = 1
@@ -76,6 +82,24 @@ albedo_color = Color(0.9, 0.15, 0.15, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_ppkdh"]
 material = SubResource("StandardMaterial3D_3f36o")
 size = Vector3(2, 0.05, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2sens"]
+size = Vector3(1, 1.8, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fruqm"]
+size = Vector3(1, 1.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u51wf"]
+size = Vector3(1, 1.8, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2r5h8"]
+size = Vector3(1, 1.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lc86c"]
+size = Vector3(1, 1.8, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j0khv"]
+size = Vector3(1, 1.8, 0.3)
 
 [node name="PlayerTest" type="Node3D" unique_id=1938964902]
 script = ExtResource("1_deibd")
@@ -470,6 +494,21 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 
+[node name="Crosshair" type="Label" parent="DebugLayer" unique_id=1875367369]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -11.5
+offset_right = 5.0
+offset_bottom = 11.5
+theme_override_font_sizes/font_size = 32
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Player" parent="." unique_id=180177837 instance=ExtResource("2_3f36o")]
 
 [node name="DamagePad" type="Area3D" parent="." unique_id=1559583945]
@@ -485,3 +524,67 @@ shape = SubResource("BoxShape3D_deibd")
 [node name="Visual" type="MeshInstance3D" parent="DamagePad" unique_id=556954614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 mesh = SubResource("BoxMesh_ppkdh")
+
+[node name="Target1" type="StaticBody3D" parent="." unique_id=657348709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -10)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_3f36o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target1" unique_id=915500814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_2sens")
+
+[node name="Visual" type="MeshInstance3D" parent="Target1" unique_id=1783509007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_fruqm")
+
+[node name="HealthComponent" type="Node" parent="Target1" unique_id=577316049]
+script = ExtResource("5_ppkdh")
+
+[node name="Target2" type="StaticBody3D" parent="." unique_id=268409436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_3f36o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target2" unique_id=1362101792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_u51wf")
+
+[node name="Visual" type="MeshInstance3D" parent="Target2" unique_id=1623431463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_2r5h8")
+
+[node name="HealthComponent" type="Node" parent="Target2" unique_id=934422308]
+script = ExtResource("5_ppkdh")
+
+[node name="Target3" type="StaticBody3D" parent="." unique_id=629260514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -10)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_3f36o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target3" unique_id=1884627356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_lc86c")
+
+[node name="Visual" type="MeshInstance3D" parent="Target3" unique_id=563776073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_j0khv")
+
+[node name="HealthComponent" type="Node" parent="Target3" unique_id=2066936669]
+script = ExtResource("5_ppkdh")
+
+[node name="Medkit" parent="." unique_id=211365558 instance=ExtResource("6_8e8u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+
+[node name="Ammo" parent="." unique_id=2006238850 instance=ExtResource("6_8e8u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3)
+stats = ExtResource("7_u51wf")
+
+[node name="Armor" parent="." unique_id=264214218 instance=ExtResource("6_8e8u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)
+stats = ExtResource("8_h4jth")
+
+[node name="DropSpawner" parent="." unique_id=36910100 instance=ExtResource("9_2r5h8")]
