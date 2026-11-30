@@ -10,26 +10,26 @@
 radius = 0.6
 height = 2.4
 
-[node name="Chuchus" type="CharacterBody3D" unique_id=934396751]
+[node name="Chuchus" type="CharacterBody3D" unique_id=375775968]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_xpl3a")
 stats = ExtResource("2_g6xx6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1731636000]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=690661600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("CapsuleShape3D_xpl3a")
 
 [node name="Visual" type="Node3D" parent="." unique_id=2137481673 instance=ExtResource("3_i757x")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=876804474]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=135630565]
 libraries/ = ExtResource("4_7jak1")
 autoplay = &"idle"
 
-[node name="HealthComponent" type="Node" parent="." unique_id=464184828]
+[node name="HealthComponent" type="Node" parent="." unique_id=915082163]
 script = ExtResource("5_sa75u")
 max_health = 1000
 
-[node name="ThrowOrigin" type="Marker3D" parent="." unique_id=919633719]
+[node name="ThrowOrigin" type="Marker3D" parent="." unique_id=269857084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.8, -0.6)
