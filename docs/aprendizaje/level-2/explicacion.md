@@ -30,9 +30,9 @@ Convierte la arena gris del **Nivel 2** en un escenario jugable y completamente 
 5. Cuando ChuChus muere y emite `Events.enemy_died(self)`, `_on_enemy_died()` comprueba `enemy.is_in_group("chuchus")` y emite `Events.level_completed.emit("nivel2")` una sola vez.
 
 ## Dónde viven los valores
-- **Posiciones y tamaños de juego (suelo, coberturas, spawns, muros):** `data/levels/niveles.json` (bloque `"nivel2"`).
-- **Luz, cielo, niebla y texturas del Nivel 2:** `tools/nivel2_decor.gd` (`add_environment()`, `skin_level()`, `FENCE_SPECS`, `HELIPAD_POS`).
-- **Props exteriores, helicóptero y reservas de planta:** `tools/nivel2_props.gd` (`OUTER_PROPS`, `RESERVE_CENTERS`, `_add_helicopter()`, `_add_hacienda_house()`).
+- **Posiciones y tamaños de juego (suelo, coberturas, spawns, muros, `N2_HELI` y `N2_PLANTA_*`):** `data/levels/niveles.json` (bloque `"nivel2"`). Tanto el helipuerto como el helicóptero y las pilas de cajas de planta se colocan leyendo esos marcadores (`Nivel2Decor.find_markers()`).
+- **Luz, cielo, niebla y texturas del Nivel 2:** `tools/nivel2_decor.gd` (`add_environment()`, `skin_level()`, `FENCE_SPECS`).
+- **Props exteriores y forma de helicóptero/reservas:** `tools/nivel2_props.gd` (`OUTER_PROPS`, `RESERVE_OFFSET`, `_add_helicopter()`, `_add_hacienda_house()`).
 - **Densidad y altura del horizonte 360°:** `tools/nivel2_horizon.gd` (`_add_deep_forest()`, `_add_mountain_ring()`).
 - **Escena del jefe que aparece:** `features/levels/nivel2.gd` (`CHUCHUS_SCENE`).
 

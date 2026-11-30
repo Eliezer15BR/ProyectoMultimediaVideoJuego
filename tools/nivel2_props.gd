@@ -20,10 +20,8 @@ const TREES: Array[String] = [
 	"CommonTree_4.gltf",
 	"CommonTree_5.gltf",
 ]
-const RESERVE_CENTERS: Array[Vector3] = [
-	Vector3(-18.0, 0.0, -32.2),
-	Vector3(18.0, 0.0, -32.2),
-]
+## Desplazamiento detrás del marcador N2_PLANTA_* para que ChuChus se detenga justo enfrente.
+const RESERVE_OFFSET: Vector3 = Vector3(0.0, 0.0, -1.2)
 ## [nombre, ruta_completa, pos, escala, rot_y] de props exteriores de la hacienda.
 const OUTER_PROPS: Array = [
 	["PickupTruck", CARS + "Pick Up_11.glb", Vector3(-41.0, 0.0, 14.0), 1.3, 25.0],
@@ -39,32 +37,33 @@ const OUTER_PROPS: Array = [
 
 static func add_all(root: Node3D) -> void:
 	var group: Node3D = _group(root, "HaciendaProps")
-	_add_helicopter(group)
-	_add_plant_reserves(group)
+	_add_helicopter(root, group)
+	_add_plant_reserves(root, group)
 	_add_hacienda_house(group)
 	_add_outer_props(group)
 	_add_jungle_ring(group)
 	HORIZON.add_all(root)
 
 
-## Coloca el helicóptero real sobre el helipuerto (N2_HELI) con colisión de caja simple.
-static func _add_helicopter(parent: Node3D) -> void:
-	var pos: Vector3 = Vector3(0.0, 0.05, -31.0)
-	_prop(parent, "HelicopterModel", HELI, pos, 1.0, -22.0)
-	var body: StaticBody3D = LevelPieces.static_box(Vector3(5.2, 3.0, 7.2))
-	body.name = "HelicopterCollider"
-	body.position = Vector3(0.0, 1.5, -31.0)
-	body.rotation_degrees.y = -22.0
-	parent.add_child(body)
+## Coloca el helicóptero real en cada marcador "helicoptero" del JSON (N2_HELI).
+static func _add_helicopter(root: Node3D, parent: Node3D) -> void:
+	for marker: Marker3D in DECOR.find_markers(root, "helicoptero"):
+		var pos: Vector3 = marker.position
+		_prop(parent, "HelicopterModel", HELI, pos + Vector3(0.0, 0.05, 0.0), 1.0, -22.0)
+		var body: StaticBody3D = LevelPieces.static_box(Vector3(5.2, 3.0, 7.2))
+		body.name = "HelicopterCollider"
+		body.position = pos + Vector3(0.0, 1.5, 0.0)
+		body.rotation_degrees.y = -22.0
+		parent.add_child(body)
 
 
-## Pilas de cajas de madera y follaje verde en N2_PLANTA_1 y N2_PLANTA_2.
-static func _add_plant_reserves(parent: Node3D) -> void:
+## Pilas de cajas de madera y follaje verde en cada marcador "cajas_planta" del JSON.
+static func _add_plant_reserves(root: Node3D, parent: Node3D) -> void:
 	var crate_mat: StandardMaterial3D = DECOR.material(Color(0.56, 0.38, 0.22), DECOR.TEX_WOOD)
 	var bale_mat: StandardMaterial3D = DECOR.material(Color(0.20, 0.48, 0.18), DECOR.TEX_ROCK)
-	for i: int in RESERVE_CENTERS.size():
-		var base: Vector3 = RESERVE_CENTERS[i]
-		var stack: Node3D = _group(parent, "PlantReserve_%d" % (i + 1))
+	for marker: Marker3D in DECOR.find_markers(root, "cajas_planta"):
+		var base: Vector3 = marker.position + RESERVE_OFFSET
+		var stack: Node3D = _group(parent, "PlantReserve_" + marker.name)
 		var col: StaticBody3D = LevelPieces.static_box(Vector3(4.6, 1.8, 2.2))
 		col.name = "Collider"
 		col.position = base + Vector3(0.0, 0.9, 0.0)

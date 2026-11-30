@@ -9,7 +9,6 @@ const TEX_PATH: String = NATURE + "Textures/PathRocks_Diffuse.png"
 const TEX_ROCK: String = NATURE + "Textures/Rocks_Diffuse.png"
 const TEX_WOOD: String = NATURE + "Textures/Bark_NormalTree.png"
 const PERIMETER_EDGE: float = 35.6
-const HELIPAD_POS: Vector3 = Vector3(0.0, 0.02, -31.0)
 ## [nombre, inicio, eje, largo] de los 5 tramos de cerca perimetral.
 const FENCE_SPECS: Array = [
 	["North", Vector3(-35.0, 0.0, -35.6), Vector3.RIGHT, 70.0],
@@ -41,6 +40,9 @@ static func add_environment(root: Node3D) -> void:
 	sun.light_color = Color(1.0, 0.78, 0.52)
 	sun.light_energy = 1.35
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 160.0
+	sun.directional_shadow_pancake_size = 65.0
+	sun.directional_shadow_blend_splits = true
 	root.add_child(sun)
 	var sky_mat: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color(0.22, 0.32, 0.58)
@@ -74,6 +76,16 @@ static func skin_level(root: Node3D, level: Dictionary) -> void:
 		root.get_node(String(cover["id"]) + "/Visual").material_override = mat
 
 
+## Devuelve todos los Marker3D de root cuyo metadato "tipo" coincida con tipo.
+static func find_markers(root: Node3D, tipo: String) -> Array[Marker3D]:
+	var found: Array[Marker3D] = []
+	for child: Node in root.get_children():
+		var marker: Marker3D = child as Marker3D
+		if marker != null and str(marker.get_meta("tipo", "")) == tipo:
+			found.append(marker)
+	return found
+
+
 ## Agrega suelo exterior (evita ver el vacío), sendero de tierra y helipuerto.
 static func add_ground_details(root: Node3D) -> void:
 	var details: Node3D = _group(root, "GroundDetails")
@@ -84,12 +96,12 @@ static func add_ground_details(root: Node3D) -> void:
 	_box(details, "OuterGround", Vector3(0.0, -0.11, 0.0), Vector3(360.0, 0.1, 360.0), outer)
 	_box(details, "EntrancePath", Vector3(0.0, 0.01, 14.0), Vector3(8.5, 0.03, 40.0), dirt)
 	_cylinder(details, "CenterPlaza", Vector3(0.0, 0.012, -2.0), 11.5, 0.03, dirt)
-	_cylinder(details, "Helipad", HELIPAD_POS, 5.8, 0.04, pad)
-	_box(details, "HeliH_L", HELIPAD_POS + Vector3(-1.5, 0.03, 0.0), Vector3(0.45, 0.02, 3.6), mark)
-	_box(details, "HeliH_R", HELIPAD_POS + Vector3(1.5, 0.03, 0.0), Vector3(0.45, 0.02, 3.6), mark)
-	_box(
-		details, "HeliH_Mid", HELIPAD_POS + Vector3(0.0, 0.03, 0.0), Vector3(3.0, 0.02, 0.45), mark
-	)
+	for heli: Marker3D in find_markers(root, "helicoptero"):
+		var pos: Vector3 = heli.position + Vector3(0.0, 0.02, 0.0)
+		_cylinder(details, "Helipad", pos, 5.8, 0.04, pad)
+		_box(details, "HeliH_L", pos + Vector3(-1.5, 0.03, 0.0), Vector3(0.45, 0.02, 3.6), mark)
+		_box(details, "HeliH_R", pos + Vector3(1.5, 0.03, 0.0), Vector3(0.45, 0.02, 3.6), mark)
+		_box(details, "HeliH_Mid", pos + Vector3(0.0, 0.03, 0.0), Vector3(3.0, 0.02, 0.45), mark)
 
 
 ## Cerca baja de hacienda en los 4 bordes y portón sur detrás de PlayerStart.
