@@ -3,19 +3,14 @@
 [ext_resource type="Script" path="res://features/player/player.gd" id="1_emvbc"]
 [ext_resource type="Resource" path="res://data/player/player_stats.tres" id="2_i250s"]
 [ext_resource type="Script" path="res://features/player/player_camera.gd" id="3_6xbq4"]
+[ext_resource type="PackedScene" path="res://assets/models/eliseo.glb" id="3_k34i2"]
 [ext_resource type="PackedScene" path="res://features/weapons/rifle.tscn" id="4_6xbq4"]
+[ext_resource type="AnimationLibrary" path="res://assets/animations/libraries/eliseo.tres" id="4_47rrt"]
 [ext_resource type="Script" path="res://core/health_component.gd" id="4_i250s"]
+[ext_resource type="Script" path="res://features/player/player_animator.gd" id="5_uqugw"]
 [ext_resource type="PackedScene" path="res://features/weapons/melee.tscn" id="5_y2cyt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y2cyt"]
-radius = 0.4
-height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mbft"]
-albedo_color = Color(0.2, 0.4, 1, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_kt1oa"]
-material = SubResource("StandardMaterial3D_7mbft")
 radius = 0.4
 height = 1.8
 
@@ -31,9 +26,12 @@ stats = ExtResource("2_i250s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_y2cyt")
 
-[node name="Visual" type="MeshInstance3D" parent="." unique_id=1522856565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_kt1oa")
+[node name="Visual" parent="." unique_id=1662353519 instance=ExtResource("3_k34i2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Animator" type="AnimationPlayer" parent="Visual" unique_id=102295346]
+libraries/ = ExtResource("4_47rrt")
+script = ExtResource("5_uqugw")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1591531213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
