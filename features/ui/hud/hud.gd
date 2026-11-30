@@ -149,6 +149,8 @@ func _connect_events() -> void:
 	events.player_died.connect(cancel_reload)
 	events.player_weapon_changed.connect(_on_weapon_changed)
 	events.player_reload_started.connect(start_reload)
+	events.docmasita_collected.connect(set_docmasita_available.bind(true))
+	events.docmasita_activated.connect(trigger_docmasita)
 
 
 ## El jugador avisa "rifle" o "melee". El fusil usa balas; el cuchillo no.

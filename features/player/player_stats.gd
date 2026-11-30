@@ -27,6 +27,9 @@ extends Resource
 ## Chaleco con el que empieza cada nivel.
 @export var start_armor: int = 50
 
+## Segundos de inmunidad al usar la Docmasita.
+@export var docmasita_duration: float = 10.0
+
 @export_group("Camara")
 ## Cuánto gira la cámara por cada píxel que se mueve el mouse (radianes).
 @export var mouse_sensitivity: float = 0.002

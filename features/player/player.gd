@@ -29,6 +29,7 @@ func _ready() -> void:
 	_rifle.shooter = self
 	_melee.shooter = self
 	_equip(_rifle)
+	_add_docmasita_power()
 	# Diferido: el HUD está más abajo en la escena y aún no escucha.
 	_announce_state.call_deferred()
 
@@ -169,3 +170,11 @@ func _announce_state() -> void:
 	Events.player_health_changed.emit(_health.health, _health.max_health)
 	Events.player_vest_changed.emit(_health.armor, _health.max_armor)
 	Events.player_weapon_changed.emit(_current_weapon.name.to_lower())
+
+
+## Crea el poder de la Docmasita (inmunidad) con la vida y la duración del jugador.
+func _add_docmasita_power() -> void:
+	var power: DocmasitaPower = DocmasitaPower.new()
+	power.health = _health
+	power.duration = stats.docmasita_duration
+	add_child(power)
