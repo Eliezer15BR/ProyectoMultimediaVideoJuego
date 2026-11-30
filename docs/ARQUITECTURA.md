@@ -19,6 +19,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Fusil (disparo, munición, recarga, apuntar) | eliseo | `features/weapons/` | `rifle.tscn`, `rifle.gd`, `rifle_stats.gd`, `bullet_tracer.gd` (efecto), `data/weapons/rifle.tres`; en el jugador: nodo `CameraPivot/Rifle`, zoom en `player_camera.gd`; prueba: `features/player/test/target.gd` | hecho |
 | Cuerpo a cuerpo y cambio de arma (Q) | eliseo | `features/weapons/` | `melee.tscn`, `melee.gd`, `melee_stats.gd`, `data/weapons/melee.tres`; en el jugador: nodo `CameraPivot/Melee`, `_equip()` en `player.gd`; señal `player_weapon_changed` | hecho |
 | Objetos recogibles y drops (botiquín, balas, escudo) | eliseo | `features/pickups/` | `pickup.tscn`, `pickup.gd`, `pickup_stats.gd`, `drop_spawner.tscn`, `drop_spawner.gd`, `data/pickups/{medkit,ammo,armor}.tres`; en el jugador: `collect()` | hecho |
+| Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -31,6 +32,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Cuánto da cada objeto | `data/pickups/medkit.tres`, `ammo.tres`, `armor.tres` | `amount` |
 | Probabilidad de que caiga un objeto | `features/pickups/drop_spawner.tscn` | `ammo_chance`, `armor_chance` |
 | Qué pasa al recoger cada tipo | `features/player/player.gd` | `collect()` |
+| Cuándo pasa de caminar a correr en la animación | `features/player/player_animator.gd` | `RUN_THRESHOLD`, `MOVE_THRESHOLD` |
+| Qué clip de Mixamo usa cada animación extra | `tools/build_animation_library.gd` | `CLIPS` (y volver a correrlo) |
 | Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
 | Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
