@@ -103,7 +103,7 @@ func _add_terrain_and_bounds(root: Node3D, _data: Dictionary) -> void:
 	terrain.owner = root
 
 	# Suelo principal: X [-45, 45] (90m), Z [20, -360] (380m), centro en (0, -0.5, -170)
-	var floor_mat := _make_mat(Color(0.20, 0.36, 0.15))
+	var floor_mat := _make_mat(Color(0.24, 0.44, 0.18), TEX_ROCK)
 	_create_box_body(root, terrain, "Ground", Vector3(0.0, -0.5, -170.0), Vector3(90.0, 1.0, 380.0), 0.0, floor_mat)
 
 	# Muros invisibles en los bordes

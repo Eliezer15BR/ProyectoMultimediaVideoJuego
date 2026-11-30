@@ -7,6 +7,8 @@ extends EditorScript
 
 const EP := "res://features/enemies/"
 const DP := "res://data/enemies/"
+const MP := "res://assets/models/"
+const AP := "res://assets/animations/libraries/"
 
 func _run() -> void:
 	var hc_s := load("res://core/health_component.gd")
@@ -16,8 +18,10 @@ func _run() -> void:
 	# --- Escenas de enemigos (solo crea las que existen en la rama actual) ---
 	_try_make_enemy("club/club",       "club/club.gd",       "club.tres",    hc_s, 60,  Color(0.8, 0.1, 0.1), 0.4, 1.8)
 	_try_make_enemy("armed/armed",     "armed/armed.gd",     "armed.tres",   hc_s, 60,  Color(0.5, 0.0, 0.8), 0.4, 1.8)
-	_try_make_enemy("leojobs/leojobs", "leojobs/leojobs.gd", "leojobs.tres", hc_s, 500, Color(0.1, 0.1, 0.1), 0.5, 2.2)
-	_try_make_enemy("monkey/monkey",   "monkey/monkey.gd",   "monkey.tres",  hc_s, 60,  Color(1.0, 0.5, 0.0), 0.3, 1.0)
+	_try_make_enemy("leojobs/leojobs", "leojobs/leojobs.gd", "leojobs.tres", hc_s, 500, Color(0.1, 0.1, 0.1), 0.5, 2.2,
+		MP + "leojobs.glb", AP + "leojobs.tres")
+	_try_make_enemy("monkey/monkey",   "monkey/monkey.gd",   "monkey.tres",  hc_s, 60,  Color(1.0, 0.5, 0.0), 0.3, 1.0,
+		MP + "monkey.glb", AP + "monkey.tres")
 	if ResourceLoader.exists(EP + "projectile/projectile.gd"):
 		_make_projectile(hc_s)
 
@@ -33,10 +37,11 @@ func _run() -> void:
 
 
 func _try_make_enemy(rel_path: String, gd_rel: String, tres_rel: String,
-		hc_script: Script, max_hp: int, color: Color, r: float, h: float) -> void:
+		hc_script: Script, max_hp: int, color: Color, r: float, h: float,
+		model_path: String = "", anim_lib_path: String = "") -> void:
 	if not ResourceLoader.exists(EP + gd_rel) or not ResourceLoader.exists(DP + tres_rel):
 		return
-	_make_enemy(rel_path, load(EP + gd_rel), load(DP + tres_rel), hc_script, max_hp, color, r, h)
+	_make_enemy(rel_path, load(EP + gd_rel), load(DP + tres_rel), hc_script, max_hp, color, r, h, model_path, anim_lib_path)
 
 
 func _try_make_test(rel_path: String, test_gd_rel: String, enemy_scene_path: String,
@@ -49,7 +54,8 @@ func _try_make_test(rel_path: String, test_gd_rel: String, enemy_scene_path: Str
 
 # --- Crea una escena de enemigo CharacterBody3D con Visual, CollisionShape3D y HealthComponent ---
 func _make_enemy(rel_path: String, script: Script, stats_res: Resource,
-		hc_script: Script, max_hp: int, color: Color, r: float, h: float) -> void:
+		hc_script: Script, max_hp: int, color: Color, r: float, h: float,
+		model_path: String = "", anim_lib_path: String = "") -> void:
 	var root := CharacterBody3D.new()
 	root.name = rel_path.get_file().get_basename().capitalize()
 	root.collision_layer = 4   # capa enemies (3)
@@ -68,19 +74,35 @@ func _make_enemy(rel_path: String, script: Script, stats_res: Resource,
 	root.add_child(col)
 	col.owner = root
 
-	# Visual (placeholder de color)
-	var vis := MeshInstance3D.new()
-	vis.name = "Visual"
-	var mesh := CapsuleMesh.new()
-	mesh.radius = r
-	mesh.height = h
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mesh.material = mat
-	vis.mesh = mesh
-	vis.position = Vector3(0.0, h / 2.0, 0.0)
-	root.add_child(vis)
-	vis.owner = root
+	# Visual: modelo .glb real si existe, o placeholder de color
+	if model_path != "" and ResourceLoader.exists(model_path):
+		var model_packed: PackedScene = load(model_path)
+		var vis: Node3D = model_packed.instantiate()
+		vis.name = "Visual"
+		vis.rotation_degrees.y = 180.0
+		root.add_child(vis)
+		vis.owner = root
+		if anim_lib_path != "" and ResourceLoader.exists(anim_lib_path):
+			var anim := AnimationPlayer.new()
+			anim.name = "AnimationPlayer"
+			vis.add_child(anim)
+			anim.owner = root
+			var lib: AnimationLibrary = load(anim_lib_path)
+			anim.add_animation_library("", lib)
+			anim.autoplay = "walk"
+	else:
+		var vis := MeshInstance3D.new()
+		vis.name = "Visual"
+		var mesh := CapsuleMesh.new()
+		mesh.radius = r
+		mesh.height = h
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = color
+		mesh.material = mat
+		vis.mesh = mesh
+		vis.position = Vector3(0.0, h / 2.0, 0.0)
+		root.add_child(vis)
+		vis.owner = root
 
 	# HealthComponent
 	var hc := Node.new()
