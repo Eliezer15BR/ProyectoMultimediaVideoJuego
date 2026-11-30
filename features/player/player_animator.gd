@@ -3,7 +3,8 @@ extends AnimationPlayer
 ## animación poner; nunca cambia el movimiento. Va dentro del modelo
 ## (Visual) y usa la librería assets/animations/libraries/eliseo.tres.
 ##
-## Prioridad: die > acción (hit, melee, reload > shoot) > en el aire (jump)
+## Prioridad: die > acción (hit, melee, reload > shoot) > en el aire (jump,
+## una sola vez)
 ## > agachado (crouch) > run / walk / idle según la velocidad.
 
 ## Por debajo de esta velocidad (m/s) está quieto.
@@ -12,6 +13,8 @@ const MOVE_THRESHOLD: float = 0.5
 const RUN_THRESHOLD: float = 4.5
 ## Segundos para mezclar una animación con la siguiente.
 const BLEND_TIME: float = 0.15
+## Momento más alto del salto (s): ahí se queda congelado hasta aterrizar.
+const JUMP_HOLD_TIME: float = 0.27
 
 ## Animación de una sola vez que se está mostrando ("" si ninguna).
 var _action: String = ""
@@ -43,13 +46,23 @@ func _process(_delta: float) -> void:
 		_play_action("reload", get_animation("reload").length / _rifle.stats.reload_time)
 	if _action != "":
 		return
+	if not _player.is_on_floor():
+		_update_jump()
+		return
 	play(_locomotion(), BLEND_TIME)
+
+
+## El salto se pone UNA vez al dejar el suelo y se congela en su punto más
+## alto (si no, al durar más de 0,6 s se repetía y parecía agacharse).
+func _update_jump() -> void:
+	if assigned_animation != "jump":
+		play("jump", BLEND_TIME)
+	elif current_animation_position >= JUMP_HOLD_TIME:
+		pause()
 
 
 ## Elige la animación de moverse según el estado del jugador.
 func _locomotion() -> String:
-	if not _player.is_on_floor():
-		return "jump"
 	if _player.is_crouching():
 		return "crouch"
 	var speed: float = Vector2(_player.velocity.x, _player.velocity.z).length()
