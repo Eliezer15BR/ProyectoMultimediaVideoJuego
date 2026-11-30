@@ -21,7 +21,7 @@ const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 const DOCMASITA_PREFIX: String = "N1_D"
 ## Monos que salen por los lados del mapa cada MONKEY_WAVE_INTERVAL segundos.
 const MONKEY_WAVE_COUNT: int = 6
-const MONKEY_WAVE_INTERVAL: float = 20.0
+const MONKEY_WAVE_INTERVAL: float = 15.0
 
 var _leojobs_defeated: bool = false
 var _leojobs_spawned: bool = false
@@ -99,16 +99,23 @@ func _on_enemy_died(enemy: Node) -> void:
 		_leojobs_defeated = true
 
 
-## Suelta MONKEY_WAVE_COUNT monos desde CADA borde del mapa (X ≈ ±43).
-## Cada oleada = 6 desde la izquierda + 6 desde la derecha = 12 en total.
-## Se llama cada MONKEY_WAVE_INTERVAL segundos automáticamente.
+## Suelta MONKEY_WAVE_COUNT (6) monos desde los bordes laterales del mapa
+## cerca de la zona del jugador para que salgan de la selva y lo ataquen.
+## Se llama cada MONKEY_WAVE_INTERVAL (15) segundos automáticamente.
 func _spawn_ambient_monkeys() -> void:
 	var packed: PackedScene = load(MONKEY_SCENE)
 	if packed == null:
 		return
-	for side: float in [-43.0, 43.0]:
-		for i: int in MONKEY_WAVE_COUNT:
-			var m: Node3D = packed.instantiate()
-			var z: float = randf_range(-10.0, -340.0)
-			add_child(m)
-			m.global_position = Vector3(side, 0.1, z)
+	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
+	var base_z: float = player.global_position.z if player != null else -150.0
+	for i: int in MONKEY_WAVE_COUNT:
+		var m: EnemyBase = packed.instantiate() as EnemyBase
+		if m == null:
+			continue
+		var side_sign: float = -1.0 if i % 2 == 0 else 1.0
+		var x: float = side_sign * randf_range(21.0, 26.0)
+		var z: float = clampf(base_z + randf_range(-16.0, 16.0), -345.0, -8.0)
+		add_child(m)
+		m.global_position = Vector3(x, 0.1, z)
+		if player != null:
+			m._state = EnemyBase.State.CHASE

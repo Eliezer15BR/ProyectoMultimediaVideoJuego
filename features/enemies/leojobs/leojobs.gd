@@ -2,19 +2,17 @@ extends EnemyBase
 ## Leojobs: minijefe del Nivel 1.
 ## 1000 de vida (el doble del original).
 ## Fase 1: comportamiento normal hasta llegar a 0 HP.
-## Fase 2: pausa 3 s (quieto), luego vida restaurada a 1000, HUD anuncia
-##          "FASE 2" y empieza a soltar 3 monos cada 15 segundos hasta morir.
+## Fase 2: pausa 3 s (quieto e invulnerable), luego vida restaurada a 1000,
+##         HUD anuncia "FASE 2" y suelta 3 monos cada 15 segundos hasta morir.
 ## Se agrega al grupo "leojobs" para que nivel1.gd detecte su muerte.
 
 const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 const PHASE2_MONKEY_INTERVAL: float = 15.0
 const PHASE2_MONKEY_COUNT: int = 3
-## Segundos que Leojobs se queda quieto antes de comenzar la Fase 2.
+## Segundos que Leojobs se queda quieto preparándose antes de iniciar Fase 2.
 const PHASE2_CHARGE_TIME: float = 3.0
 
-## Fase actual (1 o 2).
 var _phase: int = 1
-## true mientras se hace la transición de fase para ignorar señales intermedias.
 var _transitioning: bool = false
 var _monkey_timer: Timer = null
 
@@ -25,29 +23,38 @@ func _ready() -> void:
 	_announce_boss.call_deferred()
 
 
+func _physics_process(delta: float) -> void:
+	if _transitioning:
+		_apply_gravity(delta)
+		_stop_horizontal()
+		_play_anim("idle")
+		move_and_slide()
+		return
+	super._physics_process(delta)
+
+
 func _announce_boss() -> void:
 	Events.boss_health_changed.emit("LEOJOBS", _health.max_health, _health.max_health)
 	Events.boss_phase_changed.emit("LEOJOBS", 1)
 
 
-## Intercepta health_changed: cuando HP llega a 0 en Fase 1, inicia transición.
+## Intercepta health_changed: al llegar a 0 en Fase 1 inicia la transición a Fase 2.
 func _on_health_changed(current: int, maximum: int) -> void:
 	Events.boss_health_changed.emit("LEOJOBS", current, maximum)
 	if current <= 0 and _phase == 1 and not _transitioning:
 		_begin_phase2_transition()
 		return
-	super._on_health_changed(current, maximum)
+	if not _transitioning:
+		super._on_health_changed(current, maximum)
 
 
-## Pausa 3 s (quieto, invulnerable) y luego activa la Fase 2.
+## Pausa 3 s quieto e invulnerable antes de activar la Fase 2.
 func _begin_phase2_transition() -> void:
 	_transitioning = true
 	_phase = 2
-	# Volver invulnerable durante la pausa para que no siga muriendo
 	_health.invulnerable = true
-	# Forzar estado PATROL (quieto en su posición) mientras espera
-	_state = State.PATROL
-	# Timer de 3 s antes de la fase 2
+	_stop_horizontal()
+	_play_anim("idle", true)
 	var charge_timer: Timer = Timer.new()
 	charge_timer.name = "Phase2ChargeTimer"
 	charge_timer.one_shot = true
@@ -58,14 +65,11 @@ func _begin_phase2_transition() -> void:
 
 
 func _start_phase2() -> void:
-	# Restaurar vida completamente
 	_health.reset()
 	_health.invulnerable = false
 	_transitioning = false
-	# Anunciar Fase 2 en el HUD
 	Events.boss_health_changed.emit("LEOJOBS", _health.max_health, _health.max_health)
 	Events.boss_phase_changed.emit("LEOJOBS", 2)
-	# Iniciar timer de monos
 	_monkey_timer = Timer.new()
 	_monkey_timer.name = "MonkeyTimer"
 	_monkey_timer.wait_time = PHASE2_MONKEY_INTERVAL
@@ -75,7 +79,7 @@ func _start_phase2() -> void:
 
 
 func _spawn_phase2_monkeys() -> void:
-	if _health.is_dead():
+	if _health.is_dead() or _state == State.DEAD:
 		return
 	var packed: PackedScene = load(MONKEY_SCENE)
 	if packed == null:
@@ -88,6 +92,9 @@ func _spawn_phase2_monkeys() -> void:
 
 
 func _on_died() -> void:
+	# Ignorar la señal died emitida al terminar la Fase 1.
+	if _transitioning or _phase == 1:
+		return
 	if _monkey_timer != null:
 		_monkey_timer.stop()
 	Events.boss_health_changed.emit("LEOJOBS", 0, _health.max_health)
