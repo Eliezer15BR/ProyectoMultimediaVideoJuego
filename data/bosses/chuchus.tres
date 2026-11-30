@@ -23,5 +23,6 @@ can_damage = 10
 phase2_health_threshold = 500
 phase2_throw_range_multiplier = 2.0
 reinforcement_detection_range = 80.0
+guard_radar_range = 45.0
 phase3_speed_multiplier = 1.2
 phase3_damage_multiplier = 1.2

@@ -46,8 +46,10 @@ extends Resource
 @export var phase2_health_threshold: int = 500
 ## Multiplicador del alcance de lanzamiento solo durante Fase 2 con escudo (2.0 = 40 m).
 @export var phase2_throw_range_multiplier: float = 2.0
-## Rango de detección (y disparo en guardias) de los refuerzos en la arena de Fase 2, en m.
+## Rango de detección de los monos refuerzo en la arena de Fase 2, en m.
 @export var reinforcement_detection_range: float = 80.0
+## Rango de detección y disparo de los guardias refuerzo en Fase 2, en m.
+@export var guard_radar_range: float = 45.0
 ## Multiplicador de velocidad en Fase 3 (+20% = 1.2, docs/decisiones.md).
 @export var phase3_speed_multiplier: float = 1.2
 ## Multiplicador de daño cuerpo a cuerpo en Fase 3 (+20% = 1.2, docs/decisiones.md).

@@ -1,33 +1,39 @@
 class_name ChuchusPhases
 extends Node
 ## Controla las fases de General ChuChus: anuncios al HUD, Fase 2 (invulnerable,
-## retirada a reservas y 8 refuerzos) y multiplicadores de Fase 3.
+## retirada a reservas y 8 refuerzos) y Fase 3 (rugido, +20% velocidad y daño melee).
 
-signal phase2_started(retreat_pos: Vector3)
+signal phase_transition(new_phase: int, retreat_pos: Vector3)
+signal roar_finished
 
 const BOSS_NAME: String = "General ChuChus"
 const REINFORCEMENT_GROUP: String = "chuchus_reinforcement"
-const GUARD_SCENE: String = "res://features/enemies/armed/armed.tscn"
-const GUARD_STATS: String = "res://data/enemies/guard.tres"
-const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
-const MONKEY_STATS: String = "res://data/enemies/monkey.tres"
+const ROAR_ANIM_SPEED: float = 2.5
+const ROAR_FALLBACK_TIME: float = 2.0
 
 var phase: int = 1
 
 var _boss: Node3D = null
 var _stats: ChuchusStats = null
 var _health: HealthComponent = null
+var _anim: AnimationPlayer = null
 var _spawn_pos: Vector3 = Vector3.ZERO
 var _alive_reinforcements: int = 0
+var _roar_elapsed: float = 0.0
+var _roar_duration: float = ROAR_FALLBACK_TIME
 
 
 ## Recibe las referencias del jefe (llamada hacia abajo desde chuchus.gd).
-func setup(boss: Node3D, stats: ChuchusStats, health: HealthComponent) -> void:
+func setup(
+	boss: Node3D, stats: ChuchusStats, health: HealthComponent, anim: AnimationPlayer
+) -> void:
 	_boss = boss
 	_stats = stats
 	_health = health
+	_anim = anim
 	_spawn_pos = boss.global_position
 	_health.health_changed.connect(_on_health_changed)
+	Events.enemy_died.connect(_on_enemy_died)
 
 
 ## Anuncia fase y vida inicial en el HUD cuando la escena termina de cargar.
@@ -39,21 +45,22 @@ func announce_initial() -> void:
 
 
 func get_speed_multiplier() -> float:
-	if phase == 3 and _stats != null:
-		return _stats.phase3_speed_multiplier
-	return 1.0
+	return _stats.phase3_speed_multiplier if phase == 3 and _stats != null else 1.0
 
 
 func get_damage_multiplier() -> float:
-	if phase == 3 and _stats != null:
-		return _stats.phase3_damage_multiplier
-	return 1.0
+	return _stats.phase3_damage_multiplier if phase == 3 and _stats != null else 1.0
 
 
 func get_throw_range_multiplier() -> float:
-	if phase == 2 and _stats != null:
-		return _stats.phase2_throw_range_multiplier
-	return 1.0
+	return _stats.phase2_throw_range_multiplier if phase == 2 and _stats != null else 1.0
+
+
+## Avanza el temporizador del rugido de Fase 3 y avisa al terminar.
+func process_roar(delta: float) -> void:
+	_roar_elapsed += delta
+	if _roar_elapsed >= _roar_duration:
+		roar_finished.emit()
 
 
 func clear_visuals() -> void:
@@ -66,72 +73,42 @@ func _on_health_changed(current: int, maximum: int) -> void:
 		_enter_phase2()
 
 
+func _on_enemy_died(enemy: Node) -> void:
+	if phase != 2 or not enemy.is_in_group(REINFORCEMENT_GROUP):
+		return
+	_alive_reinforcements = maxi(_alive_reinforcements - 1, 0)
+	if _alive_reinforcements == 0:
+		_enter_phase3()
+
+
 func _enter_phase2() -> void:
 	phase = 2
 	_health.invulnerable = true
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 2)
 	Events.boss_phase_changed.emit(BOSS_NAME, 2)
 	_spawn_reinforcements.call_deferred()
-	phase2_started.emit(_find_reserve_position())
+	var retreat: Vector3 = ChuchusReinforcements.find_reserve_position(
+		get_tree().current_scene, _boss.global_position, _spawn_pos
+	)
+	phase_transition.emit(2, retreat)
 
 
-## Busca el marcador de reserva ("cajas_planta") más cercano; si no hay, usa el inicio.
-func _find_reserve_position() -> Vector3:
-	var scene: Node = get_tree().current_scene
-	if scene == null:
-		return _spawn_pos
-	var best_pos: Vector3 = _spawn_pos
-	var best_dist: float = INF
-	for child: Node in scene.get_children():
-		var marker: Marker3D = child as Marker3D
-		if marker == null or marker.get_meta("tipo", "") != "cajas_planta":
-			continue
-		var dist: float = _boss.global_position.distance_squared_to(marker.global_position)
-		if dist < best_dist:
-			best_dist = dist
-			best_pos = marker.global_position
-	return best_pos
-
-
-## Instancia los guardias y monos en los marcadores N2_R01..N2_R08 del nivel.
 func _spawn_reinforcements() -> void:
-	var scene: Node = get_tree().current_scene
-	if scene == null:
-		return
-	var guard_packed: PackedScene = load(GUARD_SCENE) as PackedScene
-	var guard_res: Resource = load(GUARD_STATS)
-	var monkey_packed: PackedScene = load(MONKEY_SCENE) as PackedScene
-	var monkey_res: Resource = load(MONKEY_STATS)
-	for child: Node in scene.get_children():
-		var marker: Marker3D = child as Marker3D
-		if marker == null:
-			continue
-		var kind: String = str(marker.get_meta("tipo", ""))
-		if kind == "guardia":
-			_spawn_enemy(scene, guard_packed, guard_res, marker.global_position)
-		elif kind == "mono":
-			_spawn_enemy(scene, monkey_packed, monkey_res, marker.global_position)
+	_alive_reinforcements = ChuchusReinforcements.spawn_all(
+		get_tree().current_scene, _stats, REINFORCEMENT_GROUP
+	)
+	if _alive_reinforcements == 0 and phase == 2:
+		_enter_phase3()
 
 
-func _spawn_enemy(scene: Node, packed: PackedScene, stats_res: Resource, pos: Vector3) -> void:
-	if packed == null:
-		return
-	var enemy: Node3D = packed.instantiate() as Node3D
-	enemy.set("stats", _make_arena_stats(stats_res))
-	enemy.position = pos
-	enemy.add_to_group(REINFORCEMENT_GROUP)
-	scene.add_child(enemy)
-	_alive_reinforcements += 1
-
-
-## Copia las stats del refuerzo en memoria para que detecte al jugador en toda la arena.
-func _make_arena_stats(base_stats: Resource) -> Resource:
-	if base_stats == null or _stats == null:
-		return base_stats
-	var copy: Resource = base_stats.duplicate()
-	var radar: float = _stats.reinforcement_detection_range
-	copy.set("detection_range", radar)
-	copy.set("lose_target_range", radar + 10.0)
-	if float(copy.get("projectile_speed")) > 0.0:
-		copy.set("attack_range", radar)
-	return copy
+func _enter_phase3() -> void:
+	phase = 3
+	_health.invulnerable = false
+	ChuchusPhaseVisuals.set_phase_aura(_boss, 3)
+	Events.boss_phase_changed.emit(BOSS_NAME, 3)
+	_roar_elapsed = 0.0
+	_roar_duration = ROAR_FALLBACK_TIME
+	if _anim != null and _anim.has_animation("phase_change"):
+		_anim.play("phase_change", -1.0, ROAR_ANIM_SPEED)
+		_roar_duration = _anim.get_animation("phase_change").length / ROAR_ANIM_SPEED
+	phase_transition.emit(3, Vector3.ZERO)
