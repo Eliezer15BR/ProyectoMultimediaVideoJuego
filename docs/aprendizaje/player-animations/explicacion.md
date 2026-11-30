@@ -26,5 +26,7 @@ La cápsula azul ahora es el **modelo de Eliseo** (`assets/models/eliseo.glb`), 
 10. **El salto se pone una vez.** `Rifle_Jump` dura 0,6 s y encoge las rodillas al principio y al final. Si se llamara `play("jump")` en cada frame, con un salto más largo se repetiría y parecería que se agacha una y otra vez. Por eso `_update_jump()` lo pone una sola vez y, al llegar a `JUMP_HOLD_TIME` (0,27 s, el punto más alto), hace `pause()` hasta aterrizar. Usa `assigned_animation`, porque `current_animation` queda vacío cuando está en pausa.
 11. **Por qué se cruzaban las manos.** El modelo de Eliseo tiene los brazos en otra pose de reposo que el esqueleto de Mixamo. Si se copia "cuánto giró cada hueso desde su reposo", esa diferencia se queda siempre (unos 50° en antebrazos y manos). `tools/retarget.gd` ahora hornea frame a frame haciendo que **cada hueso apunte hacia donde apunta el de Mixamo**. Las librerías de Leojobs, ChuChus y el mono se rehicieron igual.
 
+12. **Agachado quieto.** No hay clip de "agachado quieto", así que si estás agachado y la velocidad es menor que 0,5 se pone `crouch` y se hace `pause()`: el modelo se queda agachado sin moverse. Al caminar, `play()` lo reanuda.
+
 ## Cómo probar
 En `player_test.tscn`, con F6: camina, corre (Shift), salta, agáchate (Ctrl), dispara, recarga (R), cambia a melee (Q) y golpea, y pisa la trampa roja (`hit`, y si mueres, `die`).
