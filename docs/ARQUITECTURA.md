@@ -19,13 +19,26 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Base de enemigo y hombre con palo | leonel | `features/enemies/` | `enemy_stats.gd`, `enemy_base.gd`, `club/club.gd`, `club/club.tscn`, `data/enemies/club.tres`, `club/test/club_test.tscn` | hecho |
 | Leojobs, minijefe del Nivel 1 | leonel | `features/enemies/leojobs/` | `leojobs.gd`, `leojobs.tscn`, `data/enemies/leojobs.tres`, `leojobs/test/leojobs_test.tscn` | hecho |
 | Enemigo armado, guardia y proyectil | leonel | `features/enemies/` | `armed/armed.gd`, `armed/armed.tscn`, `projectile/projectile.gd`, `projectile/projectile.tscn`, `data/enemies/armed.tres`, `data/enemies/guard.tres`, `armed/test/armed_test.tscn` | hecho |
+| Fusil (disparo, munición, recarga, apuntar) | eliseo | `features/weapons/` | `rifle.tscn`, `rifle.gd`, `rifle_stats.gd`, `bullet_tracer.gd` (efecto), `data/weapons/rifle.tres`; en el jugador: nodo `CameraPivot/Rifle`, zoom en `player_camera.gd`; prueba: `features/player/test/target.gd` | hecho |
+| Cuerpo a cuerpo y cambio de arma (Q) | eliseo | `features/weapons/` | `melee.tscn`, `melee.gd`, `melee_stats.gd`, `data/weapons/melee.tres`; en el jugador: nodo `CameraPivot/Melee`, `_equip()` en `player.gd`; señal `player_weapon_changed` | hecho |
+| Objetos recogibles y drops (botiquín, balas, escudo) | eliseo | `features/pickups/` | `pickup.tscn`, `pickup.gd`, `pickup_stats.gd`, `drop_spawner.tscn`, `drop_spawner.gd`, `data/pickups/{medkit,ammo,armor}.tres`; en el jugador: `collect()` | hecho |
+| Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 
 | Quiero cambiar... | Archivo | Dónde |
 |---|---|---|
-| (ejemplo) Daño del fusil | `data/weapons/rifle.tres` | campo `damage` |
+| Daño, cadencia, cargador, reserva, recarga y alcance del fusil | `data/weapons/rifle.tres` | `damage`, `fire_rate`, `magazine_size`, `start_reserve`, `max_reserve`, `reload_time`, `max_range` |
+| Daño, espera y alcance del golpe | `data/weapons/melee.tres` | `damage`, `cooldown`, `max_range` |
+| Con qué arma se empieza | `features/player/player.gd` | `_ready()`, `_equip(_rifle)` |
+| Cuánto da cada objeto | `data/pickups/medkit.tres`, `ammo.tres`, `armor.tres` | `amount` |
+| Probabilidad de que caiga un objeto | `features/pickups/drop_spawner.tscn` | `ammo_chance`, `armor_chance` |
+| Qué pasa al recoger cada tipo | `features/player/player.gd` | `collect()` |
+| Cuándo pasa de caminar a correr en la animación | `features/player/player_animator.gd` | `RUN_THRESHOLD`, `MOVE_THRESHOLD` |
+| Qué clip de Mixamo usa cada animación extra | `tools/build_animation_library.gd` | `CLIPS` (y volver a correrlo) |
+| Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
+| Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
 | Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
 | Vida y chaleco del jugador (100 / 100, empieza en 50) | `data/player/player_stats.tres` | `max_health`, `max_armor`, `start_armor` |
 | Vida o chaleco de una entidad | su escena, nodo `HealthComponent` | Inspector (`max_health`, `max_armor`, `start_armor`) |
@@ -35,4 +48,4 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 
 ## Señales importantes (`Events`)
-`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
+`player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
