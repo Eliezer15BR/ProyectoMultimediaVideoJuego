@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" path="res://features/player/player.tscn" id="20_7vq57"]
 [ext_resource type="Script" uid="uid://fqjllevcjxv1" path="res://features/player/player.gd" id="21_lhmwp"]
 [ext_resource type="Resource" uid="uid://bli77s35e16dh" path="res://data/player/player_stats.tres" id="22_jl686"]
+[ext_resource type="PackedScene" path="res://features/pickups/docmasita_pickup.tscn" id="23_docmas"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lgdi8"]
 
@@ -1344,37 +1345,32 @@ mesh = SubResource("BoxMesh_wfvf3")
 [node name="N1_D01" type="Marker3D" parent="DocmasitaCandidates" unique_id=906575867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -20)
 
-[node name="Placeholder" type="MeshInstance3D" parent="DocmasitaCandidates/N1_D01" unique_id=1688693302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_2hf7j")
+[node name="DocmasitaPickup" parent="DocmasitaCandidates/N1_D01" instance=ExtResource("23_docmas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="N1_D02" type="Marker3D" parent="DocmasitaCandidates" unique_id=888436678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -120)
 
-[node name="Placeholder" type="MeshInstance3D" parent="DocmasitaCandidates/N1_D02" unique_id=25540923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_0hht3")
+[node name="DocmasitaPickup" parent="DocmasitaCandidates/N1_D02" instance=ExtResource("23_docmas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="N1_D03" type="Marker3D" parent="DocmasitaCandidates" unique_id=1632547242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -170)
 
-[node name="Placeholder" type="MeshInstance3D" parent="DocmasitaCandidates/N1_D03" unique_id=320144486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_4r5ej")
+[node name="DocmasitaPickup" parent="DocmasitaCandidates/N1_D03" instance=ExtResource("23_docmas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="N1_D04" type="Marker3D" parent="DocmasitaCandidates" unique_id=1765982821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, -235)
 
-[node name="Placeholder" type="MeshInstance3D" parent="DocmasitaCandidates/N1_D04" unique_id=2059563379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_8k3i3")
+[node name="DocmasitaPickup" parent="DocmasitaCandidates/N1_D04" instance=ExtResource("23_docmas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="N1_D05" type="Marker3D" parent="DocmasitaCandidates" unique_id=295809554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -285)
 
-[node name="Placeholder" type="MeshInstance3D" parent="DocmasitaCandidates/N1_D05" unique_id=1949500129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_yo01v")
+[node name="DocmasitaPickup" parent="DocmasitaCandidates/N1_D05" instance=ExtResource("23_docmas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=180177837 instance=ExtResource("20_7vq57")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

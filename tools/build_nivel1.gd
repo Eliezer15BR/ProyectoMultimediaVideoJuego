@@ -11,6 +11,7 @@ const NIVEL1_SCRIPT: String = "res://features/levels/nivel1.gd"
 const PLAYER_SCENE: String = "res://features/player/player.tscn"
 const CLUB_SCENE: String = "res://features/enemies/club/club.tscn"
 const ARMED_SCENE: String = "res://features/enemies/armed/armed.tscn"
+const DOCMASITA_PICKUP_SCENE: String = "res://features/pickups/docmasita_pickup.tscn"
 
 const TEX_PATH: String = "res://assets/inventario_assets/nature/stylized_nature_megakit/Textures/PathRocks_Diffuse.png"
 const TEX_ROCK: String = "res://assets/inventario_assets/nature/stylized_nature_megakit/Textures/Rocks_Diffuse.png"
@@ -39,7 +40,7 @@ func _run() -> void:
 	_add_triggers(root, data.get("triggers", []))
 	_add_enemies(root, data.get("enemigos", []))
 	_add_markers(root, "Pickups", data.get("botiquines", []), Color(0.1, 0.85, 0.25))
-	_add_markers(root, "DocmasitaCandidates", data.get("docmasita_candidatos", []), Color(1.0, 0.8, 0.1))
+	_add_docmasitas(root, data.get("docmasita_candidatos", []))
 	_add_player(root, data.get("inicio", [0, 0, 0]))
 
 	var scene := PackedScene.new()
@@ -289,6 +290,45 @@ func _add_markers(root: Node3D, group_name: String, items: Array, color: Color) 
 		vis.position = Vector3(0.0, 0.4, 0.0)
 		marker.add_child(vis)
 		vis.owner = root
+
+
+## Instancia docmasita_pickup.tscn en cada posición candidata.
+## Si la escena no está disponible, usa el cubo amarillo de placeholder.
+func _add_docmasitas(root: Node3D, items: Array) -> void:
+	var group := Node3D.new()
+	group.name = "DocmasitaCandidates"
+	root.add_child(group)
+	group.owner = root
+
+	var docmasita_packed: PackedScene = null
+	if ResourceLoader.exists(DOCMASITA_PICKUP_SCENE):
+		docmasita_packed = load(DOCMASITA_PICKUP_SCENE)
+
+	for item in items:
+		var marker := Marker3D.new()
+		marker.name = item["id"]
+		marker.position = Vector3(item["pos"][0], item["pos"][1], item["pos"][2])
+		group.add_child(marker)
+		marker.owner = root
+
+		if docmasita_packed != null:
+			# Modelo 3D giratorio de Docmasita con lógica de pickup.
+			var inst: Node3D = docmasita_packed.instantiate()
+			inst.name = "DocmasitaPickup"
+			inst.position = Vector3(0.0, 0.9, 0.0)
+			marker.add_child(inst)
+			inst.owner = root
+		else:
+			# Fallback: cubo amarillo si la escena no está importada aún.
+			var vis := MeshInstance3D.new()
+			vis.name = "Placeholder"
+			var box := BoxMesh.new()
+			box.size = Vector3(0.6, 0.6, 0.6)
+			box.material = _make_mat(Color(1.0, 0.8, 0.1))
+			vis.mesh = box
+			vis.position = Vector3(0.0, 0.4, 0.0)
+			marker.add_child(vis)
+			vis.owner = root
 
 
 func _add_player(root: Node3D, inicio: Array) -> void:
