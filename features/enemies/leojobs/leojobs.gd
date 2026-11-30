@@ -9,3 +9,18 @@ extends EnemyBase
 func _ready() -> void:
 	super._ready()
 	add_to_group("leojobs")
+	_announce_boss.call_deferred()
+
+
+func _announce_boss() -> void:
+	Events.boss_health_changed.emit("LEOJOBS", _health.max_health, _health.max_health)
+
+
+func _on_health_changed(current: int, maximum: int) -> void:
+	super._on_health_changed(current, maximum)
+	Events.boss_health_changed.emit("LEOJOBS", current, maximum)
+
+
+func _on_died() -> void:
+	Events.boss_health_changed.emit("LEOJOBS", 0, _health.max_health)
+	super._on_died()

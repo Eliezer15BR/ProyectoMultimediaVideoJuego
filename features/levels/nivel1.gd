@@ -73,6 +73,7 @@ func _on_leojobs_trigger_entered(body: Node3D) -> void:
 ## Cuando el jugador cruza N1_T_FIN, pasa al Nivel 2 solo si Leojobs cayó.
 func _on_fin_trigger_entered(body: Node3D) -> void:
 	if body.is_in_group("player") and _leojobs_defeated:
+		Events.level_completed.emit("nivel1")
 		Game.change_level("nivel2")
 
 

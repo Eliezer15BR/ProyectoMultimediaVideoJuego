@@ -21,6 +21,7 @@
 [ext_resource type="Resource" uid="uid://bli77s35e16dh" path="res://data/player/player_stats.tres" id="19_583sr"]
 [ext_resource type="PackedScene" uid="uid://dqqvligfeg4jf" path="res://features/ui/hud/hud.tscn" id="20_yuc3p"]
 [ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="21_7vq57"]
+[ext_resource type="PackedScene" path="res://features/pickups/drop_spawner.tscn" id="22_drops"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lhmwp"]
 size = Vector3(90, 0.2, 380)
@@ -1683,6 +1684,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 collision_layer = 2
 script = ExtResource("18_j8vlh")
 stats = ExtResource("19_583sr")
+
+[node name="DropSpawner" type="Node" parent="." unique_id=36910101 instance=ExtResource("22_drops")]
 
 [node name="GameHud" type="CanvasLayer" parent="." unique_id=156950813 instance=ExtResource("20_yuc3p")]
 script = ExtResource("21_7vq57")
