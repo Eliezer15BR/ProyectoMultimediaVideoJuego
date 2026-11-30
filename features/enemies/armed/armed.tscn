@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="3_hcd5f"]
 [ext_resource type="PackedScene" uid="uid://j1dts7bemixs" path="res://assets/inventario_assets/characters_and_creatures/universal_base_characters/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="4_char"]
 [ext_resource type="PackedScene" uid="uid://u66ohr6jc0yx" path="res://assets/inventario_assets/weapons/firearms/M4A1.fbx" id="5_rifle"]
+[ext_resource type="Script" path="res://features/enemies/human_animator.gd" id="6_anim"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cvqpd"]
 radius = 0.4
@@ -23,8 +24,12 @@ shape = SubResource("CapsuleShape3D_cvqpd")
 [node name="Visual" type="Node3D" parent="." unique_id=1731427962 instance=ExtResource("4_char")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1731427964]
+script = ExtResource("6_anim")
+aim_pose = true
+
 [node name="RifleWeapon" type="Node3D" parent="." unique_id=1731427963 instance=ExtResource("5_rifle")]
-transform = Transform3D(-1.5299e-08, 0, 0.35, 0, 0.35, 0, -0.35, 0, -1.5299e-08, 0.28, 1.15, -0.4)
+transform = Transform3D(-6.99382e-09, 0, 0.16, 0, 0.16, 0, -0.16, 0, -6.99382e-09, 0.18, 1.25, -0.45)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=634020996]
 script = ExtResource("3_hcd5f")

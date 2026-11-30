@@ -21,6 +21,7 @@ func _ready() -> void:
 func _perform_attack(target: Node3D) -> void:
 	if _projectile_scene == null or _level_root == null:
 		return
+	_play_anim("shoot", true)
 	var bullet: Projectile = _projectile_scene.instantiate()
 	# Calcula la dirección hacia el jugador (plano XZ + algo de Y para altura).
 	var origin: Vector3 = global_position + Vector3.UP * 1.0
@@ -41,9 +42,10 @@ func _process_chase(player: Node3D) -> void:
 	if distance > stats.lose_target_range:
 		_state = State.PATROL
 		return
-	# Se queda quieto y mira al jugador aunque esté en "CHASE".
+	# Se queda quieto apuntando al jugador aunque esté en "CHASE".
 	_stop_horizontal()
 	_look_at_flat(player.global_position)
+	_play_anim("idle", true)
 	# Si está en rango de disparo pasa a ATTACK directamente.
 	if distance <= stats.attack_range:
 		_state = State.ATTACK
