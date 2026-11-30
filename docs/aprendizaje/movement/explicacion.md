@@ -1,7 +1,7 @@
 # Movimiento y cámara: explicación
 
 ## Qué hace la feature
-El jugador (Eliseo) es un `CharacterBody3D` que camina (3 m/s), corre con Shift (6 m/s), salta con Espacio y se agacha manteniendo Ctrl (1,5 m/s). La cámara es en tercera persona, estilo shooter: el mouse gira el cuerpo del jugador a los lados y la cámara arriba/abajo. Todos los números viven en `data/player/player_stats.tres`.
+El jugador (Eliseo) es un `CharacterBody3D` que camina (3 m/s), corre con Shift (6 m/s), salta con Espacio y se agacha manteniendo Ctrl (1,5 m/s). La cámara es en tercera persona, estilo shooter: el mouse gira el cuerpo del jugador a los lados y la cámara arriba/abajo. Todos los números viven en `data/player/player_stats.tres`. **En el aire la velocidad no cambia:** se guarda la que llevaba al despegar (`_air_speed`), así no se puede empezar a correr ni frenar en pleno salto; sí se puede cambiar de dirección.
 
 ## Mapa de archivos
 | Archivo | Responsabilidad |

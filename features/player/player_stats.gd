@@ -36,3 +36,9 @@ extends Resource
 @export var pitch_min_degrees: float = -60.0
 ## Lo más arriba que se puede mirar, en grados.
 @export var pitch_max_degrees: float = 40.0
+## Campo de visión normal, en grados.
+@export var normal_fov: float = 75.0
+## Campo de visión al mantener aim (zoom), en grados.
+@export var aim_fov: float = 50.0
+## Qué tan rápido entra y sale el zoom (más alto, más rápido).
+@export var aim_zoom_speed: float = 10.0
