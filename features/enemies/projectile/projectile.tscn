@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c44ttposkrscw"]
+
+[ext_resource type="Script" uid="uid://ckhm584oorb4q" path="res://features/enemies/projectile/projectile.gd" id="1_vqmci"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_oqpn7"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0yno"]
+albedo_color = Color(1, 0.9, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8v1km"]
+material = SubResource("StandardMaterial3D_i0yno")
+radius = 0.1
+height = 0.2
+
+[node name="Projectile" type="Area3D" unique_id=2146857217]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_vqmci")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=897505498]
+shape = SubResource("SphereShape3D_oqpn7")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=956408461]
+mesh = SubResource("SphereMesh_8v1km")
