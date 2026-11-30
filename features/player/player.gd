@@ -30,6 +30,7 @@ func _ready() -> void:
 	_melee.shooter = self
 	_equip(_rifle)
 	_add_docmasita_power()
+	_add_rifle_in_hand()
 	# Diferido: el HUD está más abajo en la escena y aún no escucha.
 	_announce_state.call_deferred()
 
@@ -178,3 +179,8 @@ func _add_docmasita_power() -> void:
 	power.health = _health
 	power.duration = stats.docmasita_duration
 	add_child(power)
+
+
+## Pone el modelo del fusil en la mano derecha (dentro del esqueleto del modelo).
+func _add_rifle_in_hand() -> void:
+	$Visual/Armature/Skeleton3D.add_child(RifleInHand.new())
