@@ -26,6 +26,10 @@ extends Resource
 @export var throw_cooldown: float = 3.0
 ## Velocidad horizontal base del objeto lanzado, en m/s.
 @export var throw_speed: float = 18.0
+## Tiempo mínimo de vuelo del objeto lanzado, en segundos.
+@export var min_flight_time: float = 0.4
+## Tiempo máximo de vuelo del objeto lanzado, en segundos.
+@export var max_flight_time: float = 1.25
 ## Gravedad aplicada al arco parabólico, en m/s².
 @export var throw_gravity: float = 9.8
 ## Daño en área de la molotov (docs/decisiones.md: 35).

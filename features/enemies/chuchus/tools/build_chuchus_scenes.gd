@@ -53,6 +53,7 @@ func _build_chuchus_scene() -> void:
 	_add_capsule_collision(root, 0.6, 2.4)
 	_add_visual(root)
 	_add_health_component(root, 1000)
+	_add_thrower(root)
 	_add_throw_origin(root)
 	TestBuilder.save_scene(root, PATH_CHUCHUS)
 
@@ -97,6 +98,14 @@ func _add_health_component(root: Node, max_hp: int) -> void:
 	hc.set("max_armor", 0)
 	root.add_child(hc)
 	hc.owner = root
+
+
+func _add_thrower(root: Node) -> void:
+	var thrower: Node = Node.new()
+	thrower.name = "ChuchusThrower"
+	thrower.set_script(load(DIR + "chuchus_thrower.gd"))
+	root.add_child(thrower)
+	thrower.owner = root
 
 
 func _add_throw_origin(root: Node) -> void:
