@@ -1,23 +1,72 @@
 extends CharacterBody3D
-## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida y chaleco.
+## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida, chaleco y armas.
 ## Los valores vienen de "stats" (data/player/player_stats.tres).
 
 @export var stats: PlayerStats
 
 var _is_crouching: bool = false
+## Velocidad que llevaba al dejar el suelo: en el aire no cambia
+## (no se puede empezar a correr ni frenar a caminar en pleno salto).
+var _air_speed: float = 0.0
+## Arma en la mano (el fusil o el cuerpo a cuerpo).
+var _current_weapon: Node3D
 ## Distancia entre la cabeza y el pivote de la cámara (se calcula al iniciar).
 var _camera_below_head: float = 0.0
 
 @onready var _collision: CollisionShape3D = $CollisionShape3D
-@onready var _visual: Node3D = $Visual
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _health: HealthComponent = $HealthComponent
+@onready var _rifle: Rifle = $CameraPivot/Rifle
+@onready var _melee: Melee = $CameraPivot/Melee
+@onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 
 
 func _ready() -> void:
 	add_to_group("player")
 	_camera_below_head = stats.stand_height - _camera_pivot.position.y
 	_setup_health()
+	_rifle.camera = _camera
+	_rifle.shooter = self
+	_melee.shooter = self
+	_equip(_rifle)
+
+
+## Q (switch_weapon) cambia entre el fusil y el cuerpo a cuerpo.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("switch_weapon"):
+		_equip(_melee if _current_weapon == _rifle else _rifle)
+
+
+## Muestra y activa solo el arma elegida; la otra se oculta y deja de leer
+## los controles (set_process). Guardar el fusil cancela su recarga.
+## Avisa al HUD con el nombre: "rifle" o "melee".
+func _equip(weapon: Node3D) -> void:
+	if weapon != _rifle:
+		_rifle.cancel_reload()
+	for other: Node3D in [_rifle, _melee]:
+		other.visible = other == weapon
+		other.set_process(other == weapon)
+	_current_weapon = weapon
+	Events.player_weapon_changed.emit(weapon.name.to_lower())
+
+
+## Lo llama un objeto recogible. Suma su valor y devuelve true; si ya está
+## al máximo, devuelve false y el objeto se queda en el suelo.
+func collect(item: PickupStats) -> bool:
+	match item.kind:
+		PickupStats.Kind.HEALTH:
+			if _health.health >= _health.max_health:
+				return false
+			_health.heal(item.amount)
+		PickupStats.Kind.ARMOR:
+			if _health.armor >= _health.max_armor:
+				return false
+			_health.add_armor(item.amount)
+		PickupStats.Kind.AMMO:
+			if _rifle.in_reserve >= _rifle.stats.max_reserve:
+				return false
+			_rifle.add_ammo(item.amount)
+	return true
 
 
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
@@ -62,15 +111,25 @@ func _try_jump() -> void:
 func _apply_movement() -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
-	var speed: float = _current_speed()
+	var speed: float = _air_speed
+	if is_on_floor():
+		speed = _current_speed()
+		_air_speed = speed
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 
 
-## Elige la velocidad: agachado, corriendo o caminando.
+## Para la animación: si está agachado.
+func is_crouching() -> bool:
+	return _is_crouching
+
+
+## Elige la velocidad: agachado, apuntando (camina), corriendo o caminando.
 func _current_speed() -> float:
 	if _is_crouching:
 		return stats.crouch_speed
+	if Input.is_action_pressed("aim"):
+		return stats.walk_speed
 	if Input.is_action_pressed("run"):
 		return stats.run_speed
 	return stats.walk_speed
@@ -93,11 +152,10 @@ func _can_stand_up() -> bool:
 	return not test_move(global_transform, rise)
 
 
-## Cambia la altura de la colisión, del placeholder y de la cámara.
+## Cambia la altura de la colisión y de la cámara (el modelo se agacha
+## con la animación "crouch").
 func _set_height(height: float) -> void:
 	var capsule: CapsuleShape3D = _collision.shape
 	capsule.height = height
 	_collision.position.y = height / 2.0
-	_visual.scale.y = height / stats.stand_height
-	_visual.position.y = height / 2.0
 	_camera_pivot.position.y = height - _camera_below_head
