@@ -40,3 +40,19 @@ extends Resource
 @export var crate_damage: int = 20
 ## Daño de la lata por impacto directo (docs/decisiones.md: 10).
 @export var can_damage: int = 10
+
+@export_group("Fases 2 y 3")
+## Vida a la que ChuChus activa la Fase 2 (docs/decisiones.md: 500).
+@export var phase2_health_threshold: int = 500
+## Multiplicador del alcance de lanzamiento solo durante Fase 2 con escudo (2.0 = 40 m).
+@export var phase2_throw_range_multiplier: float = 2.0
+## Rango de detección de los monos refuerzo en la arena de Fase 2, en m.
+@export var reinforcement_detection_range: float = 80.0
+## Rango de detección y disparo de los guardias refuerzo en Fase 2, en m.
+@export var guard_radar_range: float = 45.0
+## Margen extra sobre el radar antes de que un refuerzo pierda de vista al jugador, en m.
+@export var reinforcement_lose_target_margin: float = 10.0
+## Multiplicador de velocidad en Fase 3 (+20% = 1.2, docs/decisiones.md).
+@export var phase3_speed_multiplier: float = 1.2
+## Multiplicador de daño cuerpo a cuerpo en Fase 3 (+20% = 1.2, docs/decisiones.md).
+@export var phase3_damage_multiplier: float = 1.2

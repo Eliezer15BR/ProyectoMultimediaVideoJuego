@@ -27,6 +27,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Constructor de niveles y arena del Nivel 2 | edwin | `features/levels/` | `level_builder.gd` (lee `data/levels/niveles.json`), `level_pieces.gd` (piezas), `nivel2.tscn` (generada, con `DropSpawner` y botiquines) | hecho |
 | Animaciones del jugador (modelo de Eliseo) | eliseo | `features/player/` | `player_animator.gd` (en `Visual/Animator`), `Visual` = `assets/models/eliseo.glb`, librería `assets/animations/libraries/eliseo.tres`; señales `fired` (fusil) y `swung` (melee); generador `tools/build_animation_library.gd` + `tools/retarget.gd` | hecho |
 | General ChuChus, fase 1 (persecución, melee y objetos lanzados) | edwin | `features/enemies/chuchus/` | `chuchus.gd`, `chuchus_thrower.gd`, `chuchus.tscn`, `chuchus_stats.gd`, `thrown_object.gd`, `thrown_visuals.gd`, `thrown_object.tscn`, `data/bosses/chuchus.tres`, `test/chuchus_test.{gd,tscn}`, `tools/{build_chuchus_scenes,chuchus_test_builder}.gd` | hecho |
+| General ChuChus, fases 2 y 3 (escudo, reservas, 8 refuerzos, rugido y +20%) | edwin | `features/enemies/chuchus/` | `chuchus_phases.gd`, `chuchus_reinforcements.gd`, `chuchus_phase_visuals.gd`, `chuchus_motion.gd`, nodo `ChuchusPhases` en `chuchus.tscn`, `data/bosses/chuchus.tres` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -54,6 +55,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Vida, velocidad, detección o daño de un enemigo | `data/enemies/<tipo>.tres` | Inspector (`max_health`, `patrol_speed`, `chase_speed`, `attack_damage`, etc.) |
 | Vida, velocidad, melee, lanzamiento, tiempos de vuelo o radio de molotov de ChuChus | `data/bosses/chuchus.tres` | Inspector (`max_health`, `move_speed`, `melee_*`, `throw_*`, `min_flight_time`, `max_flight_time`, `molotov_*`, `crate_damage`, `can_damage`) |
 | Apariencia placeholder de molotov, caja, lata o explosión | `features/enemies/chuchus/thrown_visuals.gd` | `apply_mesh()`, `play_blast()` |
+| Umbral Fase 2, alcance con escudo, radar de refuerzos o bonos Fase 3 | `data/bosses/chuchus.tres` | Inspector (`phase2_health_threshold`, `phase2_throw_range_multiplier`, `reinforcement_detection_range`, `guard_radar_range`, `phase3_*_multiplier`) |
+| Color o tamaño del escudo de Fase 2 y aura rojiza de Fase 3 | `features/enemies/chuchus/chuchus_phase_visuals.gd` | `set_phase_aura()` |
 
 ## Señales importantes (`Events`)
 `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
