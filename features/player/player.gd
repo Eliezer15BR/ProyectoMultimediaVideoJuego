@@ -14,7 +14,6 @@ var _current_weapon: Node3D
 var _camera_below_head: float = 0.0
 
 @onready var _collision: CollisionShape3D = $CollisionShape3D
-@onready var _visual: Node3D = $Visual
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _health: HealthComponent = $HealthComponent
 @onready var _rifle: Rifle = $CameraPivot/Rifle
@@ -120,6 +119,11 @@ func _apply_movement() -> void:
 	velocity.z = direction.z * speed
 
 
+## Para la animación: si está agachado.
+func is_crouching() -> bool:
+	return _is_crouching
+
+
 ## Elige la velocidad: agachado, apuntando (camina), corriendo o caminando.
 func _current_speed() -> float:
 	if _is_crouching:
@@ -148,11 +152,10 @@ func _can_stand_up() -> bool:
 	return not test_move(global_transform, rise)
 
 
-## Cambia la altura de la colisión, del placeholder y de la cámara.
+## Cambia la altura de la colisión y de la cámara (el modelo se agacha
+## con la animación "crouch").
 func _set_height(height: float) -> void:
 	var capsule: CapsuleShape3D = _collision.shape
 	capsule.height = height
 	_collision.position.y = height / 2.0
-	_visual.scale.y = height / stats.stand_height
-	_visual.position.y = height / 2.0
 	_camera_pivot.position.y = height - _camera_below_head
