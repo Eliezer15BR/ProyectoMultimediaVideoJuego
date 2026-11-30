@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://fqjllevcjxv1" path="res://features/player/player.gd" id="21_lhmwp"]
 [ext_resource type="Resource" uid="uid://bli77s35e16dh" path="res://data/player/player_stats.tres" id="22_jl686"]
 [ext_resource type="PackedScene" path="res://features/pickups/docmasita_pickup.tscn" id="23_docmas"]
+[ext_resource type="PackedScene" uid="uid://dqqvligfeg4jf" path="res://features/ui/hud/hud.tscn" id="24_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lgdi8"]
 
@@ -1377,3 +1378,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 collision_layer = 2
 script = ExtResource("21_lhmwp")
 stats = ExtResource("22_jl686")
+
+[node name="GameHud" parent="." instance=ExtResource("24_hud")]

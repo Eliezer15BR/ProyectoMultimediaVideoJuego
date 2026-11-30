@@ -12,6 +12,7 @@ const PLAYER_SCENE: String = "res://features/player/player.tscn"
 const CLUB_SCENE: String = "res://features/enemies/club/club.tscn"
 const ARMED_SCENE: String = "res://features/enemies/armed/armed.tscn"
 const DOCMASITA_PICKUP_SCENE: String = "res://features/pickups/docmasita_pickup.tscn"
+const HUD_SCENE: String = "res://features/ui/hud/hud.tscn"
 
 const TEX_PATH: String = "res://assets/inventario_assets/nature/stylized_nature_megakit/Textures/PathRocks_Diffuse.png"
 const TEX_ROCK: String = "res://assets/inventario_assets/nature/stylized_nature_megakit/Textures/Rocks_Diffuse.png"
@@ -42,6 +43,7 @@ func _run() -> void:
 	_add_markers(root, "Pickups", data.get("botiquines", []), Color(0.1, 0.85, 0.25))
 	_add_docmasitas(root, data.get("docmasita_candidatos", []))
 	_add_player(root, data.get("inicio", [0, 0, 0]))
+	_add_hud(root)
 
 	var scene := PackedScene.new()
 	scene.pack(root)
@@ -340,6 +342,18 @@ func _add_player(root: Node3D, inicio: Array) -> void:
 	player.position = Vector3(inicio[0], float(inicio[1]) + 0.1, inicio[2])
 	root.add_child(player)
 	player.owner = root
+
+
+func _add_hud(root: Node3D) -> void:
+	if not ResourceLoader.exists(HUD_SCENE):
+		return
+	var hud_packed: PackedScene = load(HUD_SCENE)
+	if hud_packed == null:
+		return
+	var hud: Node = hud_packed.instantiate()
+	hud.name = "GameHud"
+	root.add_child(hud)
+	hud.owner = root
 
 
 func _create_box_body(root: Node3D, parent: Node3D, node_name: String, pos: Vector3,
