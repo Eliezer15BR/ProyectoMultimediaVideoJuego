@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 ## Constructor de niveles a partir de data/levels/niveles.json.
 ## Lee un nivel del JSON y genera: el inicio del jugador (PlayerStart), un
@@ -6,6 +7,8 @@ extends Node3D
 ## disparadores y los muros invisibles. Las piezas salen de level_pieces.gd.
 ## Si la escena ya tiene esos nodos guardados, la escena manda y no se regenera.
 ## Las claves del JSON están en español porque son datos (docs/niveles.md).
+## Es @tool para que tools/build_nivel1.gd pueda llamar a build() desde el
+## editor; al abrir una escena en el editor no hace nada solo.
 
 const JSON_PATH: String = "res://data/levels/niveles.json"
 const WALL_HEIGHT: float = 4.0
@@ -24,6 +27,8 @@ const MARKER_META: Array[String] = ["tipo", "comportamiento", "zona"]
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	# Si la escena ya trae nodos generados, no se sobrescribe.
 	if has_node("PlayerStart"):
 		return

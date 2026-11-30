@@ -79,7 +79,9 @@ func _apply_aim_arms(anim: Animation, t: float, recoil: float = 0.0) -> void:
 	var pitch: float = -1.35 - recoil
 	_add_rot_key(anim, "upperarm_r", t, _rot_bone("upperarm_r", Vector3.RIGHT, pitch))
 	_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.RIGHT, -0.35))
-	_add_rot_key(anim, "upperarm_l", t, _rot_bone("upperarm_l", Vector3.RIGHT, -1.25 - recoil * 0.6))
+	_add_rot_key(
+		anim, "upperarm_l", t, _rot_bone("upperarm_l", Vector3.RIGHT, -1.25 - recoil * 0.6)
+	)
 	_add_rot_key(anim, "lowerarm_l", t, _rot_bone("lowerarm_l", Vector3.RIGHT, -0.65))
 
 
@@ -111,12 +113,18 @@ func _make_locomotion(dur: float, stride: float, is_run: bool) -> Animation:
 		_add_rot_key(anim, "thigh_l", t, _rot_bone("thigh_l", Vector3.RIGHT, -phase * stride))
 		_add_rot_key(anim, "thigh_r", t, _rot_bone("thigh_r", Vector3.RIGHT, phase * stride))
 		_add_rot_key(anim, "calf_l", t, _rot_bone("calf_l", Vector3.RIGHT, maxf(0.0, phase) * 0.55))
-		_add_rot_key(anim, "calf_r", t, _rot_bone("calf_r", Vector3.RIGHT, maxf(0.0, -phase) * 0.55))
+		_add_rot_key(
+			anim, "calf_r", t, _rot_bone("calf_r", Vector3.RIGHT, maxf(0.0, -phase) * 0.55)
+		)
 		if aim_pose:
 			_apply_aim_arms(anim, t)
 		else:
-			_add_rot_key(anim, "upperarm_l", t, _rot_bone("upperarm_l", Vector3.RIGHT, phase * stride * 0.8))
-			_add_rot_key(anim, "upperarm_r", t, _rot_bone("upperarm_r", Vector3.RIGHT, -0.35 - phase * 0.25))
+			_add_rot_key(
+				anim, "upperarm_l", t, _rot_bone("upperarm_l", Vector3.RIGHT, phase * stride * 0.8)
+			)
+			_add_rot_key(
+				anim, "upperarm_r", t, _rot_bone("upperarm_r", Vector3.RIGHT, -0.35 - phase * 0.25)
+			)
 			_add_rot_key(anim, "lowerarm_r", t, _rot_bone("lowerarm_r", Vector3.RIGHT, -0.5))
 	return anim
 
@@ -125,7 +133,12 @@ func _make_melee() -> Animation:
 	var anim: Animation = Animation.new()
 	anim.length = 0.5
 	# Alza el palo, golpea hacia adelante y regresa.
-	var keys: Array[Array] = [[0.0, -0.3, -0.4, 0.0], [0.15, -2.1, -0.3, -0.15], [0.32, 0.25, -0.2, 0.25], [0.5, -0.3, -0.4, 0.0]]
+	var keys: Array[Array] = [
+		[0.0, -0.3, -0.4, 0.0],
+		[0.15, -2.1, -0.3, -0.15],
+		[0.32, 0.25, -0.2, 0.25],
+		[0.5, -0.3, -0.4, 0.0]
+	]
 	for k: Array in keys:
 		_add_rot_key(anim, "upperarm_r", k[0], _rot_bone("upperarm_r", Vector3.RIGHT, k[1]))
 		_add_rot_key(anim, "lowerarm_r", k[0], _rot_bone("lowerarm_r", Vector3.RIGHT, k[2]))
