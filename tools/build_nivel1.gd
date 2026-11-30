@@ -4,7 +4,7 @@ extends EditorScript
 ## 1. El constructor común (level_builder.gd, del que hereda nivel1.gd) crea las
 ##    piezas desde niveles.json: suelo, zonas, coberturas, marcadores, triggers
 ##    y muros invisibles.
-## 2. Este script les pone texturas y agrega el decorado (Nivel1Decor), el
+## 2. Este script les pone texturas y agrega el decorado (tools/nivel1_decor.gd), el
 ##    jugador en PlayerStart, los botiquines y el HUD.
 ## Los enemigos y la Docmasita NO se guardan en la escena: los pone nivel1.gd
 ## al empezar, encima de sus marcadores.
@@ -17,6 +17,8 @@ const NIVEL1_SCRIPT: String = "res://features/levels/nivel1.gd"
 const PLAYER_SCENE: String = "res://features/player/player.tscn"
 const MEDKIT_SCENE: String = "res://features/pickups/pickup.tscn"
 const HUD_SCENE: String = "res://features/ui/hud/hud.tscn"
+## Decorado del Nivel 1 (preload por ruta: no depende de la caché de class_name).
+const Decor: GDScript = preload("res://tools/nivel1_decor.gd")
 const GROUND_COLOR: Color = Color(0.24, 0.44, 0.18)
 
 
@@ -27,10 +29,10 @@ func _run() -> void:
 		return
 	var root: Node3D = _build_pieces("nivel1")
 	_skin_level(root, level)
-	Nivel1Decor.add_environment(root)
-	Nivel1Decor.add_road(root, level.get("camino_tierra", []), level.get("ancho_camino", 8.0))
-	Nivel1Decor.add_scenery(root)
-	Nivel1Decor.add_gate(root)
+	Decor.add_environment(root)
+	Decor.add_road(root, level.get("camino_tierra", []), level.get("ancho_camino", 8.0))
+	Decor.add_scenery(root)
+	Decor.add_gate(root)
 	for medkit in level.get("botiquines", []):
 		_add_child_scene(root.get_node(String(medkit["id"])), MEDKIT_SCENE, "Medkit")
 	var player: Node3D = _add_child_scene(root, PLAYER_SCENE, "Player")
@@ -67,13 +69,18 @@ func _load_level(level_id: String) -> Dictionary:
 	return {}
 
 
-## Cambia el color plano del constructor por texturas (suelo y coberturas).
+## Cambia el color plano del constructor por texturas (suelo y coberturas)
+## y oculta el plano de las zonas.
 func _skin_level(root: Node3D, level: Dictionary) -> void:
 	var ground: MeshInstance3D = root.get_node("Ground/Visual")
-	ground.material_override = Nivel1Decor.material(GROUND_COLOR, Nivel1Decor.TEX_ROCK)
+	ground.material_override = Decor.material(GROUND_COLOR, Decor.TEX_ROCK)
+	# Las zonas tapan el suelo con un color liso y a 2 cm parpadean: se oculta
+	# su plano visible (la colisión sigue) para que se vea el suelo texturizado.
+	for zone in level.get("zonas", []):
+		root.get_node(String(zone["id"]) + "/Visual").visible = false
 	for cover in level.get("coberturas", []):
 		var visual: MeshInstance3D = root.get_node(String(cover["id"]) + "/Visual")
-		visual.material_override = Nivel1Decor.cover_material(cover.get("tipo", "caja"))
+		visual.material_override = Decor.cover_material(cover.get("tipo", "caja"))
 
 
 ## Instancia una escena como hija de "parent" (si la escena existe).
