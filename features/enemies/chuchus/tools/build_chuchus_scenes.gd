@@ -54,6 +54,7 @@ func _build_chuchus_scene() -> void:
 	_add_visual(root)
 	_add_health_component(root, 1000)
 	_add_thrower(root)
+	_add_phases(root)
 	_add_throw_origin(root)
 	TestBuilder.save_scene(root, PATH_CHUCHUS)
 
@@ -106,6 +107,14 @@ func _add_thrower(root: Node) -> void:
 	thrower.set_script(load(DIR + "chuchus_thrower.gd"))
 	root.add_child(thrower)
 	thrower.owner = root
+
+
+func _add_phases(root: Node) -> void:
+	var phases: Node = Node.new()
+	phases.name = "ChuchusPhases"
+	phases.set_script(load(DIR + "chuchus_phases.gd"))
+	root.add_child(phases)
+	phases.owner = root
 
 
 func _add_throw_origin(root: Node) -> void:

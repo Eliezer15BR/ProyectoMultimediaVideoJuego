@@ -37,10 +37,10 @@ func tick_cooldown(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 
 
-func can_throw(distance: float) -> bool:
+func can_throw(distance: float, range_multiplier: float = 1.0) -> bool:
 	if _stats == null or _scene == null:
 		return false
-	return distance <= _stats.throw_range and _cooldown <= 0.0
+	return distance <= _stats.throw_range * range_multiplier and _cooldown <= 0.0
 
 
 func is_released() -> bool:
