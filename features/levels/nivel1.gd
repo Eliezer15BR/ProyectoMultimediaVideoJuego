@@ -7,6 +7,7 @@ extends "res://features/levels/level_builder.gd"
 ##     en UNO de sus candidatos al azar (docs/decisiones.md).
 ##   N1_T_LEOJOBS → aparece Leojobs en N1_BOSS_LEOJOBS (una sola vez)
 ##   N1_T_FIN     → carga el Nivel 2, solo si Leojobs ya murió
+##   Cada cierto tiempo salen monos por los lados (data/levels/nivel1_stats.tres).
 
 ## Escena de enemigo según el "tipo" del marcador (metadato del JSON).
 ## Leojobs no está aquí: aparece con su trigger.
@@ -19,9 +20,19 @@ const DOCMASITA_SCENE: String = "res://features/pickups/docmasita_pickup.tscn"
 const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 ## Prefijo de los marcadores candidatos a Docmasita en niveles.json.
 const DOCMASITA_PREFIX: String = "N1_D"
-## Monos que salen por los lados del mapa cada MONKEY_WAVE_INTERVAL segundos.
-const MONKEY_WAVE_COUNT: int = 4
-const MONKEY_WAVE_INTERVAL: float = 30.0
+const STATS: LevelStats = preload("res://data/levels/nivel1_stats.tres")
+## Distancia al centro del camino (eje X) desde la que salen los monos, en metros.
+const MONKEY_SIDE_MIN_X: float = 21.0
+const MONKEY_SIDE_MAX_X: float = 26.0
+## Cuánto se separan los monos del jugador a lo largo del camino (eje Z).
+const MONKEY_Z_SPREAD: float = 16.0
+## Límites del camino en Z para no aparecer fuera del mapa.
+const LEVEL_MIN_Z: float = -345.0
+const LEVEL_MAX_Z: float = -8.0
+## Z por defecto si no se encuentra al jugador (mitad del nivel).
+const LEVEL_MID_Z: float = -150.0
+## Altura de aparición para que no se hundan en el suelo.
+const SPAWN_HEIGHT: float = 0.1
 
 var _leojobs_defeated: bool = false
 var _leojobs_spawned: bool = false
@@ -38,11 +49,13 @@ func _ready() -> void:
 	_start_monkey_waves()
 
 
-## Inicia el timer que suelta 6 monos por los lados del mapa cada 30 s.
+## Inicia el timer de oleadas de monos (cantidad e intervalo en nivel1_stats.tres).
 func _start_monkey_waves() -> void:
+	if STATS.monkey_wave_count <= 0:
+		return
 	_monkey_wave_timer = Timer.new()
 	_monkey_wave_timer.name = "MonkeyWaveTimer"
-	_monkey_wave_timer.wait_time = MONKEY_WAVE_INTERVAL
+	_monkey_wave_timer.wait_time = STATS.monkey_wave_interval
 	_monkey_wave_timer.autostart = true
 	_monkey_wave_timer.timeout.connect(_spawn_ambient_monkeys)
 	add_child(_monkey_wave_timer)
@@ -99,23 +112,23 @@ func _on_enemy_died(enemy: Node) -> void:
 		_leojobs_defeated = true
 
 
-## Suelta MONKEY_WAVE_COUNT (6) monos desde los bordes laterales del mapa
-## cerca de la zona del jugador para que salgan de la selva y lo ataquen.
-## Se llama cada MONKEY_WAVE_INTERVAL (15) segundos automáticamente.
+## Suelta una oleada de monos por los dos lados del camino, cerca del
+## jugador, y los pone a perseguirlo.
 func _spawn_ambient_monkeys() -> void:
 	var packed: PackedScene = load(MONKEY_SCENE)
 	if packed == null:
 		return
 	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
-	var base_z: float = player.global_position.z if player != null else -150.0
-	for i: int in MONKEY_WAVE_COUNT:
-		var m: EnemyBase = packed.instantiate() as EnemyBase
-		if m == null:
+	var base_z: float = player.global_position.z if player != null else LEVEL_MID_Z
+	for i: int in STATS.monkey_wave_count:
+		var monkey: EnemyBase = packed.instantiate() as EnemyBase
+		if monkey == null:
 			continue
 		var side_sign: float = -1.0 if i % 2 == 0 else 1.0
-		var x: float = side_sign * randf_range(21.0, 26.0)
-		var z: float = clampf(base_z + randf_range(-16.0, 16.0), -345.0, -8.0)
-		add_child(m)
-		m.global_position = Vector3(x, 0.1, z)
+		var x: float = side_sign * randf_range(MONKEY_SIDE_MIN_X, MONKEY_SIDE_MAX_X)
+		var z_offset: float = randf_range(-MONKEY_Z_SPREAD, MONKEY_Z_SPREAD)
+		var z: float = clampf(base_z + z_offset, LEVEL_MIN_Z, LEVEL_MAX_Z)
+		add_child(monkey)
+		monkey.global_position = Vector3(x, SPAWN_HEIGHT, z)
 		if player != null:
-			m.start_chase()
+			monkey.start_chase()
