@@ -7,6 +7,7 @@ signal settings_changed(settings: Dictionary)
 
 const BG_PATH: String = "res://assets/ui_assets/images/img_menu.png"
 const TITLE_SHADER: String = "res://features/ui/shaders/title_gradient.gdshader"
+const MUSIC: SoundSet = preload("res://data/audio/music_menu.tres")
 
 ## Si es true y el menú es la escena principal, Jugar inicia el flujo con Game.
 @export var auto_start_game: bool = true
@@ -21,6 +22,7 @@ func _ready() -> void:
 	if get_tree().current_scene == self:
 		get_tree().paused = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Sfx.play_loop(MUSIC, self)
 	_setup_modals()
 	_build_background()
 	_build_left_column()
