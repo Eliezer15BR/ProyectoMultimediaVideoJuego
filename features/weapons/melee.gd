@@ -12,6 +12,7 @@ signal swung
 const HIT_MASK: int = 0b101
 ## Altura del pecho desde los pies, de donde sale el golpe.
 const CHEST_HEIGHT: float = 1.2
+const SWING_SOUND: SoundSet = preload("res://data/audio/knife_swing.tres")
 
 @export var stats: MeleeStats
 
@@ -32,6 +33,7 @@ func try_hit() -> void:
 		return
 	_cooldown_timer.start(stats.cooldown)
 	swung.emit()
+	Sfx.play_2d(SWING_SOUND, self)
 	var hit: Dictionary = _cast_ray()
 	if hit.is_empty():
 		return

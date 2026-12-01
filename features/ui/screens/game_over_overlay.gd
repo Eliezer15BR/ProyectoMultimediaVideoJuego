@@ -9,6 +9,7 @@ signal menu_requested
 const BG_PATH: String = "res://assets/ui_assets/images/img_game_over.jpg"
 const BAR_ANCHORS: Vector4 = Vector4(0.0, 0.68, 1.0, 0.96)
 const BUTTON_SIZE: Vector2 = Vector2(210.0, 46.0)
+const VOICE_SOUND: SoundSet = preload("res://data/audio/voice_game_over.tres")
 
 var _config: ScreenFlowConfig
 var _has_bg_image: bool = false
@@ -27,6 +28,7 @@ func _ready() -> void:
 ## Muestra la pantalla de Game Over con fade suave.
 func open_screen() -> void:
 	ScreenUiHelper.fade_in(self, _config.screen_fade_seconds)
+	Sfx.play_2d(VOICE_SOUND, self)
 
 
 ## Oculta la pantalla de Game Over.

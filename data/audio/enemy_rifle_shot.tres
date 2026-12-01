@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundSet" format=3]
+
+[ext_resource type="Script" path="res://core/audio/sound_set.gd" id="1_sound_set"]
+[ext_resource type="AudioStream" path="res://assets/audio/weapons/rifle_m4_shot.wav" id="2_s"]
+
+[resource]
+script = ExtResource("1_sound_set")
+streams = Array[AudioStream]([ExtResource("2_s")])
+volume_db = -8.0
+pitch_variation = 0.08
+bus = &"SFX"

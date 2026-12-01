@@ -9,6 +9,7 @@ Catálogo de referencia para el equipo de **La captura del ChuChus** (Godot 4.7.
 ```text
 assets/
 ├── animations/                         # 56 animaciones .fbx organizadas por categoría (ver animations/assets_guia.md)
+├── audio/                              # 154 efectos de sonido y música organizados por categoría (ver audio/README.md)
 ├── models/                             # Personajes principales (.glb con texturas PBR)
 ├── ui_assets/                          # Fuentes (Black Ops One, Chakra Petch), fondos de menú/carga e íconos HUD/armas
 ├── placeholders/                       # Materiales/placeholders iniciales

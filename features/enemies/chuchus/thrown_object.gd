@@ -10,6 +10,7 @@ const ALL_KINDS: Array[Kind] = [Kind.MOLOTOV, Kind.CRATE, Kind.CAN]
 const MAX_LIFETIME: float = 5.0
 const SPIN_SPEED: float = 6.0
 const BLAST_DURATION: float = 0.35
+const EXPLOSION_SOUND: SoundSet = preload("res://data/audio/molotov_explosion.tres")
 
 var kind: Kind = Kind.CAN
 var damage: int = 10
@@ -108,6 +109,7 @@ func _on_body_entered(body: Node3D) -> void:
 func _explode_area() -> void:
 	set_deferred("monitoring", false)
 	_visual.visible = false
+	Sfx.play_3d(EXPLOSION_SOUND, global_position, self)
 	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
 	if player != null:
 		var diff: Vector3 = player.global_position - global_position

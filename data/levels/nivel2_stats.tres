@@ -1,9 +1,15 @@
 [gd_resource type="Resource" script_class="LevelStats" format=3]
 
 [ext_resource type="Script" path="res://features/levels/level_stats.gd" id="1_level_stats"]
+[ext_resource type="Resource" path="res://data/audio/music_battle2.tres" id="2_music"]
+[ext_resource type="Resource" path="res://data/audio/music_battle3.tres" id="3_boss"]
+[ext_resource type="Resource" path="res://data/audio/footsteps_concrete.tres" id="4_steps"]
 
 [resource]
 script = ExtResource("1_level_stats")
 monkey_wave_count = 0
 monkey_wave_interval = 30.0
 bonus_ammo = 150
+music = ExtResource("2_music")
+boss_phase3_music = ExtResource("3_boss")
+footstep_sound = ExtResource("4_steps")

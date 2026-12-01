@@ -24,6 +24,8 @@ const AMBER_BOTTOM: Color = Color(0.961, 0.620, 0.176, 1.0)
 const CREAM_TEXT: Color = Color(0.961, 0.933, 0.839, 1.0)
 const WARNING_RED: Color = Color(1.0, 0.25, 0.25, 1.0)
 const MUTED_TEXT: Color = Color(0.68, 0.73, 0.80, 1.0)
+## Clic de todos los botones tácticos.
+const CLICK_SOUND: SoundSet = preload("res://data/audio/ui_click.tres")
 
 
 ## Carga una fuente TTF/OTF desde disco.
@@ -116,6 +118,7 @@ static func make_tactical_button(text: String, primary: bool = false) -> Button:
 	btn.add_theme_stylebox_override("hover", make_panel_style(hov, Color.WHITE, 4, 2))
 	btn.add_theme_stylebox_override("focus", make_panel_style(hov, AMBER_TOP, 4, 2))
 	btn.add_theme_stylebox_override("pressed", make_panel_style(base.darkened(0.2), bdr, 4, 2))
+	btn.pressed.connect(func() -> void: Sfx.play_2d(CLICK_SOUND, btn))
 	return btn
 
 

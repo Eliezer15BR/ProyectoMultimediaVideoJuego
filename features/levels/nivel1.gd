@@ -41,6 +41,7 @@ var _monkey_wave_timer: Timer = null
 
 func _ready() -> void:
 	super._ready()
+	add_child(LevelAudio.new(STATS))
 	$N1_T_LEOJOBS.body_entered.connect(_on_leojobs_trigger_entered)
 	$N1_T_FIN.body_entered.connect(_on_fin_trigger_entered)
 	Events.enemy_died.connect(_on_enemy_died)

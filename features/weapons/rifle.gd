@@ -9,6 +9,8 @@ signal fired
 
 ## Capas que detecta la bala: 1 world y 3 enemies (docs/capas_colision.md).
 const HIT_MASK: int = 0b101
+const SHOT_SOUND: SoundSet = preload("res://data/audio/rifle_shot.tres")
+const RELOAD_SOUND: SoundSet = preload("res://data/audio/rifle_reload.tres")
 
 @export var stats: RifleStats
 
@@ -18,6 +20,8 @@ var camera: Camera3D
 var shooter: CollisionObject3D
 var in_magazine: int = 0
 var in_reserve: int = 0
+## Sonido de recarga en curso, para cortarlo si se cancela.
+var _reload_sound: AudioStreamPlayer = null
 
 @onready var _fire_timer: Timer = $FireTimer
 @onready var _reload_timer: Timer = $ReloadTimer
@@ -52,6 +56,7 @@ func try_fire() -> void:
 	in_magazine -= 1
 	_fire_timer.start(1.0 / stats.fire_rate)
 	fired.emit()
+	Sfx.play_2d(SHOT_SOUND, self)
 	var points: Array[Vector3] = _aim_points()
 	var hit: Dictionary = _cast_ray(points[0], points[1])
 	_hit_target(hit)
@@ -67,12 +72,16 @@ func start_reload() -> void:
 		return
 	_reload_timer.start(stats.reload_time)
 	Events.player_reload_started.emit(stats.reload_time)
+	_reload_sound = Sfx.play_2d(RELOAD_SOUND, self)
 
 
 ## Corta la recarga sin mover balas (por ejemplo, al guardar el fusil).
 ## Timer.stop() no emite timeout, así que _on_reload_finished no se ejecuta.
 func cancel_reload() -> void:
 	_reload_timer.stop()
+	if is_instance_valid(_reload_sound):
+		_reload_sound.stop()
+		_reload_sound.queue_free()
 
 
 func is_reloading() -> bool:

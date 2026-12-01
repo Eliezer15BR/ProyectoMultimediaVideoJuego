@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3]
 
 [ext_resource type="Script" path="res://features/enemies/enemy_stats.gd" id="1_enemy_stats"]
+[ext_resource type="Resource" path="res://data/audio/enemy_hit.tres" id="2_hit"]
+[ext_resource type="Resource" path="res://data/audio/enemy_death.tres" id="3_death"]
+[ext_resource type="Resource" path="res://data/audio/club_swing.tres" id="4_attack"]
 
 [resource]
 script = ExtResource("1_enemy_stats")
@@ -18,3 +21,6 @@ has_phase2 = true
 phase2_charge_time = 3.0
 phase2_monkey_count = 3
 phase2_monkey_interval = 15.0
+hit_sound = ExtResource("2_hit")
+death_sound = ExtResource("3_death")
+attack_sound = ExtResource("4_attack")

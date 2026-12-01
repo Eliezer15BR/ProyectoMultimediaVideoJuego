@@ -9,10 +9,13 @@ const BG_PATH: String = "res://assets/ui_assets/images/img_victory.jpg"
 const PANEL_ANCHORS: Vector4 = Vector4(0.04, 0.68, 0.56, 0.95)
 const PRIMARY_BTN_SIZE: Vector2 = Vector2(180.0, 44.0)
 const SECONDARY_BTN_SIZE: Vector2 = Vector2(135.0, 44.0)
+const VOICE_SOUND: SoundSet = preload("res://data/audio/voice_you_win.tres")
+const MUSIC: SoundSet = preload("res://data/audio/music_victory.tres")
 
 var _config: ScreenFlowConfig
 var _has_bg_image: bool = false
 var _credits_modal: CreditsModal
+var _music_player: AudioStreamPlayer = null
 
 
 func _ready() -> void:
@@ -31,12 +34,18 @@ func _ready() -> void:
 func open_screen() -> void:
 	_credits_modal.visible = false
 	ScreenUiHelper.fade_in(self, _config.screen_fade_seconds)
+	Sfx.play_2d(VOICE_SOUND, self)
+	if _music_player == null:
+		_music_player = Sfx.play_loop(MUSIC, self)
 
 
 ## Oculta la pantalla de Victoria y el modal de créditos si estaba abierto.
 func close_screen() -> void:
 	_credits_modal.visible = false
 	visible = false
+	if _music_player != null:
+		_music_player.queue_free()
+		_music_player = null
 
 
 func _build_victory_panel() -> void:

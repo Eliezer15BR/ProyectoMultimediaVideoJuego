@@ -9,6 +9,7 @@ const COLORS: Dictionary = {
 	PickupStats.Kind.AMMO: Color(0.95, 0.8, 0.2),
 	PickupStats.Kind.ARMOR: Color(0.25, 0.55, 1.0),
 }
+const COLLECT_SOUND: SoundSet = preload("res://data/audio/pickup.tres")
 ## Vueltas por segundo y subida/bajada suave del modelo.
 const SPIN_SPEED: float = 1.5
 const BOB_AMPLITUDE: float = 0.08
@@ -48,6 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## El jugador decide si le sirve: si devuelve true, el objeto desaparece.
 func try_collect() -> void:
 	if _player != null and _player.collect(stats):
+		Sfx.play_3d(COLLECT_SOUND, global_position, self)
 		queue_free()
 
 

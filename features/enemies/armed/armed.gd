@@ -22,6 +22,7 @@ func _perform_attack(target: Node3D) -> void:
 	if _projectile_scene == null or _level_root == null:
 		return
 	_play_anim("shoot", true)
+	_play_sound(stats.attack_sound)
 	var bullet: Projectile = _projectile_scene.instantiate()
 	# Calcula la dirección hacia el jugador (plano XZ + algo de Y para altura).
 	var origin: Vector3 = global_position + Vector3.UP * 1.0

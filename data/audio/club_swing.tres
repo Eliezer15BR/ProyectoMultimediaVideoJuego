@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundSet" format=3]
+
+[ext_resource type="Script" path="res://core/audio/sound_set.gd" id="1_sound_set"]
+[ext_resource type="AudioStream" path="res://assets/audio/combat/chop.ogg" id="2_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/combat/swipe.wav" id="3_s"]
+
+[resource]
+script = ExtResource("1_sound_set")
+streams = Array[AudioStream]([ExtResource("2_s"), ExtResource("3_s")])
+volume_db = -4.0
+pitch_variation = 0.1
+bus = &"SFX"

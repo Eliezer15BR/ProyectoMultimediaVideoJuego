@@ -50,4 +50,9 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
   - Ajustes técnicos (propuestos por el equipo, editables en `data/ui/screens_flow.tres`): pantalla de carga de 5 s mínimos al iniciar cada nivel (`transition_min_seconds`), fade de modales de 0,18 s (`modal_fade_seconds`) y fade de pantallas completas de 0,35 s (`screen_fade_seconds`).
 - HUD: vida, chaleco, munición, arma actual, Docmasita y barra del jefe.
 - Cinemáticas (3): imágenes, texto y voz del narrador. Guion pendiente.
-- Música y audio: pendiente. Assets: por ahora placeholders.
+- Música y audio (sonidos de Joel, PR #26; conectados en `eliseo/audio-hooks`):
+  - Buses: `Master` → `Music`, `SFX` y `UI` (`default_bus_layout.tres`). El slider "Volumen Maestro" controla Master.
+  - Música: menú `menu.mp3`; Nivel 1 `battle1.mp3` + viento de fondo; Nivel 2 `battle2.mp3`, que cambia a `battle3.mp3` cuando ChuChus entra en Fase 3; Victoria `end_title_theme.mp3` + voz "you win". Game Over: voz "game over". La música del nivel se pausa con el juego.
+  - Sonidos: disparo y recarga del fusil, cuchillo, pasos (hierba en el Nivel 1, concreto en el Nivel 2, uno cada 1,8 m), salto, daño del jugador, Docmasita, golpe, muerte y ataque de cada enemigo, explosión del molotov, recoger objeto y clic de botones.
+  - No hay voz "fight" al empezar un nivel.
+- Assets: por ahora placeholders.
