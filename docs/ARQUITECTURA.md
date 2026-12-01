@@ -33,6 +33,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | General ChuChus, fases 2 y 3 (escudo, reservas, 8 refuerzos, rugido y +20%) | edwin | `features/enemies/chuchus/` | `chuchus_phases.gd`, `chuchus_waves.gd` (palos en Fase 1, monos en Fase 3), `chuchus_reinforcements.gd`, `chuchus_phase_visuals.gd`, `chuchus_motion.gd`, nodo `ChuchusPhases` en `chuchus.tscn`, `data/bosses/chuchus.tres` | hecho |
 | Nivel 2: La hacienda de ChuChus (terreno, atardecer, props y jefe) | edwin | `features/levels/` | `nivel2.gd` (+150 balas al empezar con `player.add_ammo()`), `nivel2.tscn`, `data/levels/nivel2_stats.tres`, `tools/build_nivel2.gd`, `tools/nivel2_decor.gd`, `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` (usa `level_builder.gd`; Player, HUD, botiquines, DropSpawner y spawn de ChuChus) | hecho |
 | Pantallas y flujo (menú completo, carga 5 s, pausa, Game Over y victoria) | edwin | `features/ui/`, `core/`, `data/ui/` | `core/game.gd`, `menu/main_menu.gd`, `screens/{screen_flow_config,screen_ui_helper,help_modal,credits_modal,level_transition,pause_overlay,game_over_overlay,victory_overlay,flow_overlay}.gd`, `data/ui/screens_flow.tres`, `tools/build_screens_scenes.gd`, `project.godot` (`run/main_scene`) | hecho |
+| Audio (música, ambiente, efectos y voces) | joel (sonidos), eliseo (conexión) | `core/audio/`, `data/audio/`, `assets/audio/` | `sound_set.gd` (`SoundSet`), `sfx.gd` (`Sfx.play_3d/play_2d/play_loop`), un `.tres` por sonido, `default_bus_layout.tres` (`tools/build_audio_buses.gd`), `features/player/player_sounds.gd`, `features/levels/level_audio.gd`; ganchos en `rifle.gd`, `melee.gd`, `enemy_base.gd`, `armed.gd`, `thrown_object.gd`, `pickup.gd`, `ui_theme_helper.gd`, `main_menu.gd`, `game_over_overlay.gd`, `victory_overlay.gd` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -78,6 +79,15 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Controles mostrados en Ayuda o integrantes en Créditos | `features/ui/screens/help_modal.gd`, `credits_modal.gd` | constantes `CONTROLS_LIST`, `TEAM_CREDITS` |
 | Opciones o imágenes de Pausa, Game Over y Victoria | `features/ui/screens/{pause,game_over,victory}_overlay.gd`, `flow_overlay.gd` | `BG_PATH`, `_build_buttons_row()`, `_on_player_died()`, `_on_level_completed()` |
 | Escena inicial al pulsar F5 | `project.godot` | sección `[application]`, `run/main_scene` |
+
+## Chuleta de audio
+| Quiero cambiar... | Archivo | Dónde |
+|---|---|---|
+| Volumen, variación o audio de un sonido | `data/audio/<sonido>.tres` | Inspector (`streams`, `volume_db`, `pitch_variation`, `bus`) |
+| Sonidos de un tipo de enemigo | `data/enemies/<tipo>.tres` | `hit_sound`, `death_sound`, `attack_sound` |
+| Música, ambiente o pasos de un nivel | `data/levels/nivel1_stats.tres`, `nivel2_stats.tres` | `music`, `boss_phase3_music`, `ambient`, `footstep_sound` |
+| Cada cuántos metros suena un paso | `features/player/player_sounds.gd` | `STEP_DISTANCE` |
+| Buses de audio | `tools/build_audio_buses.gd` (volver a correrlo) o panel Audio del editor | `BUSES` |
 
 ## Señales importantes (`Events`)
 `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`, `player_reload_started`, `docmasita_collected`, `docmasita_activated`.

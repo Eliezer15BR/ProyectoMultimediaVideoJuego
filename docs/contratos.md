@@ -64,10 +64,15 @@ La escena raíz de cada enemigo es un `CharacterBody3D` con hijos `HealthCompone
 ## 6. Valores de balance
 Siempre en archivos `.tres` por feature: `data/weapons/`, `data/enemies/`, `data/bosses/`, `data/pickups/`, `data/levels/` (`LevelStats`: oleadas de monos y balas extra por nivel). Los valores salen de `docs/decisiones.md`. Cada dueño define su propia clase de recurso dentro de su carpeta de feature.
  
-## 7. Controles y capas
+## 7. Audio
+- Cada sonido es un `SoundSet` (`core/audio/sound_set.gd`) guardado en `data/audio/<nombre>.tres`: lista de audios, volumen, variación de tono y bus.
+- Para hacer sonar algo: `Sfx.play_3d(sonido, posición, self)` si tiene posición (enemigos, explosiones) o `Sfx.play_2d(sonido, self)` si no (jugador, interfaz). Para bucles (música, ambiente): `Sfx.play_loop(sonido, padre)`.
+- No hay autoload de audio. Los sonidos de cada enemigo van en su `EnemyStats` (`hit_sound`, `death_sound`, `attack_sound`); la música, el ambiente y los pasos de cada nivel, en su `LevelStats`.
+
+## 8. Controles y capas
 - Solo acciones del Input Map de `docs/controles.md`.
 - Capas y máscaras de colisión de `docs/capas_colision.md`.
-## 8. Cosas de otro dueño que nadie toca
+## 9. Cosas de otro dueño que nadie toca
 Cada carpeta de `features/` y de `data/` es del dueño indicado en `docs/reparto.md`, **salvo dos carpetas compartidas donde la división es por archivo**:
 - `features/levels/`: `level_builder.gd` y `nivel2*` son de Edwin; `nivel1*` es de Leonel.
 - `data/levels/niveles.json`: es la semilla de ambos niveles. Leonel solo edita las entradas `N1_*` y Edwin solo las `N2_*`; la estructura del archivo la define Edwin. Una vez generada una escena de nivel, la escena manda.
