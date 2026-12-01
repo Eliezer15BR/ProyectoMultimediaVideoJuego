@@ -5,7 +5,8 @@ extends Control
 signal closed
 
 const PANEL_MIN_SIZE: Vector2 = Vector2(540.0, 380.0)
-const FADE_DURATION: float = 0.18
+const NAME_COL_WIDTH: float = 110.0
+const CLOSE_BTN_SIZE: Vector2 = Vector2(180.0, 42.0)
 const TEAM_CREDITS: Array[Array] = [
 	["ELISEO", "Jugador, armas, pickups y Docmasita"],
 	["LEONEL", "Enemigos base, Leojobs y Nivel 1"],
@@ -13,44 +14,26 @@ const TEAM_CREDITS: Array[Array] = [
 	["JOEL", "Arte 3D, animaciones, audio y cinemáticas"],
 ]
 
+var _config: ScreenFlowConfig
+
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
-	_build_ui()
+	_config = ScreenUiHelper.load_config()
+	var panel: PanelContainer = ScreenUiHelper.build_centered_modal(self, PANEL_MIN_SIZE)
+	_populate_panel(panel)
 
 
 ## Muestra los créditos con una transición suave.
 func open_modal() -> void:
-	visible = true
-	modulate.a = 0.0
-	var tw: Tween = create_tween()
-	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tw.tween_property(self, "modulate:a", 1.0, FADE_DURATION)
+	ScreenUiHelper.fade_in(self, _config.modal_fade_seconds)
 
 
 ## Oculta el modal y emite closed.
 func close_modal() -> void:
 	visible = false
 	closed.emit()
-
-
-func _build_ui() -> void:
-	var dim: ColorRect = ColorRect.new()
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.02, 0.03, 0.05, 0.80)
-	add_child(dim)
-	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var panel: PanelContainer = PanelContainer.new()
-	panel.custom_minimum_size = PANEL_MIN_SIZE
-	var style: StyleBoxFlat = UiThemeHelper.make_panel_style(
-		Color(0.07, 0.09, 0.12, 0.96), UiThemeHelper.AMBER_TOP, 6, 2
-	)
-	panel.add_theme_stylebox_override("panel", style)
-	center.add_child(panel)
-	_populate_panel(panel)
 
 
 func _populate_panel(panel: PanelContainer) -> void:
@@ -81,7 +64,7 @@ func _build_team_list(parent: VBoxContainer) -> void:
 		var name_lbl: Label = UiThemeHelper.make_label(
 			entry[0] as String, 16, UiThemeHelper.AMBER_TOP
 		)
-		name_lbl.custom_minimum_size = Vector2(110.0, 0.0)
+		name_lbl.custom_minimum_size = Vector2(NAME_COL_WIDTH, 0.0)
 		row.add_child(name_lbl)
 		var role_lbl: Label = UiThemeHelper.make_label(
 			entry[1] as String, 15, UiThemeHelper.CREAM_TEXT, UiThemeHelper.FONT_CHAKRA_LIGHT
@@ -104,6 +87,6 @@ func _build_footer(parent: VBoxContainer) -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	parent.add_child(row)
 	var close_btn: Button = UiThemeHelper.make_tactical_button("CERRAR", true)
-	close_btn.custom_minimum_size = Vector2(180.0, 42.0)
+	close_btn.custom_minimum_size = CLOSE_BTN_SIZE
 	close_btn.pressed.connect(close_modal)
 	row.add_child(close_btn)

@@ -6,8 +6,11 @@ signal play_again_requested
 signal menu_requested
 
 const BG_PATH: String = "res://assets/ui_assets/images/img_victory.jpg"
-const FADE_DURATION: float = 0.4
+const PANEL_ANCHORS: Vector4 = Vector4(0.04, 0.68, 0.56, 0.95)
+const PRIMARY_BTN_SIZE: Vector2 = Vector2(180.0, 44.0)
+const SECONDARY_BTN_SIZE: Vector2 = Vector2(135.0, 44.0)
 
+var _config: ScreenFlowConfig
 var _has_bg_image: bool = false
 var _credits_modal: CreditsModal
 
@@ -15,8 +18,11 @@ var _credits_modal: CreditsModal
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
+	_config = ScreenUiHelper.load_config()
 	_credits_modal = CreditsModal.new()
-	_build_background()
+	_has_bg_image = ScreenUiHelper.add_screen_background(
+		self, BG_PATH, ScreenUiHelper.BG_FALLBACK_VICTORY
+	)
 	_build_victory_panel()
 	add_child(_credits_modal)
 
@@ -24,11 +30,7 @@ func _ready() -> void:
 ## Muestra la pantalla de Victoria con fade suave.
 func open_screen() -> void:
 	_credits_modal.visible = false
-	visible = true
-	modulate.a = 0.0
-	var tw: Tween = create_tween()
-	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tw.tween_property(self, "modulate:a", 1.0, FADE_DURATION)
+	ScreenUiHelper.fade_in(self, _config.screen_fade_seconds)
 
 
 ## Oculta la pantalla de Victoria y el modal de créditos si estaba abierto.
@@ -37,32 +39,11 @@ func close_screen() -> void:
 	visible = false
 
 
-func _build_background() -> void:
-	var fallback: ColorRect = ColorRect.new()
-	fallback.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fallback.color = Color(0.08, 0.07, 0.04, 0.96)
-	add_child(fallback)
-	if not ResourceLoader.exists(BG_PATH):
-		return
-	var tex: Texture2D = load(BG_PATH) as Texture2D
-	if tex == null:
-		return
-	var bg: TextureRect = TextureRect.new()
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.texture = tex
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	add_child(bg)
-	_has_bg_image = true
-
-
 func _build_victory_panel() -> void:
-	var panel: PanelContainer = PanelContainer.new()
-	UiThemeHelper.set_box_rect(panel, Vector4(0.04, 0.68, 0.56, 0.95), Vector4.ZERO)
-	var style: StyleBoxFlat = UiThemeHelper.make_panel_style(
-		Color(0.06, 0.07, 0.10, 0.88), UiThemeHelper.AMBER_TOP, 6, 2
+	var panel: PanelContainer = ScreenUiHelper.make_card_panel(
+		ScreenUiHelper.BG_CARD_DARK, UiThemeHelper.AMBER_TOP
 	)
-	panel.add_theme_stylebox_override("panel", style)
+	UiThemeHelper.set_box_rect(panel, PANEL_ANCHORS, Vector4.ZERO)
 	add_child(panel)
 	var col: VBoxContainer = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
@@ -91,6 +72,6 @@ func _build_buttons_row(parent: VBoxContainer) -> void:
 
 func _add_btn(parent: HBoxContainer, text: String, primary: bool, cb: Callable) -> void:
 	var btn: Button = UiThemeHelper.make_tactical_button(text, primary)
-	btn.custom_minimum_size = Vector2(180.0 if primary else 135.0, 44.0)
+	btn.custom_minimum_size = PRIMARY_BTN_SIZE if primary else SECONDARY_BTN_SIZE
 	btn.pressed.connect(cb)
 	parent.add_child(btn)

@@ -43,6 +43,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 
 ## Presentación
 - Pantallas: menú, ayuda, créditos, pausa, game over, victoria y transición entre niveles.
+  - Ajustes técnicos (propuestos por el equipo, editables en `data/ui/screens_flow.tres`): pantalla de carga de 5 s mínimos al iniciar cada nivel (`transition_min_seconds`), fade de modales de 0,18 s (`modal_fade_seconds`) y fade de pantallas completas de 0,35 s (`screen_fade_seconds`).
 - HUD: vida, chaleco, munición, arma actual, Docmasita y barra del jefe.
 - Cinemáticas (3): imágenes, texto y voz del narrador. Guion pendiente.
 - Música y audio: pendiente. Assets: por ahora placeholders.

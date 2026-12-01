@@ -20,20 +20,23 @@ F5 (main_scene)
    - Pulsar `Esc` (`pause`) en el Menú Principal o en la pantalla de carga **no** abre el menú de pausa.
    - Si abres `nivel1.tscn` o `nivel2.tscn` suelto con `F6`, Pausa, Game Over y Victoria funcionan igual.
 3. **Respeto a `main_menu.tscn` en modo prueba:** `MainMenu` solo llama a `Game.start_game()` si `auto_start_game` es `true` y `get_tree().current_scene == self`. Así el sandbox de UI (`ui_sandbox_test.tscn`) sigue pudiendo previsualizar el menú sin disparar el cambio de escena.
-4. **Carga asíncrona + duración atractiva de 5 s (`LevelTransition`):** usa `ResourceLoader.load_threaded_request()` en segundo plano y calcula `minf(time_ratio, load_ratio)` con `MIN_DISPLAY_SECONDS = 5.0`. La barra avanza fluida durante 5 segundos y solo cambia a la escena cargada cuando terminan **ambos**: el tiempo mínimo y la carga real.
-5. **Integración con las ilustraciones dedicadas:**
+4. **Carga asíncrona + duración configurable (`LevelTransition` + `data/ui/screens_flow.tres`):** usa `ResourceLoader.load_threaded_request()` en segundo plano y lee `transition_min_seconds` (`5.0 s`) desde `data/ui/screens_flow.tres` (`ScreenFlowConfig`). Calcula `minf(time_ratio, load_ratio)` para que la barra avance fluida y solo cambie a la escena cuando terminan **ambos**: el tiempo mínimo y la carga real.
+5. **Reutilización visual (`ScreenUiHelper`):** los fondos con fallback (`add_screen_background`), los fades compatibles con pausa (`fade_in`), las tarjetas tácticas (`make_card_panel`) y los modales centrados (`build_centered_modal`) viven en `features/ui/screens/screen_ui_helper.gd` para evitar código repetido y colores mágicos.
+6. **Integración con las ilustraciones dedicadas:**
    - `pantalla_carga_1.jpg` y `pantalla_carga_2.jpg` muestran la tarjeta de carga abajo a la izquierda para no tapar el logo inferior derecho ni el foco de la escena.
    - `img_game_over.jpg` ya incluye el texto **"HAS MUERTO"** en el centro, así que `GameOverOverlay` coloca los botones abajo sin tapar el arte ni el casco.
    - `img_victory.jpg` ya incluye **"MISIÓN CUMPLIDA"** en la mitad izquierda, así que `VictoryOverlay` coloca sus botones debajo a la izquierda dejando libre al soldado y el helicóptero.
    - Todas las pantallas tienen **fallback** oscuro con título de texto por si faltara alguna imagen.
-6. **Pausa limpia (`PROCESS_MODE_ALWAYS`):** cuando el juego se pausa (`get_tree().paused = true`), los nodos de gameplay se congelan, pero `FlowOverlay` y sus hijos (`PauseOverlay`, `SettingsModal`, `GameOverOverlay`, `VictoryOverlay`, `CreditsModal`) siguen respondiendo al mouse y a sus tweens (`Tween.TWEEN_PAUSE_PROCESS`). Antes de cambiar o recargar escena, `Game._prepare_scene_switch()` oculta todos los overlays y quita la pausa.
+7. **Pausa limpia (`PROCESS_MODE_ALWAYS`):** cuando el juego se pausa (`get_tree().paused = true`), los nodos de gameplay se congelan, pero `FlowOverlay` y sus hijos (`PauseOverlay`, `SettingsModal`, `GameOverOverlay`, `VictoryOverlay`, `CreditsModal`) siguen respondiendo al mouse y a sus tweens (`Tween.TWEEN_PAUSE_PROCESS`). Antes de cambiar o recargar escena, `Game._prepare_scene_switch()` llama a `_flow_overlay.hide_all()` y quita la pausa.
 
 ## 3. Mapa de archivos
-- `core/game.gd`: orquestador del flujo (`start_game`, `go_to_menu`, `change_level`, `restart_level`, `restart_game`, `is_in_gameplay`).
+- `core/game.gd`: orquestador del flujo (`current_level_id`, `start_game`, `go_to_menu`, `change_level`, `restart_level`, `restart_game`, `is_in_gameplay`).
+- `data/ui/screens_flow.tres` y `features/ui/screens/screen_flow_config.gd`: `Resource` editable con los tiempos de transición (`5 s`) y fades.
+- `features/ui/screens/screen_ui_helper.gd`: colores compartidos, carga del `.tres`, fondos con fallback, `fade_in`, `make_card_panel` y `build_centered_modal`.
 - `features/ui/menu/main_menu.gd`: añade botones `AYUDA`, `CRÉDITOS` y `SALIR`, libera el mouse al entrar y conecta `JUGAR` con `Game.start_game()`.
 - `features/ui/screens/help_modal.gd`: modal con los controles de `docs/controles.md` y objetivo de los dos niveles.
 - `features/ui/screens/credits_modal.gd`: modal de créditos reutilizado por el Menú Principal y por la pantalla de Victoria.
-- `features/ui/screens/level_transition.gd`: pantalla de carga de 5 s con `ResourceLoader` en hilo y datos de Nivel 1 / Nivel 2.
+- `features/ui/screens/level_transition.gd`: pantalla de carga con `ResourceLoader` en hilo y datos de Nivel 1 / Nivel 2.
 - `features/ui/screens/pause_overlay.gd`: menú de pausa con `Reanudar`, `Configuraciones` (reutiliza `SettingsModal`), `Reiniciar nivel` y `Menú principal`.
 - `features/ui/screens/game_over_overlay.gd`: pantalla de derrota con `Reiniciar nivel`, `Reiniciar juego` y `Menú principal`.
 - `features/ui/screens/victory_overlay.gd`: pantalla de victoria con `Jugar de nuevo`, `Créditos` y `Menú`.

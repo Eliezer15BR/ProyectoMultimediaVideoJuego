@@ -136,9 +136,7 @@ func _on_play_pressed() -> void:
 	play_requested.emit()
 	if not auto_start_game or get_tree().current_scene != self:
 		return
-	var game: Node = get_node_or_null("/root/Game")
-	if game != null and game.has_method("start_game"):
-		game.call("start_game")
+	Game.start_game()
 
 
 func _on_quit_pressed() -> void:

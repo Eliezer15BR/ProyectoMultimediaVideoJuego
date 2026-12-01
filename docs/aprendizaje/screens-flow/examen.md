@@ -13,7 +13,7 @@ Responde con tus propias palabras (sin mirar el código al inicio) y luego compr
 6. ¿Qué diferencia hay entre `Game.restart_level()` y `Game.restart_game()` en el Game Over, y qué hace `_prepare_scene_switch()` antes de recargar o cambiar la escena?
 
 ## Parte 3 — Modificaciones rápidas de defensa oral
-7. El tribunal te pide cambiar la duración de la pantalla de carga de 5 segundos a 3 segundos. ¿Qué archivo y constante cambias?
+7. El tribunal te pide cambiar la duración de la pantalla de carga de 5 segundos a 3 segundos sin tocar código. ¿Qué archivo `.tres` y propiedad cambias?
 8. Te piden agregar un botón nuevo en el menú de pausa o cambiar el texto de un consejo en la pantalla de carga del Nivel 2. ¿A qué archivos y lugares exactos vas?
 9. Si el jugador presiona `Esc` mientras tiene abierta la ventana de `Configuraciones` dentro de la Pausa, ¿qué ocurre y qué función lo controla?
 10. ¿Qué ocurre si se borra o falta `img_game_over.jpg` en disco? ¿El juego se cae o cómo reacciona?

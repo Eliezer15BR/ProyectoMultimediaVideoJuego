@@ -1,9 +1,10 @@
 class_name LevelTransition
 extends Control
-## Pantalla de carga entre niveles: muestra imagen, objetivo y barra de 5 s.
+## Pantalla de carga entre niveles: muestra imagen, objetivo y barra configurable.
 
-const MIN_DISPLAY_SECONDS: float = 5.0
-const FADE_IN_SECONDS: float = 0.35
+const CARD_ANCHORS: Vector4 = Vector4(0.0, 1.0, 0.56, 1.0)
+const CARD_OFFSETS: Vector4 = Vector4(28.0, -172.0, 0.0, -24.0)
+const BAR_HEIGHT: float = 14.0
 const LEVEL_INFO: Dictionary = {
 	"nivel1":
 	{
@@ -21,6 +22,7 @@ const LEVEL_INFO: Dictionary = {
 	},
 }
 
+var _config: ScreenFlowConfig
 var _target_scene_path: String = ""
 var _elapsed: float = 0.0
 var _is_switching: bool = false
@@ -32,15 +34,17 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var level_id: String = _resolve_level_id()
-	_target_scene_path = _resolve_scene_path(level_id)
+	_config = ScreenUiHelper.load_config()
+	var level_id: String = Game.current_level_id
+	_target_scene_path = Game.get_level_scene_path(level_id)
 	var info: Dictionary = LEVEL_INFO.get(level_id, LEVEL_INFO["nivel1"]) as Dictionary
-	_build_background(info["image"] as String)
+	ScreenUiHelper.add_screen_background(
+		self, info["image"] as String, ScreenUiHelper.BG_FALLBACK_DARK
+	)
 	_build_loading_card(info)
 	if not _target_scene_path.is_empty():
 		ResourceLoader.load_threaded_request(_target_scene_path)
-	modulate.a = 0.0
-	create_tween().tween_property(self, "modulate:a", 1.0, FADE_IN_SECONDS)
+	ScreenUiHelper.fade_in(self, _config.screen_fade_seconds)
 
 
 func _process(delta: float) -> void:
@@ -52,7 +56,8 @@ func _process(delta: float) -> void:
 		_target_scene_path, progress_arr
 	)
 	var load_ratio: float = _extract_load_ratio(status, progress_arr)
-	var time_ratio: float = clampf(_elapsed / MIN_DISPLAY_SECONDS, 0.0, 1.0)
+	var min_seconds: float = maxf(_config.transition_min_seconds, 0.1)
+	var time_ratio: float = clampf(_elapsed / min_seconds, 0.0, 1.0)
 	var shown_ratio: float = minf(time_ratio, load_ratio)
 	_progress_bar.value = shown_ratio * 100.0
 	_status_label.text = "CARGANDO OPERACIÓN... %d%%" % int(round(shown_ratio * 100.0))
@@ -60,14 +65,6 @@ func _process(delta: float) -> void:
 		_finish_loading(true)
 	elif time_ratio >= 1.0 and status == ResourceLoader.THREAD_LOAD_FAILED:
 		_finish_loading(false)
-
-
-func _resolve_level_id() -> String:
-	return Game.get_pending_level_id() if Game.has_method("get_pending_level_id") else "nivel1"
-
-
-func _resolve_scene_path(level_id: String) -> String:
-	return Game.get_level_scene_path(level_id)
 
 
 func _extract_load_ratio(status: ResourceLoader.ThreadLoadStatus, progress_arr: Array) -> float:
@@ -88,33 +85,11 @@ func _finish_loading(use_packed: bool) -> void:
 	get_tree().change_scene_to_file(_target_scene_path)
 
 
-func _build_background(image_path: String) -> void:
-	var fallback: ColorRect = ColorRect.new()
-	fallback.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fallback.color = Color(0.05, 0.07, 0.10, 1.0)
-	add_child(fallback)
-	if not ResourceLoader.exists(image_path):
-		return
-	var tex: Texture2D = load(image_path) as Texture2D
-	if tex == null:
-		return
-	var bg: TextureRect = TextureRect.new()
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.texture = tex
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	add_child(bg)
-
-
 func _build_loading_card(info: Dictionary) -> void:
-	var panel: PanelContainer = PanelContainer.new()
-	UiThemeHelper.set_box_rect(
-		panel, Vector4(0.0, 1.0, 0.56, 1.0), Vector4(28.0, -172.0, 0.0, -24.0)
+	var panel: PanelContainer = ScreenUiHelper.make_card_panel(
+		ScreenUiHelper.BG_CARD_DARK, UiThemeHelper.AMBER_TOP
 	)
-	var style: StyleBoxFlat = UiThemeHelper.make_panel_style(
-		Color(0.05, 0.07, 0.10, 0.88), UiThemeHelper.AMBER_TOP, 6, 2
-	)
-	panel.add_theme_stylebox_override("panel", style)
+	UiThemeHelper.set_box_rect(panel, CARD_ANCHORS, CARD_OFFSETS)
 	add_child(panel)
 	var col: VBoxContainer = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
@@ -143,7 +118,7 @@ func _build_progress_block(parent: VBoxContainer) -> void:
 	)
 	parent.add_child(_status_label)
 	var bar_holder: Control = Control.new()
-	bar_holder.custom_minimum_size = Vector2(0.0, 14.0)
+	bar_holder.custom_minimum_size = Vector2(0.0, BAR_HEIGHT)
 	parent.add_child(bar_holder)
 	_progress_bar = UiThemeHelper.make_bar(UiThemeHelper.BG_TRACK, UiThemeHelper.AMBER_TOP, 0.0)
 	bar_holder.add_child(_progress_bar)
