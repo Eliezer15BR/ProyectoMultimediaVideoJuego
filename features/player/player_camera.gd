@@ -18,7 +18,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 	var motion: InputEventMouseMotion = event
-	var sensitivity: float = _player.stats.mouse_sensitivity
+	# La del menú Configuraciones; si nunca se guardó, la de player_stats.tres.
+	var sensitivity: float = SettingsStore.current_mouse_sensitivity(
+		_player.stats.mouse_sensitivity
+	)
 	_look(motion.relative.x * sensitivity, motion.relative.y * sensitivity)
 
 

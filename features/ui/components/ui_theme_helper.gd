@@ -2,15 +2,9 @@ class_name UiThemeHelper
 extends RefCounted
 ## Utilidades visuales, rutas de assets y fábrica de estilos tácticos para la UI.
 
-const FONT_BLACK_OPS: String = (
-	"res://assets/ui_assets/fonts/Black_Ops_One/BlackOpsOne-Regular.ttf"
-)
-const FONT_CHAKRA_BOLD: String = (
-	"res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Bold.ttf"
-)
-const FONT_CHAKRA_LIGHT: String = (
-	"res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Light.ttf"
-)
+const FONT_BLACK_OPS: String = "res://assets/ui_assets/fonts/Black_Ops_One/BlackOpsOne-Regular.ttf"
+const FONT_CHAKRA_BOLD: String = "res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Bold.ttf"
+const FONT_CHAKRA_LIGHT: String = "res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Light.ttf"
 
 const BG_PANEL: Color = Color(0.06, 0.08, 0.11, 0.82)
 const BG_TRACK: Color = Color(0.11, 0.13, 0.17, 0.90)
@@ -35,10 +29,7 @@ static func load_font(path: String) -> Font:
 
 ## Crea un StyleBoxFlat para paneles oscuros semitransparentes.
 static func make_panel_style(
-	bg: Color = BG_PANEL,
-	border: Color = BORDER_SUBTLE,
-	radius: int = 4,
-	border_w: int = 1
+	bg: Color = BG_PANEL, border: Color = BORDER_SUBTLE, radius: int = 4, border_w: int = 1
 ) -> StyleBoxFlat:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = bg

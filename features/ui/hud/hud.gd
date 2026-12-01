@@ -33,37 +33,48 @@ func _ready() -> void:
 func set_health(current: int, maximum: int) -> void:
 	_vital_bars.set_health(current, maximum)
 
+
 func set_armor(current: int, maximum: int) -> void:
 	_vital_bars.set_armor(current, maximum)
 
+
 func set_weapon(weapon_name: String, icon_path: String = "", uses_ammo: bool = true) -> void:
 	_weapon_panel.set_weapon(weapon_name, icon_path, uses_ammo)
+
 
 func set_ammo(in_magazine: int, in_reserve: int) -> void:
 	_ammo = Vector2i(in_magazine, in_reserve)
 	_weapon_panel.set_ammo(in_magazine, in_reserve)
 
+
 func start_reload(duration: float = 2.0) -> void:
 	_weapon_panel.start_reload(duration)
+
 
 func cancel_reload() -> void:
 	_weapon_panel.cancel_reload()
 
+
 func set_docmasita_available(available: bool) -> void:
 	_docmasita_slot.set_available(available)
+
 
 func trigger_docmasita(duration: float = 10.0) -> void:
 	_docmasita_slot.start_active_countdown(duration)
 	_docmasita_effect.trigger_docmasita(duration)
 
+
 func show_boss_bar(boss_name: String, current: int, maximum: int) -> void:
 	_boss_bar.show_boss(boss_name, current, maximum)
+
 
 func update_boss_health(boss_name: String, current: int, maximum: int) -> void:
 	_boss_bar.set_health(boss_name, current, maximum)
 
+
 func update_boss_phase(boss_name: String, phase: int) -> void:
 	_boss_bar.set_phase(boss_name, phase)
+
 
 func hide_boss_bar() -> void:
 	_boss_bar.hide_boss()

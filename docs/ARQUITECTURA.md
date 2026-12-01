@@ -53,7 +53,7 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Posición, giro o tamaño del fusil en la mano | `features/weapons/rifle_model.tscn` | nodo `Visual`, Transform en el Inspector |
 | Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
 | Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
-| Velocidades, salto, altura agachado, sensibilidad del mouse | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...) |
+| Velocidades, salto, altura agachado, sensibilidad del mouse por defecto | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...). La sensibilidad elegida en Configuraciones la guarda `SettingsStore` y tiene prioridad |
 | Vida y chaleco del jugador (100 / 100, empieza en 50) | `data/player/player_stats.tres` | `max_health`, `max_armor`, `start_armor` |
 | Vida o chaleco de una entidad | su escena, nodo `HealthComponent` | Inspector (`max_health`, `max_armor`, `start_armor`) |
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |

@@ -27,9 +27,11 @@ func open_modal() -> void:
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.18)
 
+
 func close_modal() -> void:
 	visible = false
 	closed.emit()
+
 
 func get_settings() -> Dictionary:
 	return _store.data.duplicate()
@@ -52,6 +54,7 @@ func _build_ui() -> void:
 	center.add_child(panel)
 	_populate_panel(panel)
 
+
 func _populate_panel(panel: PanelContainer) -> void:
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 18)
@@ -65,6 +68,7 @@ func _populate_panel(panel: PanelContainer) -> void:
 	_build_fullscreen_row(vbox)
 	_build_buttons(vbox)
 
+
 func _build_sliders(vbox: VBoxContainer) -> void:
 	var vol_row: HBoxContainer = _make_slider_row("Volumen Maestro", 0.0, 1.0, 0.05)
 	_volume_slider = vol_row.get_meta("slider") as HSlider
@@ -76,9 +80,7 @@ func _build_sliders(vbox: VBoxContainer) -> void:
 	var sens_row: HBoxContainer = _make_slider_row("Sensibilidad Mouse", 0.0005, 0.006, 0.0002)
 	_sens_slider = sens_row.get_meta("slider") as HSlider
 	_sens_val = sens_row.get_meta("val_label") as Label
-	_sens_slider.value_changed.connect(
-		func(v: float) -> void: _sens_val.text = "%.4f" % v
-	)
+	_sens_slider.value_changed.connect(func(v: float) -> void: _sens_val.text = "%.4f" % v)
 	vbox.add_child(sens_row)
 
 
@@ -137,6 +139,7 @@ func _on_save_pressed() -> void:
 	_store.save_to_disk()
 	settings_applied.emit(get_settings())
 	close_modal()
+
 
 func _sync_controls() -> void:
 	_volume_slider.value = float(_store.data["master_volume"])
