@@ -1,23 +1,16 @@
 class_name DocmasitaStage
 extends SubViewportContainer
-## Escenario 3D transparente para animar doctormasita.glb estilo Tótem de la Inmortalidad.
+## Escenario 3D transparente donde la Docmasita aparece, gira y sale de la
+## pantalla (estilo Tótem de la Inmortalidad). Los nodos (SubViewport, cámara,
+## luces y el modelo) están en docmasita_effect.tscn (Stage); este script solo anima.
 
-const MODEL_PATH: String = "res://assets/models/doctormasita.glb"
-
-var _viewport: SubViewport
-var _cam: Camera3D
-var _pivot: Node3D
-var _spin_node: Node3D
-var _flash_light: OmniLight3D
 var _tween: Tween
 
-
-func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stretch = true
-	visible = false
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_build_viewport()
+@onready var _viewport: SubViewport = %Viewport
+@onready var _cam: Camera3D = %Cam
+@onready var _pivot: Node3D = %Pivot
+@onready var _spin_node: Node3D = %SpinNode
+@onready var _flash_light: OmniLight3D = %FlashLight
 
 
 ## Sube suave al centro (0.55s), tambalea + gira (1.0s) y sale a la izquierda con wobble.
@@ -46,81 +39,6 @@ func stop() -> void:
 		_tween.kill()
 	visible = false
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-
-
-func _build_viewport() -> void:
-	_viewport = SubViewport.new()
-	_viewport.transparent_bg = true
-	_viewport.own_world_3d = true
-	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	add_child(_viewport)
-	_cam = Camera3D.new()
-	_cam.position = Vector3(0.0, 0.0, 2.4)
-	_cam.fov = 45.0
-	_viewport.add_child(_cam)
-	_cam.make_current()
-	_add_lights()
-	_pivot = Node3D.new()
-	_viewport.add_child(_pivot)
-	_spin_node = Node3D.new()
-	_pivot.add_child(_spin_node)
-	_load_model()
-
-
-func _add_lights() -> void:
-	var env: Environment = Environment.new()
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.92, 0.94, 1.0)
-	env.ambient_light_energy = 0.55
-	var world_env: WorldEnvironment = WorldEnvironment.new()
-	world_env.environment = env
-	_viewport.add_child(world_env)
-	var key_light: DirectionalLight3D = DirectionalLight3D.new()
-	key_light.rotation_degrees = Vector3(-18.0, 20.0, 0.0)
-	key_light.light_energy = 1.1
-	_viewport.add_child(key_light)
-	_flash_light = OmniLight3D.new()
-	_flash_light.position = Vector3(0.0, 0.3, 2.0)
-	_flash_light.light_color = Color(0.70, 0.88, 1.0)
-	_viewport.add_child(_flash_light)
-
-
-func _load_model() -> void:
-	var packed: PackedScene = load(MODEL_PATH) as PackedScene
-	if packed == null:
-		return
-	var instance: Node3D = packed.instantiate() as Node3D
-	_spin_node.add_child(instance)
-	var bounds: AABB = _compute_bounds(instance)
-	var max_dim: float = maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
-	var ref_dim: float = bounds.size.y if bounds.size.y > 0.0001 else max_dim
-	if ref_dim <= 0.0001:
-		return
-	var scale_f: float = 1.0 / ref_dim
-	instance.scale = Vector3.ONE * scale_f
-	instance.position = -bounds.get_center() * scale_f
-
-
-func _compute_bounds(root: Node3D) -> AABB:
-	var total: AABB = AABB()
-	var has_mesh: bool = false
-	for child: Node in root.find_children("*", "MeshInstance3D", true, false):
-		var mi: MeshInstance3D = child as MeshInstance3D
-		if mi.mesh != null:
-			var box: AABB = _relative_xform(mi, root) * mi.mesh.get_aabb()
-			total = box if not has_mesh else total.merge(box)
-			has_mesh = true
-	return total
-
-
-func _relative_xform(node: Node3D, root: Node3D) -> Transform3D:
-	var xform: Transform3D = Transform3D.IDENTITY
-	var cur: Node = node
-	while cur != null and cur != root:
-		if cur is Node3D:
-			xform = (cur as Node3D).transform * xform
-		cur = cur.get_parent()
-	return xform
 
 
 func _apply_wobble(t: float) -> void:
