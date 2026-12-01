@@ -2,11 +2,12 @@ extends "res://features/levels/level_builder.gd"
 ## Nivel 2: La hacienda de ChuChus.
 ## Las piezas base vienen del constructor común (level_builder.gd) y el decorado
 ## lo genera tools/build_nivel2.gd. Este script gestiona la lógica del nivel:
-##   - Al empezar: instancia a General ChuChus en N2_BOSS_CHUCHUS.
+##   - Al empezar: instancia a General ChuChus en N2_BOSS_CHUCHUS y suma
+##     las balas extra de data/levels/nivel2_stats.tres.
 ##   - Al morir ChuChus: emite Events.level_completed("nivel2").
 
 const CHUCHUS_SCENE: String = "res://features/enemies/chuchus/chuchus.tscn"
-const BONUS_AMMO_NIVEL2: int = 150
+const STATS: LevelStats = preload("res://data/levels/nivel2_stats.tres")
 
 var _completed: bool = false
 
@@ -18,18 +19,11 @@ func _ready() -> void:
 	_grant_bonus_ammo.call_deferred()
 
 
-## Da 150 balas adicionales al protagonista al iniciar el Nivel 2.
+## Suma las balas extra del Nivel 2 al jugador. El máximo del fusil no cambia.
 func _grant_bonus_ammo() -> void:
 	var player: Node = get_tree().get_first_node_in_group("player")
-	if player == null:
-		return
-	var rifle: Rifle = player.get_node_or_null("CameraPivot/Rifle") as Rifle
-	if rifle == null or rifle.stats == null:
-		return
-	var local_stats: RifleStats = rifle.stats.duplicate() as RifleStats
-	local_stats.max_reserve = maxi(local_stats.max_reserve, rifle.in_reserve + BONUS_AMMO_NIVEL2)
-	rifle.stats = local_stats
-	rifle.add_ammo(BONUS_AMMO_NIVEL2)
+	if player != null and player.has_method("add_ammo"):
+		player.add_ammo(STATS.bonus_ammo)
 
 
 ## Instancia al jefe final sobre el marcador N2_BOSS_CHUCHUS.

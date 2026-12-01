@@ -73,6 +73,11 @@ func collect(item: PickupStats) -> bool:
 	return true
 
 
+## Suma balas a la reserva del fusil sin pasar del máximo (lo usa el Nivel 2).
+func add_ammo(amount: int) -> void:
+	_rifle.add_ammo(amount)
+
+
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
 ## por Events (el HUD escucha Events, no al jugador).
 func _setup_health() -> void:
