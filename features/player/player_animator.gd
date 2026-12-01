@@ -43,11 +43,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _dead:
 		return
-	if _action == "reload" and not _rifle.is_reloading():
+	if _action in ["reload", "reload_still"] and not _rifle.is_reloading():
 		_action = ""  # se canceló (por ejemplo, al cambiar de arma)
 	if _rifle.is_reloading() and _action in ["", "shoot"]:
+		# Quieto usa Reloading.fbx (reload_still); en movimiento usa Reload.fbx.
+		var reload_anim: String = "reload"
+		if _flat_speed() < MOVE_THRESHOLD and has_animation("reload_still"):
+			reload_anim = "reload_still"
 		# La animación dura más que la recarga: se acelera para que coincidan.
-		_play_action("reload", get_animation("reload").length / _rifle.stats.reload_time)
+		_play_action(reload_anim, get_animation(reload_anim).length / _rifle.stats.reload_time)
 	if _action != "":
 		return
 	if not _player.is_on_floor():
@@ -99,7 +103,7 @@ func _play_action(anim_name: String, speed: float = 1.0) -> void:
 		seek(0.0, true)
 
 
-## Crea un BoneAttachment3D en la mano derecha para el modelo melee.
+## Pone el cuchillo (Visual de Melee) en la mano derecha del esqueleto.
 func _setup_hand_attachment() -> void:
 	var sk_nodes: Array[Node] = get_parent().find_children("*", "Skeleton3D", true, false)
 	if sk_nodes.is_empty():
@@ -133,12 +137,7 @@ func _on_died() -> void:
 	play("die", BLEND_TIME)
 
 
+## Muestra el cuchillo solo cuando el arma activa es el cuerpo a cuerpo.
 func _on_player_weapon_changed(weapon_name: String) -> void:
 	if _melee_visual != null:
 		_melee_visual.visible = weapon_name == "melee"
-
-
-
-
-
-
