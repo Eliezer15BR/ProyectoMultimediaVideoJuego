@@ -55,7 +55,7 @@ La distancia de la cámara (3 m) y el hombro (0,5 m) están en el nodo `SpringAr
 ## Cómo cambiar X
 1. **Correr más rápido:** `player_stats.tres` → `run_speed`.
 2. **Saltar más alto:** `player_stats.tres` → `jump_velocity` (por ejemplo, 7).
-3. **Mouse más sensible:** `player_stats.tres` → `mouse_sensitivity` (más grande = más rápido).
+3. **Mouse más sensible:** el jugador lo cambia en Configuraciones (se guarda en `user://settings.cfg`). `player_stats.tres` → `mouse_sensitivity` es solo el valor por defecto si nunca se guardó (más grande = más rápido).
 4. **Poder mirar más arriba:** `player_stats.tres` → `pitch_max_degrees`.
 5. **Cámara más lejos:** `player.tscn` → `SpringArm3D` → `Spring Length`.
 6. **Cambiar el color del jugador:** `player.tscn` → `Visual` → Mesh → Material → `Albedo Color`.

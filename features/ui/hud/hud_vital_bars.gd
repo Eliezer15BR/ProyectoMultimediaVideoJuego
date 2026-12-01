@@ -92,10 +92,7 @@ func _create_row(icon_path: String, main_col: Color, ghost_col: Color) -> Dictio
 
 
 func _animate_bar(
-	main: ProgressBar,
-	ghost: ProgressBar,
-	target_pct: float,
-	prev_tween: Tween
+	main: ProgressBar, ghost: ProgressBar, target_pct: float, prev_tween: Tween
 ) -> Tween:
 	if prev_tween and prev_tween.is_valid():
 		prev_tween.kill()

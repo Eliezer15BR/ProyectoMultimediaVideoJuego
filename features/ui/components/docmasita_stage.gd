@@ -10,12 +10,15 @@ var _pivot: Node3D
 var _spin_node: Node3D
 var _flash_light: OmniLight3D
 var _tween: Tween
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stretch = true
 	visible = false
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_viewport()
+
 
 ## Sube suave al centro (0.55s), tambalea + gira (1.0s) y sale a la izquierda con wobble.
 func play_totem(flash_rect: ColorRect) -> void:
@@ -37,11 +40,13 @@ func play_totem(flash_rect: ColorRect) -> void:
 	_queue_spin_exit_step()
 	_tween.tween_callback(stop)
 
+
 func stop() -> void:
 	if _tween and _tween.is_valid():
 		_tween.kill()
 	visible = false
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
 
 func _build_viewport() -> void:
 	_viewport = SubViewport.new()
@@ -61,6 +66,7 @@ func _build_viewport() -> void:
 	_pivot.add_child(_spin_node)
 	_load_model()
 
+
 func _add_lights() -> void:
 	var env: Environment = Environment.new()
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -78,6 +84,7 @@ func _add_lights() -> void:
 	_flash_light.light_color = Color(0.70, 0.88, 1.0)
 	_viewport.add_child(_flash_light)
 
+
 func _load_model() -> void:
 	var packed: PackedScene = load(MODEL_PATH) as PackedScene
 	if packed == null:
@@ -93,6 +100,7 @@ func _load_model() -> void:
 	instance.scale = Vector3.ONE * scale_f
 	instance.position = -bounds.get_center() * scale_f
 
+
 func _compute_bounds(root: Node3D) -> AABB:
 	var total: AABB = AABB()
 	var has_mesh: bool = false
@@ -104,6 +112,7 @@ func _compute_bounds(root: Node3D) -> AABB:
 			has_mesh = true
 	return total
 
+
 func _relative_xform(node: Node3D, root: Node3D) -> Transform3D:
 	var xform: Transform3D = Transform3D.IDENTITY
 	var cur: Node = node
@@ -113,10 +122,12 @@ func _relative_xform(node: Node3D, root: Node3D) -> Transform3D:
 		cur = cur.get_parent()
 	return xform
 
+
 func _apply_wobble(t: float) -> void:
 	var enter_amp: float = lerpf(0.15, 1.0, smoothstep(0.0, 0.55, t))
 	var exit_amp: float = 1.0 - clampf((t - 1.55) / 0.60, 0.0, 1.0)
 	_pivot.rotation.z = sin(t * 9.5) * deg_to_rad(7.5) * enter_amp * exit_amp
+
 
 func _queue_enter_step(flash_rect: ColorRect) -> void:
 	_tw(_pivot, "position", Vector3.ZERO, 0.55, Tween.TRANS_CUBIC, Tween.EASE_OUT, false)
@@ -126,12 +137,22 @@ func _queue_enter_step(flash_rect: ColorRect) -> void:
 	_tween.parallel().tween_property(_flash_light, "light_energy", 1.1, 0.25)
 	_tween.parallel().tween_property(flash_rect, "color:a", 0.15, 0.22)
 
+
 func _queue_hold_step(flash_rect: ColorRect) -> void:
-	_tw(_spin_node, "rotation:y", deg_to_rad(40.0), 1.0, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, false)
+	_tw(
+		_spin_node,
+		"rotation:y",
+		deg_to_rad(40.0),
+		1.0,
+		Tween.TRANS_LINEAR,
+		Tween.EASE_IN_OUT,
+		false
+	)
 	_tw(_pivot, "scale", Vector3.ONE * 0.86, 1.0, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	_tween.parallel().tween_method(_apply_wobble, 0.55, 1.55, 1.00)
 	_tween.parallel().tween_property(_flash_light, "light_energy", 0.25, 0.60)
 	_tween.parallel().tween_property(flash_rect, "color:a", 0.0, 0.40)
+
 
 func _queue_spin_exit_step() -> void:
 	_tw(_pivot, "position", Vector3(-2.4, 0.0, 0.0), 0.80, Tween.TRANS_QUAD, Tween.EASE_IN, false)
@@ -140,9 +161,15 @@ func _queue_spin_exit_step() -> void:
 	_tw(_pivot, "scale", Vector3.ONE * 0.20, 0.80, Tween.TRANS_QUAD, Tween.EASE_IN)
 	_tween.parallel().tween_property(self, "modulate:a", 0.0, 0.45).set_delay(0.35)
 
+
 func _tw(
-	tgt: Node, prop: String, val: Variant, dur: float,
-	tr: Tween.TransitionType, es: Tween.EaseType, par: bool = true
+	tgt: Node,
+	prop: String,
+	val: Variant,
+	dur: float,
+	tr: Tween.TransitionType,
+	es: Tween.EaseType,
+	par: bool = true
 ) -> void:
 	var base: Tween = _tween.parallel() if par else _tween
 	base.tween_property(tgt, prop, val, dur).set_trans(tr).set_ease(es)

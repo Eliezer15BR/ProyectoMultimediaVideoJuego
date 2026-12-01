@@ -34,9 +34,9 @@ func _build_hud_scene() -> void:
 	hud.add_child(root_ctrl)
 	root_ctrl.owner = hud
 
-	var doc_packed: PackedScene = ResourceLoader.load(
-		PATH_DOCMASITA, "", ResourceLoader.CACHE_MODE_IGNORE
-	) as PackedScene
+	var doc_packed: PackedScene = (
+		ResourceLoader.load(PATH_DOCMASITA, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+	)
 	var doc_inst: Node = doc_packed.instantiate()
 	doc_inst.name = "DocmasitaEffect"
 	root_ctrl.add_child(doc_inst)
@@ -56,9 +56,9 @@ func _build_sandbox_scene() -> void:
 	sandbox.name = "UiSandboxTest"
 	sandbox.set_script(sandbox_script)
 
-	var hud_packed: PackedScene = ResourceLoader.load(
-		PATH_HUD, "", ResourceLoader.CACHE_MODE_IGNORE
-	) as PackedScene
+	var hud_packed: PackedScene = (
+		ResourceLoader.load(PATH_HUD, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+	)
 	var hud_inst: GameHud = hud_packed.instantiate() as GameHud
 	hud_inst.name = "GameHud"
 	hud_inst.auto_connect_events = false
