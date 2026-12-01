@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b2b0ebnto1tou"]
 
 [sub_resource type="Animation" id="Animation_7i0x6"]
 loop_mode = 1
