@@ -20,8 +20,8 @@ const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 ## Prefijo de los marcadores candidatos a Docmasita en niveles.json.
 const DOCMASITA_PREFIX: String = "N1_D"
 ## Monos que salen por los lados del mapa cada MONKEY_WAVE_INTERVAL segundos.
-const MONKEY_WAVE_COUNT: int = 6
-const MONKEY_WAVE_INTERVAL: float = 15.0
+const MONKEY_WAVE_COUNT: int = 4
+const MONKEY_WAVE_INTERVAL: float = 30.0
 
 var _leojobs_defeated: bool = false
 var _leojobs_spawned: bool = false
