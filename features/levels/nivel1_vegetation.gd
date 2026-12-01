@@ -15,15 +15,15 @@ const TREE_FILES: Array[String] = [
 const BUSH_FILE: String = "Bush_Common.gltf"
 
 ## Filas de selva a lo largo del nivel y separación entre filas (en Z), en metros.
-const ROWS: int = 100
+## (Menos filas y 2 anillos en vez de 3: la selva era lo que más bajaba los FPS.)
+const ROWS: int = 60
 const ROW_START_Z: float = 12.0
-const ROW_STEP_Z: float = 3.8
+const ROW_STEP_Z: float = 6.3
 ## Por cada anillo: [x mínima, variación de x, paso pseudoaleatorio, desfase z,
 ## escala base, paso de escala, ciclo de escala, paso de giro, proyecta sombra].
 const TREE_RINGS: Array[Array] = [
-	[27.0, 11, 7, 0.0, 2.0, 0.3, 4, 47, true],
-	[40.0, 12, 11, -1.8, 2.4, 0.4, 3, 73, false],
-	[55.0, 18, 13, -3.5, 2.8, 0.45, 4, 59, false],
+	[27.0, 11, 7, 0.0, 2.2, 0.3, 4, 47, true],
+	[42.0, 14, 11, -3.0, 2.8, 0.4, 3, 73, false],
 ]
 ## Arbustos entre anillos: [x mínima, variación, paso, desfase z, escala, paso, ciclo, giro].
 const BUSH_RINGS: Array[Array] = [
@@ -49,7 +49,7 @@ const TRUNK_HEIGHT: float = 4.4
 ## Largo (en Z) de cada tramo de selva: un MultiMesh por modelo y tramo.
 const CHUNK_LENGTH: float = 40.0
 ## Distancia (m) desde la cámara a la que un tramo deja de dibujarse.
-const VISIBLE_DISTANCE: float = 150.0
+const VISIBLE_DISTANCE: float = 110.0
 
 ## Transformaciones pendientes por "modelo:tramo" → Array[Transform3D].
 var _shadow_sets: Dictionary = {}

@@ -30,7 +30,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _hand_attach == null or _weapon == null or _enemy_root == null:
+	if not active or _hand_attach == null or _weapon == null or _enemy_root == null:
 		return
 	var hand_pos: Vector3 = _hand_attach.global_position
 	var hand_basis: Basis = _hand_attach.global_basis.orthonormalized()

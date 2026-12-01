@@ -39,9 +39,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _state == State.DEAD or stats == null:
 		return
+	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
+	if _is_asleep(player):
+		return
 	_apply_gravity(delta)
 	_attack_timer = maxf(_attack_timer - delta, 0.0)
-	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
 	match _state:
 		State.PATROL:
 			_play_anim("walk")
@@ -52,6 +54,21 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK:
 			_process_attack(player)
 	move_and_slide()
+
+
+## Si un enemigo que patrulla está a más de sleep_distance del jugador, "duerme":
+## no se mueve ni se anima (ahorra CPU; tan lejos no se ve). Al acercarse el
+## jugador, despierta solo. Los que ya persiguen o son seguidores nunca duermen.
+func _is_asleep(player: Node3D) -> bool:
+	var far: bool = (
+		player != null
+		and _state == State.PATROL
+		and follow_mode == FollowMode.NON_FOLLOWER
+		and _flat_distance_to(player.global_position) > stats.sleep_distance
+	)
+	if _anim != null:
+		_anim.active = not far
+	return far
 
 
 ## Hace que el enemigo empiece persiguiendo al jugador (lo usan las oleadas).
