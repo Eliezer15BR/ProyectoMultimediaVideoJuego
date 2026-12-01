@@ -61,12 +61,6 @@ func start_active_countdown(duration: float = 10.0) -> void:
 
 
 ## Reinicia el slot a su estado bloqueado inicial.
-func reset_slot() -> void:
-	_is_active = false
-	_remaining = 0.0
-	set_available(false)
-
-
 func _build_ui() -> void:
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -42,10 +42,6 @@ func _setup_modals() -> void:
 
 
 ## Devuelve la configuración actual almacenada en el modal.
-func get_current_settings() -> Dictionary:
-	return _settings_modal.get_settings()
-
-
 func _build_background() -> void:
 	var bg: TextureRect = TextureRect.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
