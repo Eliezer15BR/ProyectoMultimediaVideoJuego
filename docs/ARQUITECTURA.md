@@ -4,9 +4,9 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 
 ## Estado actual
 - `core/events.gd` (autoload `Events`): bus de señales globales.
-- `core/game.gd` (autoload `Game`): nivel actual, cambiar y reiniciar nivel.
+- `core/game.gd` (autoload `Game`): flujo entre menú principal, pantallas de carga, niveles y `FlowOverlay` persistente.
 - `core/health_component.gd` (`class_name HealthComponent`): vida y chaleco de cualquier entidad (contrato en `docs/contratos.md` sección 1).
-- `project.godot`: autoloads, capas de colisión con nombre.
+- `project.godot`: autoloads, `run/main_scene` (`main_menu.tscn`) y capas de colisión con nombre.
 
 ## Features
 | Feature | Dueño | Carpeta | Archivos principales | Estado |
@@ -29,6 +29,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | General ChuChus, fase 1 (persecución, melee y objetos lanzados) | edwin | `features/enemies/chuchus/` | `chuchus.gd`, `chuchus_thrower.gd`, `chuchus.tscn`, `chuchus_stats.gd`, `thrown_object.gd`, `thrown_visuals.gd`, `thrown_object.tscn`, `data/bosses/chuchus.tres`, `test/chuchus_test.{gd,tscn}`, `tools/{build_chuchus_scenes,chuchus_test_builder}.gd` | hecho |
 | General ChuChus, fases 2 y 3 (escudo, reservas, 8 refuerzos, rugido y +20%) | edwin | `features/enemies/chuchus/` | `chuchus_phases.gd`, `chuchus_reinforcements.gd`, `chuchus_phase_visuals.gd`, `chuchus_motion.gd`, nodo `ChuchusPhases` en `chuchus.tscn`, `data/bosses/chuchus.tres` | hecho |
 | Nivel 2: La hacienda de ChuChus (terreno, atardecer, props y jefe) | edwin | `features/levels/` | `nivel2.gd`, `nivel2.tscn`, `tools/build_nivel2.gd`, `tools/nivel2_decor.gd`, `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` (usa `level_builder.gd`; Player, HUD, botiquines, DropSpawner y spawn de ChuChus) | hecho |
+| Pantallas y flujo (menú completo, carga 5 s, pausa, Game Over y victoria) | edwin | `features/ui/`, `core/` | `core/game.gd`, `menu/main_menu.gd`, `screens/{help_modal,credits_modal,level_transition,pause_overlay,game_over_overlay,victory_overlay,flow_overlay}.gd`, `tools/build_screens_scenes.gd`, `project.godot` (`run/main_scene`) | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -60,6 +61,10 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Color o tamaño del escudo de Fase 2 y aura rojiza de Fase 3 | `features/enemies/chuchus/chuchus_phase_visuals.gd` | `set_phase_aura()` |
 | Atardecer, texturas, perímetro o helipuerto del Nivel 2 | `tools/nivel2_decor.gd` | `add_environment()`, `skin_level()`, `add_ground_details()`, `add_perimeter()` (y regenerar con `tools/build_nivel2.gd`) |
 | Helicóptero, reservas de planta, selva o cerros del Nivel 2 | `tools/nivel2_props.gd`, `tools/nivel2_horizon.gd` | `_add_helicopter()`, `_add_plant_reserves()`, `OUTER_PROPS`, `add_all()` (y regenerar con `tools/build_nivel2.gd`) |
+| Duración, textos o imágenes de las pantallas de carga | `features/ui/screens/level_transition.gd` | `MIN_DISPLAY_SECONDS`, diccionario `LEVEL_INFO` |
+| Controles mostrados en Ayuda o integrantes en Créditos | `features/ui/screens/help_modal.gd`, `credits_modal.gd` | constantes `CONTROLS_LIST`, `TEAM_CREDITS` |
+| Opciones o imágenes de Pausa, Game Over y Victoria | `features/ui/screens/{pause,game_over,victory}_overlay.gd`, `flow_overlay.gd` | `BG_PATH`, `_build_buttons_row()`, `_on_player_died()`, `_on_level_completed()` |
+| Escena inicial al pulsar F5 | `project.godot` | sección `[application]`, `run/main_scene` |
 
 ## Señales importantes (`Events`)
 `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed`, `player_died`, `enemy_died`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.
