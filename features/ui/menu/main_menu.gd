@@ -15,6 +15,7 @@ const MUSIC: SoundSet = preload("res://data/audio/music_menu.tres")
 var _settings_modal: SettingsModal
 var _help_modal: HelpModal
 var _credits_modal: CreditsModal
+var _is_starting: bool = false
 
 
 func _ready() -> void:
@@ -135,9 +136,12 @@ func _tween_btn_scale(btn: Button, target: Vector2) -> void:
 
 
 func _on_play_pressed() -> void:
+	if _is_starting:
+		return
 	play_requested.emit()
 	if not auto_start_game or get_tree().current_scene != self:
 		return
+	_is_starting = true
 	Game.start_game()
 
 
