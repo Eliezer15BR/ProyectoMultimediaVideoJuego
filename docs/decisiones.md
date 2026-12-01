@@ -14,20 +14,24 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 ## Valores de balance iniciales
 - **Jugador:** vida 100, chaleco 100 máx (empieza en 50). Velocidad: caminar 3, correr 6, agachado 1,5 m/s. Salto: impulso 5 m/s (unos 1,2 m). Docmasita: 10 s de inmunidad.
   - Ajustes técnicos (no del GDD, propuestos por el equipo): altura de pie 1,8 m y agachado 1,0 m; sensibilidad del mouse 0,002 rad/píxel; giro con el stick derecho 3 rad/s; mirar de -60° a +40°; cámara a 3 m detrás y 0,5 m al hombro. No se puede saltar agachado. En el aire se mantiene la velocidad del despegue (no se empieza a correr en pleno salto).
-- **Fusil:** 25 de daño, 6 disparos/s (automático), cargador 30, reserva inicial 90 (máx 180), recarga 2 s, alcance 60 m, disparo instantáneo con raycast.
+- **Fusil:** 25 de daño, 6 disparos/s (automático), cargador 30, reserva inicial 90 (máx 240), recarga 2 s, alcance 60 m, disparo instantáneo con raycast.
   - Apuntar (propuesto por el equipo, no del GDD): mantener `aim` baja el campo de visión de 75° a 50° de forma suave y el jugador camina (3 m/s) mientras apunta. Con el cargador vacío, al intentar disparar recarga solo.
 - **Cuerpo a cuerpo:** 20 de daño, 1 golpe cada 0,6 s, alcance 1,8 m.
 - **Enemigos comunes:** 60 de vida, detección 20 m (la pierden a 30 m).
   - Hombre con palo: 15 de daño, alcance 1,6 m, velocidad 2 / 4,5 m/s (patrulla / persecución), 1 golpe por segundo.
   - Armado: 10 por bala, alcance 25 m, 1 bala cada 1,2 s, bala a 40 m/s, velocidad 2 / 3,5 m/s. Se queda en su sitio y usa cobertura (Nivel 1).
   - Guardia: mismos valores que el armado, pero es un tipo distinto: refuerzo de élite que aparece en la fase 2 de ChuChus (Nivel 2).
-  - Mono: 12 por corte, alcance 1,4 m, 1 corte cada 0,8 s, velocidad 3 / 5,5 m/s.
-- **Leojobs:** 500 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m.
-- **ChuChus:** 1000 de vida, 4,5 m/s. Cuerpo a cuerpo 30 cada 1,2 s (alcance 2 m). Lanza un objeto cada 3 s a 20 m: molotov 35, caja 20, lata 10. Fase 2 a 500 de vida: aparecen 4 guardias y 4 monos y es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño (5,4 m/s y 36 de daño).
-  - Ajustes técnicos (no del GDD, propuestos por el equipo): detección en toda la arena 60 m; lanzamiento al azar con arco parabólico (velocidad base 18 m/s, gravedad 9,8 m/s², tiempo de vuelo entre 0,4 y 1,25 s); molotov con daño en área de radio 3,5 m. En Fase 2 (con escudo en reservas): rango de lanzamiento ×2 (40 m), detección de monos en toda la arena (80 m) y detección/disparo de guardias a 45 m.
+  - Mono: 15 por corte, alcance 1,4 m, 1 corte cada 0,8 s, velocidad 3 / 5,5 m/s.
+- **Leojobs:** 1000 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m.
+  - Segunda fase (propuesta por Leonel, PR #27): al llegar a 0 de vida se queda quieto e invulnerable 3 s, recupera los 1000 de vida y suelta 3 monos cada 15 s hasta morir.
+- **ChuChus:** 3000 de vida, 4,5 m/s. Cuerpo a cuerpo 30 cada 1,2 s (alcance 2 m). Lanza un objeto cada 3 s a 20 m: molotov 35, caja 20, lata 10. Fase 2 al vaciar su barra (0 de vida): aparecen 4 guardias y 4 monos y es invulnerable mientras queden vivos. Fase 3: recupera los 3000 de vida, +20% de velocidad y daño (5,4 m/s y 36 de daño).
+  - Oleadas (propuestas por Leonel, PR #27): en Fase 1 aparecen 5 hombres con palo a su alrededor al empezar y luego cada 30 s. En Fase 3 aparecen 5 monos al empezar la fase y luego cada 15 s. En Fase 3 solo lanza molotovs y sigue avanzando hacia el jugador mientras lanza (al 75 % de su velocidad).
+  - Ajustes técnicos (no del GDD, propuestos por el equipo): detección en toda la arena 60 m; lanzamiento al azar con arco parabólico (velocidad base 18 m/s, gravedad 9,8 m/s², tiempo de vuelo entre 0,4 y 1,25 s); molotov con daño en área de radio 2,4 m. En Fase 2 (con escudo en reservas): rango de lanzamiento ×2 (40 m), detección de monos en toda la arena (80 m) y detección/disparo de guardias a 45 m.
 - **Objetos:** balas 40% de probabilidad por enemigo (+15 a la reserva). Escudo 25% (+25 de chaleco). Botiquín: 3 por nivel, fijos (+40 de vida). Docmasita: 1 en el Nivel 1, en un punto al azar.
-  - Reglas (acordadas por el equipo): cada enemigo suelta **como mucho un objeto** (un solo número al azar: 0-40 % balas, 40-65 % escudo, resto nada). Si el jugador ya tiene el máximo (vida, chaleco o reserva 180), el objeto **no se recoge** y se queda en el suelo. Se recogen con E.
+  - Reglas (acordadas por el equipo): cada enemigo suelta **como mucho un objeto** (un solo número al azar: 0-40 % balas, 40-65 % escudo, resto nada). Si el jugador ya tiene el máximo (vida, chaleco o reserva 240), el objeto **no se recoge** y se queda en el suelo. Se recogen con E.
 - **Cada nivel empieza con:** vida 100, chaleco 50, cargador 30, reserva 90.
+  - Nivel 2: al empezar se suman 150 balas a la reserva (90 + 150 = 240, el máximo). La capacidad máxima (240) es fija para todo el juego y nunca cambia durante la partida.
+- **Oleadas de monos en el Nivel 1** (propuestas por Leonel, PR #27): cada 30 s salen 4 monos por los lados del camino, cerca del jugador, y lo persiguen.
 - **Enemigos por nivel:** Nivel 1 unos 14 (8 con palo, 6 armados) más Leojobs. Nivel 2: ChuChus y refuerzos de la fase 2.
 
 ## Enemigos
@@ -43,6 +47,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 
 ## Presentación
 - Pantallas: menú, ayuda, créditos, pausa, game over, victoria y transición entre niveles.
+  - Ajustes técnicos (propuestos por el equipo, editables en `data/ui/screens_flow.tres`): pantalla de carga de 5 s mínimos al iniciar cada nivel (`transition_min_seconds`), fade de modales de 0,18 s (`modal_fade_seconds`) y fade de pantallas completas de 0,35 s (`screen_fade_seconds`).
 - HUD: vida, chaleco, munición, arma actual, Docmasita y barra del jefe.
 - Cinemáticas (3): imágenes, texto y voz del narrador. Guion pendiente.
 - Música y audio: pendiente. Assets: por ahora placeholders.

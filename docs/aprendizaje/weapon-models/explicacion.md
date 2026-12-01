@@ -2,16 +2,17 @@
 
 ## Qué hace
 - **Fusil:** la caja gris que flotaba delante de la cámara se cambió por el modelo real **M4A1**, que va **en la mano derecha** de Eliseo y se mueve con cada animación (idle, correr, disparar, recargar).
-- **Cuerpo a cuerpo:** ya no aparece ningún cubo. El golpe se ve solo con la animación `melee` del personaje.
+- **Cuerpo a cuerpo:** el cubo se reemplazó por un cuchillo `Combat_Knife`, unido a la mano derecha. El golpe se ve con la animación `melee` del personaje.
 - Al cambiar de arma con Q, el M4A1 se oculta (cuerpo a cuerpo) o vuelve a aparecer (fusil).
 
-Ninguna lógica de las armas cambió: el fusil sigue disparando desde el centro de la cámara y el golpe sigue siendo un rayo corto desde el pecho.
+El cálculo del daño no depende de los modelos: el fusil sigue disparando desde el centro de la cámara y el golpe sigue siendo un rayo corto desde el pecho.
 
 ## Mapa de archivos
 - `features/weapons/rifle_model.tscn`: escena solo visual. Raíz `RifleModel` con un hijo `Visual` (instancia de `assets/inventario_assets/weapons/firearms/M4A1.fbx`). El `transform` de `Visual` decide dónde queda el arma en la mano.
 - `features/player/rifle_in_hand.gd` (`class_name RifleInHand`, extiende `BoneAttachment3D`): pega `rifle_model.tscn` al hueso `mixamorig_RightHand` y lo oculta o muestra según el arma.
 - `features/player/player.gd`: `_add_rifle_in_hand()` crea el componente dentro de `Visual/Armature/Skeleton3D` en `_ready()`.
-- `features/weapons/rifle.tscn` y `melee.tscn`: ya no tienen nodo `Visual` (el cubo).
+- `features/weapons/rifle.tscn`: conserva la lógica y el punto de disparo; el modelo M4A1 lo gestiona `RifleInHand`.
+- `features/weapons/melee.tscn`: instancia el cuchillo como `Visual`; `player_animator.gd` lo une al hueso `mixamorig_RightHand`.
 - `features/weapons/melee.gd`: se quitó `_play_punch()` (movía el cubo hacia delante al golpear).
 - `tools/build_rifle_model.gd`: script que generó `rifle_model.tscn` y quitó los dos cubos.
 
@@ -21,6 +22,7 @@ Ninguna lógica de las armas cambió: el fusil sigue disparando desde el centro 
 2. `RifleInHand._ready()` pone `bone_name = "mixamorig_RightHand"`. Un `BoneAttachment3D` copia cada frame la posición y el giro de ese hueso, así que todo lo que tenga dentro sigue a la mano.
 3. Después instancia `rifle_model.tscn` como hijo: el M4A1 aparece en la mano.
 4. Se conecta a `Events.player_weapon_changed`. `player.gd` `_equip()` emite `"rifle"` o `"melee"`; `_on_weapon_changed()` hace `visible = weapon_name == "rifle"`.
+5. Para melee, `player_animator.gd` crea otro `BoneAttachment3D` en el mismo hueso y reparenta el cuchillo bajo él, así sigue la mano en cada animación. Se muestra solo con el arma `melee` (`_on_player_weapon_changed()`).
 
 ## Por qué el `transform` de `Visual` tiene números raros
 El M4A1 viene con escalas internas grandes (mide unas 10 unidades) y el hueso de la mano de Mixamo está escalado a ~0,018. El `transform` de `Visual` en `rifle_model.tscn` combina tres cosas:

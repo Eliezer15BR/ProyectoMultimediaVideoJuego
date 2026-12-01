@@ -20,6 +20,8 @@ const JUMP_HOLD_TIME: float = 0.27
 var _action: String = ""
 var _dead: bool = false
 var _last_health: int = 0
+var _hand_attach: BoneAttachment3D
+var _melee_visual: Node3D
 
 @onready var _player: CharacterBody3D = owner
 @onready var _rifle: Rifle = owner.get_node("CameraPivot/Rifle")
@@ -34,6 +36,8 @@ func _ready() -> void:
 	_health.died.connect(_on_died)
 	_last_health = _health.max_health
 	animation_finished.connect(_on_animation_finished)
+	_setup_hand_attachment()
+	Events.player_weapon_changed.connect(_on_player_weapon_changed)
 
 
 func _process(_delta: float) -> void:
@@ -99,6 +103,23 @@ func _play_action(anim_name: String, speed: float = 1.0) -> void:
 		seek(0.0, true)
 
 
+## Pone el cuchillo (Visual de Melee) en la mano derecha del esqueleto.
+func _setup_hand_attachment() -> void:
+	var sk_nodes: Array[Node] = get_parent().find_children("*", "Skeleton3D", true, false)
+	if sk_nodes.is_empty():
+		return
+	var sk: Skeleton3D = sk_nodes[0] as Skeleton3D
+	if sk.find_bone("mixamorig_RightHand") == -1:
+		return
+	_hand_attach = BoneAttachment3D.new()
+	_hand_attach.bone_name = "mixamorig_RightHand"
+	sk.add_child(_hand_attach)
+	_melee_visual = _melee.get_node_or_null("Visual") as Node3D
+	if _melee_visual != null:
+		_melee_visual.reparent(_hand_attach, false)
+		_melee_visual.position = Vector3.ZERO
+
+
 func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == _action:
 		_action = ""
@@ -114,3 +135,9 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 func _on_died() -> void:
 	_dead = true
 	play("die", BLEND_TIME)
+
+
+## Muestra el cuchillo solo cuando el arma activa es el cuerpo a cuerpo.
+func _on_player_weapon_changed(weapon_name: String) -> void:
+	if _melee_visual != null:
+		_melee_visual.visible = weapon_name == "melee"

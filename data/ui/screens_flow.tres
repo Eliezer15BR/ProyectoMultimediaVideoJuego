@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ScreenFlowConfig" format=3]
+
+[ext_resource type="Script" path="res://features/ui/screens/screen_flow_config.gd" id="1_screen_flow_config"]
+
+[resource]
+script = ExtResource("1_screen_flow_config")
+transition_min_seconds = 5.0
+modal_fade_seconds = 0.18
+screen_fade_seconds = 0.35

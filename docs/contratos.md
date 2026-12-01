@@ -59,8 +59,10 @@ La escena raíz de cada enemigo es un `CharacterBody3D` con hijos `HealthCompone
 `features/levels/level_builder.gd` (dueño: Edwin) lee `data/levels/niveles.json` para un nivel y genera: suelo y zonas, coberturas, `Marker3D` por cada spawn con su ID como nombre y disparadores. Lo usan el Nivel 1 (Leonel) y el Nivel 2 (Edwin).
 - Las escenas de nivel son `features/levels/nivel1.tscn` y `nivel2.tscn` (ya referenciadas en `core/game.gd`).
 - Cuando una escena de nivel ya está generada, **la escena manda** sobre el JSON.
+- Para dar balas al jugador, un nivel llama `player.add_ammo(cantidad)` (llamada hacia abajo). Nunca busca nodos internos del jugador (`CameraPivot/Rifle`) ni cambia sus `stats`. El máximo del fusil se respeta siempre.
+- Para que un enemigo recién creado persiga al jugador, se llama `enemigo.start_chase()`; nunca se cambia `_state` desde fuera.
 ## 6. Valores de balance
-Siempre en archivos `.tres` por feature: `data/weapons/`, `data/enemies/`, `data/bosses/`, `data/pickups/`. Los valores salen de `docs/decisiones.md`. Cada dueño define su propia clase de recurso dentro de su carpeta de feature.
+Siempre en archivos `.tres` por feature: `data/weapons/`, `data/enemies/`, `data/bosses/`, `data/pickups/`, `data/levels/` (`LevelStats`: oleadas de monos y balas extra por nivel). Los valores salen de `docs/decisiones.md`. Cada dueño define su propia clase de recurso dentro de su carpeta de feature.
  
 ## 7. Controles y capas
 - Solo acciones del Input Map de `docs/controles.md`.

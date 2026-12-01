@@ -12,7 +12,7 @@ extends Resource
 ## Balas de reserva al empezar el nivel.
 @export var start_reserve: int = 90
 ## Máximo de balas que se pueden llevar en reserva.
-@export var max_reserve: int = 180
+@export var max_reserve: int = 240
 ## Segundos que tarda en recargar.
 @export var reload_time: float = 2.0
 ## Hasta dónde llega la bala, en metros.

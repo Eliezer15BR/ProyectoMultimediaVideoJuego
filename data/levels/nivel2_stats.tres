@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelStats" format=3]
+
+[ext_resource type="Script" path="res://features/levels/level_stats.gd" id="1_level_stats"]
+
+[resource]
+script = ExtResource("1_level_stats")
+monkey_wave_count = 0
+monkey_wave_interval = 30.0
+bonus_ammo = 150

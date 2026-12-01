@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_tu66a")
+max_reserve = 240

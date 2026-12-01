@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://features/weapons/melee.gd" id="1_hd7d4"]
 [ext_resource type="Resource" path="res://data/weapons/melee.tres" id="2_2spxo"]
+[ext_resource type="PackedScene" uid="uid://blk4ybk74rtgl" path="res://assets/inventario_assets/weapons/melee_weapons_pack/Combat_Knife/Combat_Knife.fbx" id="3_knife"]
 
 [node name="Melee" type="Node3D" unique_id=805534469]
 script = ExtResource("1_hd7d4")
@@ -9,3 +10,6 @@ stats = ExtResource("2_2spxo")
 
 [node name="CooldownTimer" type="Timer" parent="." unique_id=760247630]
 one_shot = true
+
+[node name="Visual" type="Node3D" parent="." unique_id=2078292501 instance=ExtResource("3_knife")]
+transform = Transform3D(0.08, 0, 0, 0, -3.49691e-09, 0.08, 0, -0.08, -3.49691e-09, 0, 0, 0)

@@ -11,6 +11,9 @@ config_version=5
 [application]
 
 config/name="ProyectoMultimedia"
+; [INICIO edwin/screens-flow] Escena principal para iniciar el juego desde el Menú Principal
+run/main_scene="res://features/ui/menu/main_menu.tscn"
+; [FIN edwin/screens-flow]
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

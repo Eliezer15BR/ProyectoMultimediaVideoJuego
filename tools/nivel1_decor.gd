@@ -53,18 +53,40 @@ static func cover_material(type: String) -> StandardMaterial3D:
 static func add_environment(root: Node3D) -> void:
 	var light: DirectionalLight3D = DirectionalLight3D.new()
 	light.name = "DirectionalLight3D"
-	light.rotation_degrees = Vector3(-50, 35, 0)
+	light.rotation_degrees = Vector3(-42, 35, 0)
+	light.light_color = Color(1.0, 0.90, 0.68)
+	light.light_energy = 1.65
 	light.shadow_enabled = true
-	light.light_energy = 1.2
+	light.directional_shadow_max_distance = 160.0
+	light.directional_shadow_blend_splits = true
 	root.add_child(light)
+	var world_env: WorldEnvironment = WorldEnvironment.new()
+	world_env.name = "WorldEnvironment"
+	world_env.environment = _make_environment()
+	root.add_child(world_env)
+
+
+## Cielo de selva, luz ambiente, niebla verdosa y un poco más de color.
+static func _make_environment() -> Environment:
+	var sky_mat: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.14, 0.40, 0.58)
+	sky_mat.sky_horizon_color = Color(0.42, 0.62, 0.46)
+	sky_mat.ground_bottom_color = Color(0.08, 0.16, 0.08)
+	sky_mat.ground_horizon_color = Color(0.28, 0.45, 0.25)
 	var env: Environment = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = Sky.new()
-	env.sky.sky_material = ProceduralSkyMaterial.new()
-	var world_env: WorldEnvironment = WorldEnvironment.new()
-	world_env.name = "WorldEnvironment"
-	world_env.environment = env
-	root.add_child(world_env)
+	env.sky.sky_material = sky_mat
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.52
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.30, 0.48, 0.34)
+	env.fog_density = 0.0042
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.08
+	env.adjustment_saturation = 1.22
+	return env
 
 
 ## Camino de tierra: un segmento plano entre cada par de puntos del JSON.

@@ -7,7 +7,8 @@ Con **Q** (`switch_weapon`) cambias entre el fusil y el cuerpo a cuerpo. Con el 
 | Archivo | Para qué |
 |---|---|
 | `features/weapons/melee_stats.gd` / `data/weapons/melee.tres` | Valores: `damage`, `cooldown`, `max_range`. |
-| `features/weapons/melee.gd` / `melee.tscn` | `Melee` > `CooldownTimer`, `Visual` (cubito color piel). |
+| `features/weapons/melee.gd` / `melee.tscn` | `Melee` > `CooldownTimer`, `Visual` (cuchillo `Combat_Knife`). |
+| `features/player/player_animator.gd` | Une el cuchillo a `mixamorig_RightHand` con un `BoneAttachment3D`. |
 | `features/player/player.gd` | `_unhandled_input` (Q) y `_equip()`. |
 | `core/events.gd` | Señal nueva `player_weapon_changed(weapon_name)`. |
 
@@ -18,7 +19,7 @@ Con **Q** (`switch_weapon`) cambias entre el fusil y el cuerpo a cuerpo. Con el 
 4. **`CooldownTimer`.** Al golpear arranca 0,6 s; mientras corre, `try_hit()` sale sin hacer nada.
 5. **`set_process(false)` para "apagar" un arma.** Cada arma lee el clic en su `_process`. `_equip()` deja `visible` y `set_process(true)` solo en el arma elegida, así un clic no dispara y golpea a la vez. Si cambias de arma durante una recarga, **se cancela**: `_equip()` llama `_rifle.cancel_reload()`, que hace `ReloadTimer.stop()`. Hace falta porque el `ReloadTimer` es un nodo aparte y seguiría contando aunque el fusil no procese. `stop()` no emite `timeout`, así que no se mueven balas.
 6. **El nombre del arma.** `weapon.name.to_lower()` convierte el nombre del nodo (`Rifle`, `Melee`) en `"rifle"` o `"melee"`, que es lo que recibe el HUD.
-7. **El `Tween` del golpe.** `create_tween()` mueve el cubito hacia adelante 0,3 m en 0,08 s y lo devuelve. Es solo visual, para que se note el golpe hasta que haya animaciones.
+7. **Cómo se ve el golpe.** El cuchillo va en la mano y el golpe se ve con la animación `melee` del personaje (`melee.gd` emite `swung` y `player_animator.gd` la reproduce). Es solo visual; el alcance real sigue siendo el rayo de 1,8 m.
 
 ## Cómo probar
-En `player_test.tscn`, con F6: abajo verás `Arma: rifle`. Pulsa Q (cambia a `melee` y aparece el cubito), acércate a un blanco a menos de 1,8 m y haz clic. Cada golpe lo pone un poco más rojo y desaparece al 5.º (100 / 20 = 5).
+En `player_test.tscn`, con F6: abajo verás `Arma: rifle`. Pulsa Q (cambia a `melee` y aparece el cuchillo), acércate a un blanco a menos de 1,8 m y haz clic. Cada golpe lo pone un poco más rojo y desaparece al 5.º (100 / 20 = 5).
