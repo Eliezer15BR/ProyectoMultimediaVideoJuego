@@ -24,13 +24,15 @@ static func play_3d(sound: SoundSet, position: Vector3, parent: Node) -> void:
 
 ## Sonido sin posición (interfaz, jugador): se oye igual en todas partes.
 ## Cuelga de la raíz del árbol para que no se corte al cambiar de escena.
-static func play_2d(sound: SoundSet, parent: Node) -> void:
+## Devuelve el reproductor por si hay que cortarlo antes (por ejemplo, la recarga).
+static func play_2d(sound: SoundSet, parent: Node) -> AudioStreamPlayer:
 	if sound == null or parent == null or not parent.is_inside_tree():
-		return
+		return null
 	var player: AudioStreamPlayer = _make_player(sound)
 	player.finished.connect(player.queue_free)
 	parent.get_tree().root.add_child(player)
 	player.play()
+	return player
 
 
 ## Sonido en bucle (música, viento) como hijo de parent: se detiene cuando
