@@ -15,7 +15,7 @@ Fuente de verdad para construir los niveles en Godot 4.7.2. Los datos exactos es
 5. Triggers: `Area3D` con `CollisionShape3D` del tamaño indicado.
 6. Límites: muros invisibles (`StaticBody3D`) en los límites `x` y `z` del nivel.
 7. Todo es provisional: el compañero de assets reemplazará las cajas por modelos sin tocar la lógica.
-8. Docmasita: al iniciar el Nivel 1, elegir al azar UNO de los `docmasita_candidatos` y colocar ahí la estatua.
+8. Docmasita: al iniciar el Nivel 1, elegir al azar UNO de los 3 `docmasita_candidatos` (izquierda, derecha y llegando al final) y colocar ahí la estatua.
 
 ## Nivel 1: Infiltración en el Chapare
 Recorrido de unos 350 m, de abajo hacia arriba en el dibujo. Camino de tierra de 8 m de ancho (`camino_tierra`).
@@ -27,7 +27,7 @@ Recorrido de unos 350 m, de abajo hacia arriba en el dibujo. Camino de tierra de
 | N1_Z3 | Pueblo | (0, -245) | 90 x 90 | 2 palo; 3 armado | 10 |
 | N1_Z4 | Puerta de la hacienda | (0, -320) | 70 x 60 | 1 leojobs | 6 |
 
-Totales: 14 enemigos comunes (8 con palo, 6 armados) + Leojobs, 3 botiquines, 5 posiciones posibles de la Docmasita.
+Totales: 14 enemigos comunes (8 con palo, 6 armados) + Leojobs, 3 botiquines, 3 posiciones posibles de la Docmasita.
 
 Flujo: el jugador empieza en `N1_T_START`. Al cruzar `N1_T_LEOJOBS` aparece Leojobs. Al derrotarlo y llegar a `N1_T_FIN` (puerta de la hacienda) se pasa a la cinemática 2 y al Nivel 2.
 Supuesto: el GDD lista como objetivos llegar a la puerta y derrotar a Leojobs; aquí la pelea ocurre justo frente a la puerta.
