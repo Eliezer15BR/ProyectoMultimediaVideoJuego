@@ -70,6 +70,7 @@ static func _spawn_one(
 	enemy.position = pos
 	enemy.add_to_group(group_name)
 	SpawnLimit.register(enemy)
+	enemy.set("follow_mode", EnemyBase.FollowMode.FOLLOWER)
 	scene.add_child(enemy)
 	return 1
 

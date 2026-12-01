@@ -73,6 +73,7 @@ func _spawn_wave() -> void:
 		angle += randf_range(-RING_ANGLE_JITTER, RING_ANGLE_JITTER)
 		var enemy: Node3D = packed.instantiate() as Node3D
 		SpawnLimit.register(enemy)
+		enemy.set("follow_mode", EnemyBase.FollowMode.FOLLOWER)
 		level_root.add_child(enemy)
 		var offset: Vector3 = Vector3(cos(angle), 0.0, sin(angle)) * _radius
 		enemy.global_position = _boss.global_position + offset + Vector3.UP * SPAWN_HEIGHT

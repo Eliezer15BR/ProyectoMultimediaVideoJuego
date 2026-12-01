@@ -35,6 +35,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
 - **Enemigos por nivel:** Nivel 1 unos 14 (8 con palo, 6 armados) más Leojobs. Nivel 2: ChuChus y refuerzos de la fase 2.
 - **Tope de enemigos generados:** nunca hay más de 5 enemigos generados vivos a la vez (oleadas de monos y refuerzos de jefes; los del mapa no cuentan). La Fase 2 de ChuChus saca hasta 5 refuerzos alternando guardia y mono (`SpawnLimit.MAX_ALIVE`).
 - **Rodear al jugador:** cada enemigo persigue un punto propio a `flank_radius` (1,2 m) del jugador en un ángulo al azar, así llegan por lados distintos. Leojobs usa 0 (va directo).
+- **Seguidor / no seguidor:** cada enemigo tiene `follow_mode` (Inspector). `NON_FOLLOWER` (no seguidor, por defecto) patrulla y solo persigue si te detecta. `FOLLOWER` (seguidor) te persigue siempre, a cualquier distancia; un armado seguidor camina hasta tenerte a tiro. Los generados en el Nivel 2 (oleadas y refuerzos de ChuChus) son seguidores.
 
 ## Enemigos
 - Mismos atributos base; cambia el arma. Excepción propuesta: los monos son más rápidos.

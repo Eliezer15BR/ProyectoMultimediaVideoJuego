@@ -4,8 +4,13 @@ extends CharacterBody3D
 ## Usa una máquina de estados simple con enum y match.
 
 enum State { PATROL, CHASE, ATTACK, DEAD }
+## NON_FOLLOWER (no seguidor): patrulla y solo persigue si te detecta.
+## FOLLOWER (seguidor): sabe dónde estás y te persigue siempre, a cualquier distancia.
+enum FollowMode { NON_FOLLOWER, FOLLOWER }
 
 @export var stats: EnemyStats
+## Se elige en el Inspector o lo pone quien genera al enemigo.
+@export var follow_mode: FollowMode = FollowMode.NON_FOLLOWER
 
 var _state: State = State.PATROL
 var _spawn_position: Vector3 = Vector3.ZERO
@@ -78,7 +83,7 @@ func _apply_gravity(delta: float) -> void:
 
 ## Camina entre puntos aleatorios cerca del origen hasta detectar al jugador.
 func _process_patrol(player: Node3D) -> void:
-	if player != null and _flat_distance_to(player.global_position) <= stats.detection_range:
+	if player != null and _in_range(player, stats.detection_range):
 		_state = State.CHASE
 		return
 	if _flat_distance_to(_patrol_target) <= 0.4:
@@ -86,15 +91,22 @@ func _process_patrol(player: Node3D) -> void:
 	_move_towards(_patrol_target, stats.patrol_speed)
 
 
+## true si el jugador está a menos de max_distance metros. Un seguidor siempre lo tiene en rango.
+func _in_range(player: Node3D, max_distance: float) -> bool:
+	if follow_mode == FollowMode.FOLLOWER:
+		return true
+	return _flat_distance_to(player.global_position) <= max_distance
+
+
 ## Persigue al jugador hasta alcanzarlo o perderlo por distancia.
 func _process_chase(player: Node3D) -> void:
 	if player == null:
 		_state = State.PATROL
 		return
-	var distance: float = _flat_distance_to(player.global_position)
-	if distance > stats.lose_target_range:
+	if not _in_range(player, stats.lose_target_range):
 		_state = State.PATROL
 		return
+	var distance: float = _flat_distance_to(player.global_position)
 	if distance <= stats.attack_range:
 		_state = State.ATTACK
 		_stop_horizontal()
