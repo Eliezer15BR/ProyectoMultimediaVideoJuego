@@ -16,7 +16,7 @@ const ROAR_FALLBACK_TIME: float = 2.0
 const CLUB_SCENE: String = "res://features/enemies/club/club.tscn"
 const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 const PHASE1_CLUB_COUNT: int = 5
-const PHASE1_CLUB_INTERVAL: float = 20.0
+const PHASE1_CLUB_INTERVAL: float = 30.0
 const PHASE3_MONKEY_COUNT: int = 5
 const PHASE3_MONKEY_INTERVAL: float = 15.0
 
