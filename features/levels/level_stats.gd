@@ -9,3 +9,13 @@ extends Resource
 @export var monkey_wave_interval: float = 30.0
 ## Balas que se suman a la reserva al empezar el nivel (respeta el máximo del fusil).
 @export var bonus_ammo: int = 0
+
+@export_group("Audio")
+## Música de fondo del nivel (en bucle).
+@export var music: SoundSet
+## Música que reemplaza a la anterior cuando el jefe entra en su Fase 3 (opcional).
+@export var boss_phase3_music: SoundSet
+## Sonido ambiente en bucle (opcional), por ejemplo el viento de la selva.
+@export var ambient: SoundSet
+## Pasos del jugador en este nivel (hierba o concreto).
+@export var footstep_sound: SoundSet

@@ -14,6 +14,7 @@ var _completed: bool = false
 
 func _ready() -> void:
 	super._ready()
+	add_child(LevelAudio.new(STATS))
 	Events.enemy_died.connect(_on_enemy_died)
 	_spawn_chuchus()
 	_grant_bonus_ammo.call_deferred()
