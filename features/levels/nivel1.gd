@@ -1,8 +1,8 @@
-extends "res://features/levels/level_builder.gd"
+extends Node3D
 ## Nivel 1: Infiltración en el Chapare.
-## Las piezas (suelo, zonas, coberturas, marcadores, triggers y muros) las
-## crea el constructor común (level_builder.gd) desde niveles.json.
-## Este script solo añade lo propio del Nivel 1:
+## Las piezas (suelo, zonas, coberturas, marcadores, triggers y muros) ya están
+## guardadas en nivel1.tscn, con los IDs de niveles.json como nombre.
+## Este script solo añade la lógica del Nivel 1:
 ##   - Al empezar: pone un enemigo en cada marcador de enemigo y la Docmasita
 ##     en UNO de sus candidatos al azar (docs/decisiones.md).
 ##   N1_T_LEOJOBS → aparece Leojobs en N1_BOSS_LEOJOBS (una sola vez)
@@ -40,7 +40,6 @@ var _monkey_wave_timer: Timer = null
 
 
 func _ready() -> void:
-	super._ready()
 	add_child(LevelAudio.new(STATS))
 	$N1_T_LEOJOBS.body_entered.connect(_on_leojobs_trigger_entered)
 	$N1_T_FIN.body_entered.connect(_on_fin_trigger_entered)

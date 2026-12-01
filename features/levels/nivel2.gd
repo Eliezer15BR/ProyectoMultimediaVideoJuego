@@ -1,7 +1,7 @@
-extends "res://features/levels/level_builder.gd"
+extends Node3D
 ## Nivel 2: La hacienda de ChuChus.
-## Las piezas base vienen del constructor común (level_builder.gd) y el decorado
-## lo genera tools/build_nivel2.gd. Este script gestiona la lógica del nivel:
+## Las piezas y el decorado ya están guardados en nivel2.tscn, con los IDs de
+## niveles.json como nombre. Este script gestiona la lógica del nivel:
 ##   - Al empezar: instancia a General ChuChus en N2_BOSS_CHUCHUS y suma
 ##     las balas extra de data/levels/nivel2_stats.tres.
 ##   - Al morir ChuChus: emite Events.level_completed("nivel2").
@@ -13,7 +13,6 @@ var _completed: bool = false
 
 
 func _ready() -> void:
-	super._ready()
 	add_child(LevelAudio.new(STATS))
 	Events.enemy_died.connect(_on_enemy_died)
 	_spawn_chuchus()
