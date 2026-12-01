@@ -118,4 +118,4 @@ func _spawn_ambient_monkeys() -> void:
 		add_child(m)
 		m.global_position = Vector3(x, 0.1, z)
 		if player != null:
-			m._state = EnemyBase.State.CHASE
+			m.start_chase()
