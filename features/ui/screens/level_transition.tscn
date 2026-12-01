@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cc8eghxkw4wea"]
+
+[ext_resource type="Script" uid="uid://d1joy4jtk03i4" path="res://features/ui/screens/level_transition.gd" id="1_5ja1k"]
+
+[node name="LevelTransition" type="Control" unique_id=1082706180]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_5ja1k")

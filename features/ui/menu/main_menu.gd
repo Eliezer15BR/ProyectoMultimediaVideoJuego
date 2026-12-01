@@ -8,24 +8,35 @@ signal settings_changed(settings: Dictionary)
 const BG_PATH: String = "res://assets/ui_assets/images/img_menu.png"
 const TITLE_SHADER: String = "res://features/ui/shaders/title_gradient.gdshader"
 
-## Si es true, al pulsar Jugar llama automáticamente a Game.restart_game().
-@export var auto_start_game: bool = false
+## Si es true y el menú es la escena principal, Jugar inicia el flujo con Game.
+@export var auto_start_game: bool = true
 
-var _play_button: Button
-var _settings_button: Button
 var _settings_modal: SettingsModal
+var _help_modal: HelpModal
+var _credits_modal: CreditsModal
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_settings_modal = SettingsModal.new()
-	_settings_modal.settings_applied.connect(_on_settings_applied)
+	if get_tree().current_scene == self:
+		get_tree().paused = false
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_setup_modals()
 	_build_background()
 	_build_left_column()
 	add_child(_settings_modal)
+	add_child(_help_modal)
+	add_child(_credits_modal)
 	modulate.a = 0.0
 	var tw: Tween = create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.35)
+
+
+func _setup_modals() -> void:
+	_settings_modal = SettingsModal.new()
+	_settings_modal.settings_applied.connect(_on_settings_applied)
+	_help_modal = HelpModal.new()
+	_credits_modal = CreditsModal.new()
 
 
 ## Devuelve la configuración actual almacenada en el modal.
@@ -51,7 +62,7 @@ func _build_left_column() -> void:
 	UiThemeHelper.set_box_rect(left_area, Vector4(0.0, 0.0, 0.5, 1.0), Vector4.ZERO)
 	add_child(left_area)
 	var col: VBoxContainer = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 36)
+	col.add_theme_constant_override("separation", 24)
 	left_area.add_child(col)
 	_build_title_block(col)
 	_build_buttons_block(col)
@@ -91,16 +102,21 @@ func _build_buttons_block(parent: VBoxContainer) -> void:
 	var btn_center: CenterContainer = CenterContainer.new()
 	parent.add_child(btn_center)
 	var btn_box: VBoxContainer = VBoxContainer.new()
-	btn_box.add_theme_constant_override("separation", 14)
+	btn_box.add_theme_constant_override("separation", 10)
 	btn_center.add_child(btn_box)
-	_play_button = UiThemeHelper.make_tactical_button("JUGAR", true)
-	_play_button.pressed.connect(_on_play_pressed)
-	_attach_hover_anim(_play_button)
-	btn_box.add_child(_play_button)
-	_settings_button = UiThemeHelper.make_tactical_button("CONFIGURACIONES", false)
-	_settings_button.pressed.connect(_settings_modal.open_modal)
-	_attach_hover_anim(_settings_button)
-	btn_box.add_child(_settings_button)
+	_add_menu_btn(btn_box, "JUGAR", true, _on_play_pressed)
+	_add_menu_btn(btn_box, "AYUDA", false, _help_modal.open_modal)
+	_add_menu_btn(btn_box, "CONFIGURACIONES", false, _settings_modal.open_modal)
+	_add_menu_btn(btn_box, "CRÉDITOS", false, _credits_modal.open_modal)
+	_add_menu_btn(btn_box, "SALIR", false, _on_quit_pressed)
+
+
+func _add_menu_btn(parent: VBoxContainer, text: String, primary: bool, cb: Callable) -> void:
+	var btn: Button = UiThemeHelper.make_tactical_button(text, primary)
+	btn.custom_minimum_size = Vector2(280.0, 50.0 if primary else 44.0)
+	btn.pressed.connect(cb)
+	_attach_hover_anim(btn)
+	parent.add_child(btn)
 
 
 func _attach_hover_anim(btn: Button) -> void:
@@ -118,11 +134,13 @@ func _tween_btn_scale(btn: Button, target: Vector2) -> void:
 
 func _on_play_pressed() -> void:
 	play_requested.emit()
-	if not auto_start_game:
+	if not auto_start_game or get_tree().current_scene != self:
 		return
-	var game: Node = get_node_or_null("/root/Game")
-	if game != null and game.has_method("restart_game"):
-		game.call("restart_game")
+	Game.start_game()
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
 
 
 func _on_settings_applied(settings: Dictionary) -> void:
