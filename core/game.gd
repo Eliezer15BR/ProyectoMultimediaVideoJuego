@@ -19,6 +19,12 @@ func _ready() -> void:
 	add_child(_flow_overlay)
 
 
+## Atajo skip_level (F12): en el Nivel 1 salta directo al Nivel 2.
+func _process(_delta: float) -> void:
+	if current_level_id == "nivel1" and Input.is_action_just_pressed("skip_level"):
+		change_level("nivel2")
+
+
 ## Inicia una partida nueva desde el Nivel 1 pasando por su pantalla de carga.
 func start_game() -> void:
 	change_level("nivel1")

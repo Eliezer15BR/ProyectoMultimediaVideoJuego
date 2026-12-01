@@ -28,7 +28,7 @@ func _ready() -> void:
 	_phases.phase2_throw_requested.connect(_begin_throw)
 	_phases.roar_finished.connect(_transition_if.bind(State.PHASE_ROAR, State.CHASE))
 	if stats != null:
-		_health.max_health = stats.max_health
+		_health.max_health = stats.phase1_health
 		_health.reset()
 		_thrower.setup(stats, _anim, _throw_origin)
 		_phases.setup(self, stats, _health, _anim)

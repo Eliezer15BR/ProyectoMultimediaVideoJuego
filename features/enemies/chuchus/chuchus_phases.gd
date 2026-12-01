@@ -140,6 +140,7 @@ func _spawn_reinforcements() -> void:
 
 func _enter_phase3() -> void:
 	phase = 3
+	_health.max_health = _stats.max_health
 	_health.reset()
 	_health.invulnerable = false
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 3)

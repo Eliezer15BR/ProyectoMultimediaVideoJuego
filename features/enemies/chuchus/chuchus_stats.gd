@@ -6,6 +6,8 @@ extends Resource
 @export_group("Vida y movimiento")
 ## Vida máxima de ChuChus (docs/decisiones.md: 3000). En Fase 3 la recupera entera.
 @export var max_health: int = 3000
+## Vida con la que empieza en Fase 1 (barra llena). En Fase 3 sube a max_health.
+@export var phase1_health: int = 1000
 ## Velocidad de persecución en fase 1, en m/s (docs/decisiones.md: 4.5).
 @export var move_speed: float = 4.5
 ## Distancia máxima a la que detecta al jugador en la arena, en metros.
