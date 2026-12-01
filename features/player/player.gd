@@ -31,6 +31,7 @@ func _ready() -> void:
 	_equip(_rifle)
 	_add_docmasita_power()
 	_add_rifle_in_hand()
+	add_child(PlayerSounds.new())
 	# Diferido: el HUD está más abajo en la escena y aún no escucha.
 	_announce_state.call_deferred()
 
@@ -184,6 +185,11 @@ func _add_docmasita_power() -> void:
 	power.health = _health
 	power.duration = stats.docmasita_duration
 	add_child(power)
+
+
+## Cambia el sonido de los pasos (lo llama cada nivel: hierba o concreto).
+func set_footstep_sound(sound: SoundSet) -> void:
+	($PlayerSounds as PlayerSounds).footstep_sound = sound
 
 
 ## Pone el modelo del fusil en la mano derecha (dentro del esqueleto del modelo).
