@@ -60,6 +60,14 @@ static func add_environment(root: Node3D) -> void:
 	light.directional_shadow_max_distance = 160.0
 	light.directional_shadow_blend_splits = true
 	root.add_child(light)
+	var world_env: WorldEnvironment = WorldEnvironment.new()
+	world_env.name = "WorldEnvironment"
+	world_env.environment = _make_environment()
+	root.add_child(world_env)
+
+
+## Cielo de selva, luz ambiente, niebla verdosa y un poco más de color.
+static func _make_environment() -> Environment:
 	var sky_mat: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color(0.14, 0.40, 0.58)
 	sky_mat.sky_horizon_color = Color(0.42, 0.62, 0.46)
@@ -78,10 +86,7 @@ static func add_environment(root: Node3D) -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.08
 	env.adjustment_saturation = 1.22
-	var world_env: WorldEnvironment = WorldEnvironment.new()
-	world_env.name = "WorldEnvironment"
-	world_env.environment = env
-	root.add_child(world_env)
+	return env
 
 
 ## Camino de tierra: un segmento plano entre cada par de puntos del JSON.

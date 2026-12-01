@@ -64,18 +64,7 @@ func _run_state(player: Node3D, dist: float, delta: float) -> void:
 		State.MELEE:
 			_process_melee(player, dist)
 		State.THROW:
-			if _phases.phase == 3 and player != null:
-				var move_spd: float = (
-					stats.move_speed
-					* _phases.get_speed_multiplier()
-					* stats.phase3_throw_move_factor
-				)
-				ChuchusMotion.move_towards(self, player.global_position, move_spd)
-			else:
-				velocity = Vector3(0.0, velocity.y, 0.0)
-			if not _thrower.is_released() and player != null:
-				ChuchusMotion.look_at_flat(self, player.global_position)
-			_thrower.process_throw(player, delta)
+			_process_throw(player, delta)
 		State.RETREAT:
 			_phases.process_retreat()
 		State.PHASE2_HOLD:
@@ -83,6 +72,20 @@ func _run_state(player: Node3D, dist: float, delta: float) -> void:
 		State.PHASE_ROAR:
 			velocity = Vector3(0.0, velocity.y, 0.0)
 			_phases.process_roar(delta)
+
+
+## Lanza un objeto. En Fase 3 sigue avanzando hacia el jugador mientras lanza.
+func _process_throw(player: Node3D, delta: float) -> void:
+	if _phases.phase == 3 and player != null:
+		var speed: float = (
+			stats.move_speed * _phases.get_speed_multiplier() * stats.phase3_throw_move_factor
+		)
+		ChuchusMotion.move_towards(self, player.global_position, speed)
+	else:
+		velocity = Vector3(0.0, velocity.y, 0.0)
+	if not _thrower.is_released() and player != null:
+		ChuchusMotion.look_at_flat(self, player.global_position)
+	_thrower.process_throw(player, delta)
 
 
 func _process_chase(player: Node3D, dist: float) -> void:

@@ -36,14 +36,8 @@ func _run() -> void:
 	Decor.add_road(root, level.get("camino_tierra", []), level.get("ancho_camino", 8.0))
 	Decor.add_scenery(root)
 	Decor.add_gate(root)
-	var landscape := Node3D.new()
-	landscape.name = "Landscape"
-	landscape.set_script(load(LANDSCAPE_SCRIPT))
-	root.add_child(landscape)
-	var birds := Node3D.new()
-	birds.name = "AmbientBirds"
-	birds.set_script(load(BIRDS_SCRIPT))
-	root.add_child(birds)
+	_add_script_node(root, "Landscape", LANDSCAPE_SCRIPT)
+	_add_script_node(root, "AmbientBirds", BIRDS_SCRIPT)
 	for medkit in level.get("botiquines", []):
 		_add_child_scene(root.get_node(String(medkit["id"])), MEDKIT_SCENE, "Medkit")
 	var player: Node3D = _add_child_scene(root, PLAYER_SCENE, "Player")
@@ -52,6 +46,14 @@ func _run() -> void:
 	_add_child_scene(root, DROP_SPAWNER_SCENE, "DropSpawner")
 	_add_child_scene(root, HUD_SCENE, "GameHud")
 	_save(root)
+
+
+## Agrega un Node3D con un script (el script arma su contenido al jugar).
+func _add_script_node(root: Node3D, node_name: String, script_path: String) -> void:
+	var node: Node3D = Node3D.new()
+	node.name = node_name
+	node.set_script(load(script_path))
+	root.add_child(node)
 
 
 ## Usa el constructor común para crear las piezas y las pasa a un nodo nuevo
