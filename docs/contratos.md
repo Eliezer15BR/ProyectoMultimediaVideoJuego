@@ -29,6 +29,7 @@ Nadie accede a la vida de otro de otra forma.
 ## 2. Grupos
 - El jugador está en el grupo `player`. Solo hay uno.
 - Todos los enemigos y jefes están en el grupo `enemies`.
+- Los enemigos **generados** durante el juego (oleadas de monos, oleadas y refuerzos de ChuChus) están además en el grupo `spawned` mientras viven. Quien genere enemigos debe usar `SpawnLimit.can_spawn()` antes y `SpawnLimit.register()` después (`features/enemies/spawn_limit.gd`).
 - Para encontrar al jugador: `get_tree().get_first_node_in_group("player")`.
 ## 3. Señales globales (`Events`, en `core/events.gd`)
 Ya existen: `player_health_changed`, `player_vest_changed`, `player_ammo_changed`, `player_weapon_changed(weapon_name: String)`, `player_died`, `enemy_died(enemy: Node)`, `boss_health_changed`, `boss_phase_changed`, `level_completed`.

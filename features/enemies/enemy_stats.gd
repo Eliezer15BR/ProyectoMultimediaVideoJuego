@@ -14,6 +14,10 @@ extends Resource
 @export var chase_speed: float = 4.5
 ## Radio máximo desde el punto inicial para patrullar, en metros.
 @export var patrol_radius: float = 5.0
+## Al perseguir, corre a un punto a esta distancia del jugador en un ángulo
+## propio (elegido al azar): así cada enemigo llega por un lado distinto.
+## Debe ser menor que attack_range para que alcance a golpear. 0 = directo.
+@export var flank_radius: float = 1.2
 
 @export_group("Deteccion")
 ## Distancia a la que detecta al jugador, en metros.

@@ -11,6 +11,7 @@ max_health = 1000
 patrol_speed = 4.0
 chase_speed = 4.0
 patrol_radius = 3.0
+flank_radius = 0.0
 detection_range = 20.0
 lose_target_range = 30.0
 attack_damage = 25

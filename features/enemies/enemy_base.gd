@@ -11,6 +11,8 @@ var _state: State = State.PATROL
 var _spawn_position: Vector3 = Vector3.ZERO
 var _patrol_target: Vector3 = Vector3.ZERO
 var _attack_timer: float = 0.0
+## Punto alrededor del jugador al que corre este enemigo (ver flank_radius).
+var _flank_offset: Vector3 = Vector3.ZERO
 
 @onready var _health: HealthComponent = $HealthComponent
 @onready var _anim: AnimationPlayer = get_node_or_null("Visual/AnimationPlayer")
@@ -23,6 +25,8 @@ func _ready() -> void:
 	if stats != null:
 		_health.max_health = stats.max_health
 		_health.reset()
+		var angle: float = randf() * TAU
+		_flank_offset = Vector3(cos(angle), 0.0, sin(angle)) * stats.flank_radius
 	_health.died.connect(_on_died)
 	_health.health_changed.connect(_on_health_changed)
 
@@ -95,7 +99,7 @@ func _process_chase(player: Node3D) -> void:
 		_state = State.ATTACK
 		_stop_horizontal()
 		return
-	_move_towards(player.global_position, stats.chase_speed)
+	_move_towards(player.global_position + _flank_offset, stats.chase_speed)
 
 
 ## Se detiene frente al jugador y golpea cada attack_cooldown segundos.
@@ -159,6 +163,7 @@ func _on_died() -> void:
 	if _state == State.DEAD:
 		return
 	_state = State.DEAD
+	remove_from_group(SpawnLimit.GROUP)
 	collision_layer = 0
 	set_physics_process(false)
 	Events.enemy_died.emit(self)

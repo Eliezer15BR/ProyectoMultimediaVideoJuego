@@ -33,6 +33,8 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
   - Nivel 2: al empezar se suman 150 balas a la reserva (90 + 150 = 240, el máximo). La capacidad máxima (240) es fija para todo el juego y nunca cambia durante la partida.
 - **Oleadas de monos en el Nivel 1** (propuestas por Leonel, PR #27): cada 30 s salen 4 monos por los lados del camino, cerca del jugador, y lo persiguen.
 - **Enemigos por nivel:** Nivel 1 unos 14 (8 con palo, 6 armados) más Leojobs. Nivel 2: ChuChus y refuerzos de la fase 2.
+- **Tope de enemigos generados:** nunca hay más de 5 enemigos generados vivos a la vez (oleadas de monos y refuerzos de jefes; los del mapa no cuentan). La Fase 2 de ChuChus saca hasta 5 refuerzos alternando guardia y mono (`SpawnLimit.MAX_ALIVE`).
+- **Rodear al jugador:** cada enemigo persigue un punto propio a `flank_radius` (1,2 m) del jugador en un ángulo al azar, así llegan por lados distintos. Leojobs usa 0 (va directo).
 
 ## Enemigos
 - Mismos atributos base; cambia el arma. Excepción propuesta: los monos son más rápidos.
