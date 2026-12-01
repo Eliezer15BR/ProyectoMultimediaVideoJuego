@@ -1,0 +1,325 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/ui/screens/help_modal.gd" id="1_3s2yc"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Black_Ops_One/BlackOpsOne-Regular.ttf" id="2_gchok"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Bold.ttf" id="3_bt6x5"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Light.ttf" id="4_4s32n"]
+[ext_resource type="Script" path="res://features/ui/components/tactical_button.gd" id="5_pvdut"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tpp5"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.09, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g61so"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.88, 0.54, 0.14, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nr3u4"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.704, 0.432, 0.112, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4ri3"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.67, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tw0w5"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.67, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HelpModal" type="Control" unique_id=1198754871]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_3s2yc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=609568202]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.03, 0.05, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=362635126]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1072994397]
+custom_minimum_size = Vector2(580, 470)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5tpp5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=22052605]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1964094652]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("2_gchok")
+theme_override_font_sizes/font_size = 26
+text = "AYUDA Y CONTROLES"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1664680647]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1677790384]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "WASD / Stick Izq."
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=23304343]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Moverse"
+
+[node name="Label3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1629703010]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "Shift / L3"
+
+[node name="Label4" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1743107202]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Correr"
+
+[node name="Label5" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=511217511]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "Espacio / A"
+
+[node name="Label6" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1928019973]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Saltar"
+
+[node name="Label7" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1703920048]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "Clic Izq. / RT"
+
+[node name="Label8" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=347961856]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Disparar o golpear"
+
+[node name="Label9" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1864751199]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "Clic Der. / LT"
+
+[node name="Label10" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1700406459]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Apuntar"
+
+[node name="Label11" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=529104579]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "R / X"
+
+[node name="Label12" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=151498652]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Recargar fusil"
+
+[node name="Label13" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=708495389]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "Q / Y"
+
+[node name="Label14" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=57608852]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Cambiar arma (Fusil / Cuerpo a cuerpo)"
+
+[node name="Label15" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=744803357]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "E / LB"
+
+[node name="Label16" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=595331015]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Recoger objeto"
+
+[node name="Label17" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1898820448]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "F / RB"
+
+[node name="Label18" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1844959418]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Activar Docmasita"
+
+[node name="Label19" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=64568523]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 14
+text = "Esc / Start"
+
+[node name="Label20" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1948127625]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Pausar partida"
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=664938937]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 15
+text = "OBJETIVO DE LA OPERACIÓN"
+
+[node name="Label3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1303275255]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.73, 0.8, 1)
+theme_override_fonts/font = ExtResource("4_4s32n")
+theme_override_font_sizes/font_size = 14
+text = "Nivel 1 (Chapare): abre paso entre los enemigos, derrota a Leojobs y llega a la salida.
+Nivel 2 (Campamento): enfrenta al General ChuChus en sus 3 fases hasta capturarlo."
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1878907720]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnCerrar" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=139343883]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_colors/font_focus_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_fonts/font = ExtResource("3_bt6x5")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_g61so")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nr3u4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n4ri3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tw0w5")
+text = "CERRAR"
+script = ExtResource("5_pvdut")

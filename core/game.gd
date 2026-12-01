@@ -4,6 +4,7 @@ extends Node
 
 const MENU_SCENE: String = "res://features/ui/menu/main_menu.tscn"
 const TRANSITION_SCENE: String = "res://features/ui/screens/level_transition.tscn"
+const FLOW_OVERLAY_SCENE: PackedScene = preload("res://features/ui/screens/flow_overlay.tscn")
 const LEVEL_SCENES: Dictionary = {
 	"nivel1": "res://features/levels/nivel1.tscn",
 	"nivel2": "res://features/levels/nivel2.tscn",
@@ -14,8 +15,7 @@ var _flow_overlay: FlowOverlay
 
 
 func _ready() -> void:
-	_flow_overlay = FlowOverlay.new()
-	_flow_overlay.name = "FlowOverlay"
+	_flow_overlay = FLOW_OVERLAY_SCENE.instantiate()
 	add_child(_flow_overlay)
 
 
