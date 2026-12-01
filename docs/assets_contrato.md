@@ -29,4 +29,4 @@ El juego usa **placeholders** (formas simples) hasta que lleguen los modelos. Pa
 - Si algo del modelo no coincide con esta tabla, avisar al equipo de desarrollo antes de entregar.
 
 ## Modelos de terceros (créditos)
-- `assets/models/farmer.glb` (enemigo con palo y armado): "Indian Farmer" de Hariom Singh (https://sketchfab.com/3d-models/indian-farmer-b9398d519ea7499ca844d81e2877206b), licencia **CC-BY-NC 4.0** (uso no comercial, con crédito). Reducido de 1,8 M a 12 000 triángulos en Blender y con esqueleto de Mixamo. Animaciones: `assets/animations/libraries/farmer.tres` (generada con `tools/build_animation_library.gd -- farmer`).
+- `assets/models/farmer.glb` (enemigo con palo y armado): "Indian Farmer" de Hariom Singh (https://sketchfab.com/3d-models/indian-farmer-b9398d519ea7499ca844d81e2877206b), licencia **CC-BY-NC 4.0** (uso no comercial, con crédito). Reducido de 1,8 M a 3 000 triángulos en Blender, con esqueleto de Mixamo y una sola textura (`farmer_farmer_low_atlas.png`, todos los materiales horneados en uno para que dibuje rápido). Animaciones: `assets/animations/libraries/farmer.tres` (generada con `tools/build_animation_library.gd -- farmer`).
