@@ -30,7 +30,8 @@ func _ready() -> void:
 	_reload_timer.timeout.connect(_on_reload_finished)
 	in_magazine = stats.magazine_size
 	in_reserve = stats.start_reserve
-	_emit_ammo()
+	# Diferido: así el HUD (que está más abajo en la escena) ya está listo.
+	_emit_ammo.call_deferred()
 
 
 func _process(_delta: float) -> void:
@@ -65,6 +66,7 @@ func start_reload() -> void:
 	if is_reloading() or in_magazine == stats.magazine_size or in_reserve == 0:
 		return
 	_reload_timer.start(stats.reload_time)
+	Events.player_reload_started.emit(stats.reload_time)
 
 
 ## Corta la recarga sin mover balas (por ejemplo, al guardar el fusil).

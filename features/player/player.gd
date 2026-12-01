@@ -29,6 +29,10 @@ func _ready() -> void:
 	_rifle.shooter = self
 	_melee.shooter = self
 	_equip(_rifle)
+	_add_docmasita_power()
+	_add_rifle_in_hand()
+	# Diferido: el HUD está más abajo en la escena y aún no escucha.
+	_announce_state.call_deferred()
 
 
 ## Q (switch_weapon) cambia entre el fusil y el cuerpo a cuerpo.
@@ -67,6 +71,11 @@ func collect(item: PickupStats) -> bool:
 				return false
 			_rifle.add_ammo(item.amount)
 	return true
+
+
+## Suma balas a la reserva del fusil sin pasar del máximo (lo usa el Nivel 2).
+func add_ammo(amount: int) -> void:
+	_rifle.add_ammo(amount)
 
 
 ## Pasa la vida y el chaleco de stats al HealthComponent y avisa sus cambios
@@ -159,3 +168,24 @@ func _set_height(height: float) -> void:
 	capsule.height = height
 	_collision.position.y = height / 2.0
 	_camera_pivot.position.y = height - _camera_below_head
+
+
+## Repite por Events la vida, el chaleco y el arma actuales, para que el
+## HUD muestre los valores iniciales aunque se haya creado después.
+func _announce_state() -> void:
+	Events.player_health_changed.emit(_health.health, _health.max_health)
+	Events.player_vest_changed.emit(_health.armor, _health.max_armor)
+	Events.player_weapon_changed.emit(_current_weapon.name.to_lower())
+
+
+## Crea el poder de la Docmasita (inmunidad) con la vida y la duración del jugador.
+func _add_docmasita_power() -> void:
+	var power: DocmasitaPower = DocmasitaPower.new()
+	power.health = _health
+	power.duration = stats.docmasita_duration
+	add_child(power)
+
+
+## Pone el modelo del fusil en la mano derecha (dentro del esqueleto del modelo).
+func _add_rifle_in_hand() -> void:
+	$Visual/Armature/Skeleton3D.add_child(RifleInHand.new())

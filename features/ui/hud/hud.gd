@@ -17,6 +17,8 @@ var _boss_bar: HudBossBar
 var _vital_bars: HudVitalBars
 var _weapon_panel: HudWeaponPanel
 var _docmasita_slot: HudDocmasitaSlot
+## Última munición recibida, para volver a mostrarla al sacar el fusil.
+var _ammo: Vector2i = Vector2i.ZERO
 
 
 func _ready() -> void:
@@ -38,6 +40,7 @@ func set_weapon(weapon_name: String, icon_path: String = "", uses_ammo: bool = t
 	_weapon_panel.set_weapon(weapon_name, icon_path, uses_ammo)
 
 func set_ammo(in_magazine: int, in_reserve: int) -> void:
+	_ammo = Vector2i(in_magazine, in_reserve)
 	_weapon_panel.set_ammo(in_magazine, in_reserve)
 
 func start_reload(duration: float = 2.0) -> void:
@@ -144,3 +147,15 @@ func _connect_events() -> void:
 	events.boss_health_changed.connect(update_boss_health)
 	events.boss_phase_changed.connect(update_boss_phase)
 	events.player_died.connect(cancel_reload)
+	events.player_weapon_changed.connect(_on_weapon_changed)
+	events.player_reload_started.connect(start_reload)
+	events.docmasita_collected.connect(set_docmasita_available.bind(true))
+	events.docmasita_activated.connect(trigger_docmasita)
+
+
+## El jugador avisa "rifle" o "melee". El fusil usa balas; el cuchillo no.
+func _on_weapon_changed(weapon_name: String) -> void:
+	var is_rifle: bool = weapon_name == "rifle"
+	set_weapon("FUSIL" if is_rifle else "CUCHILLO", "", is_rifle)
+	if is_rifle:
+		set_ammo(_ammo.x, _ammo.y)

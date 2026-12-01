@@ -16,7 +16,10 @@ const BUILDER_SCRIPT: String = "res://features/levels/level_builder.gd"
 const NIVEL1_SCRIPT: String = "res://features/levels/nivel1.gd"
 const PLAYER_SCENE: String = "res://features/player/player.tscn"
 const MEDKIT_SCENE: String = "res://features/pickups/pickup.tscn"
+const DROP_SPAWNER_SCENE: String = "res://features/pickups/drop_spawner.tscn"
 const HUD_SCENE: String = "res://features/ui/hud/hud.tscn"
+const BIRDS_SCRIPT: String = "res://features/levels/ambient_birds.gd"
+const LANDSCAPE_SCRIPT: String = "res://features/levels/nivel1_landscape.gd"
 ## Decorado del Nivel 1 (preload por ruta: no depende de la caché de class_name).
 const Decor: GDScript = preload("res://tools/nivel1_decor.gd")
 const GROUND_COLOR: Color = Color(0.24, 0.44, 0.18)
@@ -33,13 +36,24 @@ func _run() -> void:
 	Decor.add_road(root, level.get("camino_tierra", []), level.get("ancho_camino", 8.0))
 	Decor.add_scenery(root)
 	Decor.add_gate(root)
+	_add_script_node(root, "Landscape", LANDSCAPE_SCRIPT)
+	_add_script_node(root, "AmbientBirds", BIRDS_SCRIPT)
 	for medkit in level.get("botiquines", []):
 		_add_child_scene(root.get_node(String(medkit["id"])), MEDKIT_SCENE, "Medkit")
 	var player: Node3D = _add_child_scene(root, PLAYER_SCENE, "Player")
 	if player != null:
 		player.position = root.get_node("PlayerStart").position + Vector3.UP * 0.1
+	_add_child_scene(root, DROP_SPAWNER_SCENE, "DropSpawner")
 	_add_child_scene(root, HUD_SCENE, "GameHud")
 	_save(root)
+
+
+## Agrega un Node3D con un script (el script arma su contenido al jugar).
+func _add_script_node(root: Node3D, node_name: String, script_path: String) -> void:
+	var node: Node3D = Node3D.new()
+	node.name = node_name
+	node.set_script(load(script_path))
+	root.add_child(node)
 
 
 ## Usa el constructor común para crear las piezas y las pasa a un nodo nuevo

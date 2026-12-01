@@ -1,24 +1,27 @@
 extends Area3D
 ## Objeto recogible (botiquín, balas o escudo). Capa 5 (pickups), detecta
-## al jugador (capa 2). Con el jugador cerca muestra "E: recoger"; con E
-## (interact) le pide al jugador que lo recoja. Si ya tiene el máximo, el
-## objeto se queda en el suelo.
+## al jugador (capa 2). Usa modelos 3D reales para botiquín y chaleco, más un
+## brillo suave del color correspondiente para distinguirlos en el mapa.
 
-## Color del placeholder según el tipo.
+## Color del brillo según el tipo (el modelo lo arma PickupModel).
 const COLORS: Dictionary = {
-	PickupStats.Kind.HEALTH: Color(0.2, 0.85, 0.3),
+	PickupStats.Kind.HEALTH: Color(0.2, 1.0, 0.35),
 	PickupStats.Kind.AMMO: Color(0.95, 0.8, 0.2),
-	PickupStats.Kind.ARMOR: Color(0.25, 0.5, 1.0),
+	PickupStats.Kind.ARMOR: Color(0.25, 0.55, 1.0),
 }
-## Vueltas por segundo del placeholder (solo para que se note).
+## Vueltas por segundo y subida/bajada suave del modelo.
 const SPIN_SPEED: float = 1.5
+const BOB_AMPLITUDE: float = 0.08
+const BOB_SPEED: float = 2.4
 
 @export var stats: PickupStats
 
-## El jugador mientras está dentro del área (null si no hay nadie).
 var _player: Node3D = null
+var _time: float = 0.0
+var _base_y: float = 0.0
 
-@onready var _visual: MeshInstance3D = $Visual
+@onready var _visual: Node3D = $Visual
+@onready var _glow: OmniLight3D = $GlowLight
 @onready var _prompt: Label3D = $Prompt
 
 
@@ -26,13 +29,15 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_prompt.visible = false
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = COLORS[stats.kind]
-	_visual.material_override = material
+	_base_y = _visual.position.y
+	if stats != null:
+		_setup_visual()
 
 
 func _process(delta: float) -> void:
+	_time += delta
 	_visual.rotate_y(SPIN_SPEED * delta)
+	_visual.position.y = _base_y + sin(_time * BOB_SPEED) * BOB_AMPLITUDE
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -44,6 +49,14 @@ func _unhandled_input(event: InputEvent) -> void:
 func try_collect() -> void:
 	if _player != null and _player.collect(stats):
 		queue_free()
+
+
+## Pone el color del brillo, el aro del suelo y el modelo del tipo.
+func _setup_visual() -> void:
+	var color: Color = COLORS.get(stats.kind, Color.WHITE)
+	_glow.light_color = color
+	add_child(PickupModel.build_halo(color))
+	PickupModel.build(_visual, stats.kind, color)
 
 
 func _on_body_entered(body: Node3D) -> void:

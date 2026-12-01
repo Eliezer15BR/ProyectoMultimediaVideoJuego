@@ -45,6 +45,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+## Hace que el enemigo empiece persiguiendo al jugador (lo usan las oleadas).
+func start_chase() -> void:
+	if _state != State.DEAD:
+		_state = State.CHASE
+
+
 func _play_anim(anim_name: String, force: bool = false) -> void:
 	if _anim == null or not _anim.has_animation(anim_name):
 		return

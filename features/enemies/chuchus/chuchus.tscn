@@ -31,7 +31,7 @@ autoplay = &"idle"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=586430017]
 script = ExtResource("5_sa75u")
-max_health = 1000
+max_health = 3000
 
 [node name="ChuchusThrower" type="Node" parent="." unique_id=595449372]
 script = ExtResource("6_g6xx6")

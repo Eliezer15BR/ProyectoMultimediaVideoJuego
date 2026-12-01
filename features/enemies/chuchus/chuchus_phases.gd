@@ -1,7 +1,8 @@
 class_name ChuchusPhases
 extends Node
 ## Controla las fases de General ChuChus: anuncios al HUD, lógica de Fase 2
-## (escudo, retirada a reservas, espera lanzando y 8 refuerzos) y Fase 3 (rugido y +20%).
+## (escudo, retirada a reservas, espera lanzando y 8 refuerzos) y Fase 3 (rugido, vida
+## llena y +20%). Las oleadas de apoyo las maneja chuchus_waves.gd.
 
 signal phase_transition(new_phase: int)
 signal retreat_arrived
@@ -25,6 +26,7 @@ var _retreat_target: Vector3 = Vector3.ZERO
 var _alive_reinforcements: int = 0
 var _roar_elapsed: float = 0.0
 var _roar_duration: float = ROAR_FALLBACK_TIME
+var _waves: ChuchusWaves = null
 
 
 ## Recibe las referencias del jefe (llamada hacia abajo desde chuchus.gd).
@@ -36,6 +38,9 @@ func setup(
 	_health = health
 	_anim = anim
 	_spawn_pos = boss.global_position
+	_waves = ChuchusWaves.new()
+	add_child(_waves)
+	_waves.setup(boss, stats)
 	_health.health_changed.connect(_on_health_changed)
 	Events.enemy_died.connect(_on_enemy_died)
 
@@ -46,6 +51,7 @@ func announce_initial() -> void:
 		return
 	Events.boss_phase_changed.emit(BOSS_NAME, phase)
 	Events.boss_health_changed.emit(BOSS_NAME, _health.health, _health.max_health)
+	_waves.start_phase1()
 
 
 func get_speed_multiplier() -> float:
@@ -91,13 +97,15 @@ func process_roar(delta: float) -> void:
 		roar_finished.emit()
 
 
+## Al morir: quita el aura y detiene las oleadas.
 func clear_visuals() -> void:
+	_waves.stop()
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 0)
 
 
 func _on_health_changed(current: int, maximum: int) -> void:
 	Events.boss_health_changed.emit(BOSS_NAME, current, maximum)
-	if phase == 1 and _stats != null and current > 0 and current <= _stats.phase2_health_threshold:
+	if phase == 1 and _stats != null and current <= _stats.phase2_health_threshold:
 		_enter_phase2()
 
 
@@ -111,6 +119,7 @@ func _on_enemy_died(enemy: Node) -> void:
 
 func _enter_phase2() -> void:
 	phase = 2
+	_waves.stop()
 	_health.invulnerable = true
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 2)
 	Events.boss_phase_changed.emit(BOSS_NAME, 2)
@@ -131,12 +140,15 @@ func _spawn_reinforcements() -> void:
 
 func _enter_phase3() -> void:
 	phase = 3
+	_health.reset()
 	_health.invulnerable = false
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 3)
 	Events.boss_phase_changed.emit(BOSS_NAME, 3)
+	Events.boss_health_changed.emit(BOSS_NAME, _health.max_health, _health.max_health)
 	_roar_elapsed = 0.0
 	_roar_duration = ROAR_FALLBACK_TIME
 	if _anim != null and _anim.has_animation("phase_change"):
 		_anim.play("phase_change", -1.0, ROAR_ANIM_SPEED)
 		_roar_duration = _anim.get_animation("phase_change").length / ROAR_ANIM_SPEED
+	_waves.start_phase3()
 	phase_transition.emit(3)
