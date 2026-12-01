@@ -22,7 +22,7 @@ Fuente: GDD (versión 0.1) y acuerdos del equipo. Los valores de balance son una
   - Armado: 10 por bala, alcance 25 m, 1 bala cada 1,2 s, bala a 40 m/s, velocidad 2 / 3,5 m/s. Se queda en su sitio y usa cobertura (Nivel 1).
   - Guardia: mismos valores que el armado, pero es un tipo distinto: refuerzo de élite que aparece en la fase 2 de ChuChus (Nivel 2).
   - Mono: 15 por corte, alcance 1,4 m, 1 corte cada 0,8 s, velocidad 3 / 5,5 m/s.
-- **Leojobs:** 1000 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m.
+- **Leojobs:** 1000 de vida, 4 m/s, golpe de 25 cada 1,2 s, alcance 2 m. Una sola fase: muere al llegar a 0 (`has_phase2 = false`).
   - Segunda fase (propuesta por Leonel, PR #27): al llegar a 0 de vida se queda quieto e invulnerable 3 s, recupera los 1000 de vida y suelta 3 monos cada 15 s hasta morir.
 - **ChuChus:** 3000 de vida, 4,5 m/s. Cuerpo a cuerpo 30 cada 1,2 s (alcance 2 m). Lanza un objeto cada 3 s a 20 m: molotov 35, caja 20, lata 10. Fase 2 al vaciar su barra (0 de vida): aparecen 4 guardias y 4 monos y es invulnerable mientras queden vivos. Fase 3: recupera los 3000 de vida, +20% de velocidad y daño (5,4 m/s y 36 de daño).
   - Oleadas (propuestas por Leonel, PR #27): en Fase 1 aparecen 5 hombres con palo a su alrededor al empezar y luego cada 30 s. En Fase 3 aparecen 5 monos al empezar la fase y luego cada 15 s. En Fase 3 solo lanza molotovs y sigue avanzando hacia el jugador mientras lanza (al 75 % de su velocidad).
