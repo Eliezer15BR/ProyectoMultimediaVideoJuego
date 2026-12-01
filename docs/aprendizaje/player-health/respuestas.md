@@ -11,7 +11,7 @@
 Resultado: **vida 70, chaleco 0**.
 
 ## 3. Sin `set_physics_process(false)`
-`Events.player_died` se emite igual, pero el jugador muerto sigue moviéndose, saltando y agachándose, porque `_physics_process` sigue corriendo cada frame.
+`Events.player_died` se emite igual, pero el jugador muerto sigue moviéndose y saltando, porque `_physics_process` sigue corriendo cada frame.
 
 ## 4. Sin el `connect` de `health_changed`
 La vida **sí baja** (el `HealthComponent` funciona solo), pero `Events.player_health_changed` nunca se emite: el HUD (y el texto de la escena de prueba) se queda mostrando el valor viejo. El chaleco sí se actualiza, porque su `connect` es otra línea. Si la vida llega a 0, `player_died` se emite igual (es otra señal).

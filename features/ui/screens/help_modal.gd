@@ -11,7 +11,6 @@ const CONTROLS_LIST: Array[Array] = [
 	["WASD / Stick Izq.", "Moverse"],
 	["Shift / L3", "Correr"],
 	["Espacio / A", "Saltar"],
-	["Ctrl / B", "Agacharse"],
 	["Clic Izq. / RT", "Disparar o golpear"],
 	["Clic Der. / LT", "Apuntar"],
 	["R / X", "Recargar fusil"],

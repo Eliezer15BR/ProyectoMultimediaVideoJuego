@@ -10,7 +10,7 @@ const ANIMS: String = "res://assets/animations/"
 ## Clip de referencia para medir la altura de la cadera de pie.
 const REFERENCE_FBX: String = "rifle/Rifle_Idle.fbx"
 const FOOT_BONES: Array[String] = ["mixamorig_LeftToeBase", "mixamorig_RightToeBase"]
-const LOOP: Array[String] = ["idle", "walk", "run", "crouch"]
+const LOOP: Array[String] = ["idle", "walk", "run"]
 
 ## personaje -> { nombre del contrato -> archivo .fbx }
 const CHARACTERS: Dictionary = {
@@ -26,7 +26,6 @@ const CHARACTERS: Dictionary = {
 		"jump": "rifle/Rifle_Jump.fbx",
 		"reload": "rifle/Reload.fbx",
 		"reload_still": "rifle/Reloading.fbx",
-		"crouch": "locomotion/Walk_Crouching_Forward.fbx",
 	},
 	"monkey":
 	{

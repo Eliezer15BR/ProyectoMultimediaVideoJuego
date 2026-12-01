@@ -1,19 +1,15 @@
 extends CharacterBody3D
-## Jugador (Eliseo): caminar, correr, saltar, agacharse, vida, chaleco y armas.
+## Jugador (Eliseo): caminar, correr, saltar, vida, chaleco y armas.
 ## Los valores vienen de "stats" (data/player/player_stats.tres).
 
 @export var stats: PlayerStats
 
-var _is_crouching: bool = false
 ## Velocidad que llevaba al dejar el suelo: en el aire no cambia
 ## (no se puede empezar a correr ni frenar a caminar en pleno salto).
 var _air_speed: float = 0.0
 ## Arma en la mano (el fusil o el cuerpo a cuerpo).
 var _current_weapon: Node3D
-## Distancia entre la cabeza y el pivote de la cámara (se calcula al iniciar).
-var _camera_below_head: float = 0.0
 
-@onready var _collision: CollisionShape3D = $CollisionShape3D
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _health: HealthComponent = $HealthComponent
 @onready var _rifle: Rifle = $CameraPivot/Rifle
@@ -23,7 +19,6 @@ var _camera_below_head: float = 0.0
 
 func _ready() -> void:
 	add_to_group("player")
-	_camera_below_head = stats.stand_height - _camera_pivot.position.y
 	_setup_health()
 	_rifle.camera = _camera
 	_rifle.shooter = self
@@ -99,7 +94,6 @@ func _on_died() -> void:
 
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
-	_update_crouch()
 	_try_jump()
 	_apply_movement()
 	move_and_slide()
@@ -111,9 +105,9 @@ func _apply_gravity(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 
-## Salta solo si está en el suelo y de pie (no hay doble salto).
+## Salta solo si está en el suelo (no hay doble salto).
 func _try_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor() and not _is_crouching:
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = stats.jump_velocity
 
 
@@ -129,46 +123,13 @@ func _apply_movement() -> void:
 	velocity.z = direction.z * speed
 
 
-## Para la animación: si está agachado.
-func is_crouching() -> bool:
-	return _is_crouching
-
-
-## Elige la velocidad: agachado, apuntando (camina), corriendo o caminando.
+## Elige la velocidad: apuntando (camina), corriendo o caminando.
 func _current_speed() -> float:
-	if _is_crouching:
-		return stats.crouch_speed
 	if Input.is_action_pressed("aim"):
 		return stats.walk_speed
 	if Input.is_action_pressed("run"):
 		return stats.run_speed
 	return stats.walk_speed
-
-
-## Mantener crouch agacha. Al soltar, solo se levanta si no hay techo encima.
-func _update_crouch() -> void:
-	var wants_crouch: bool = Input.is_action_pressed("crouch")
-	if wants_crouch == _is_crouching:
-		return
-	if not wants_crouch and not _can_stand_up():
-		return
-	_is_crouching = wants_crouch
-	_set_height(stats.crouch_height if _is_crouching else stats.stand_height)
-
-
-## Prueba mover el cuerpo hacia arriba: si choca con algo, no cabe de pie.
-func _can_stand_up() -> bool:
-	var rise: Vector3 = Vector3.UP * (stats.stand_height - stats.crouch_height)
-	return not test_move(global_transform, rise)
-
-
-## Cambia la altura de la colisión y de la cámara (el modelo se agacha
-## con la animación "crouch").
-func _set_height(height: float) -> void:
-	var capsule: CapsuleShape3D = _collision.shape
-	capsule.height = height
-	_collision.position.y = height / 2.0
-	_camera_pivot.position.y = height - _camera_below_head
 
 
 ## Repite por Events la vida, el chaleco y el arma actuales, para que el

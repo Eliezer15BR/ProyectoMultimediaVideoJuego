@@ -9,7 +9,6 @@ El Input Map se crea **una sola vez, desde el editor de Godot** (Proyecto > Conf
 | `move_left` | A | stick izquierdo izquierda |
 | `move_right` | D | stick izquierdo derecha |
 | `run` | Shift | stick izquierdo presionado |
-| `crouch` | Ctrl | botón B |
 | `jump` | Espacio | botón A |
 | `aim` | clic derecho | gatillo izquierdo |
 | `shoot` | clic izquierdo | gatillo derecho |
