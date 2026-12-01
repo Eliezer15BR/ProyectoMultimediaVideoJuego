@@ -29,6 +29,8 @@ static func add_screen_background(
 	fallback.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fallback.color = fallback_color
 	parent.add_child(fallback)
+	if not ResourceLoader.exists(image_path):
+		return false
 	var tex: Texture2D = load(image_path) as Texture2D
 	if tex == null:
 		return false
