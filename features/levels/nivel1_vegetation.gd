@@ -15,15 +15,15 @@ const TREE_FILES: Array[String] = [
 const BUSH_FILE: String = "Bush_Common.gltf"
 
 ## Filas de selva a lo largo del nivel y separación entre filas (en Z), en metros.
-const ROWS: int = 100
+## (Menos filas y 2 anillos en vez de 3: la selva era lo que más bajaba los FPS.)
+const ROWS: int = 60
 const ROW_START_Z: float = 12.0
-const ROW_STEP_Z: float = 3.8
+const ROW_STEP_Z: float = 6.3
 ## Por cada anillo: [x mínima, variación de x, paso pseudoaleatorio, desfase z,
 ## escala base, paso de escala, ciclo de escala, paso de giro, proyecta sombra].
 const TREE_RINGS: Array[Array] = [
-	[27.0, 11, 7, 0.0, 2.0, 0.3, 4, 47, true],
-	[40.0, 12, 11, -1.8, 2.4, 0.4, 3, 73, false],
-	[55.0, 18, 13, -3.5, 2.8, 0.45, 4, 59, false],
+	[27.0, 11, 7, 0.0, 2.2, 0.3, 4, 47, true],
+	[42.0, 14, 11, -3.0, 2.8, 0.4, 3, 73, false],
 ]
 ## Arbustos entre anillos: [x mínima, variación, paso, desfase z, escala, paso, ciclo, giro].
 const BUSH_RINGS: Array[Array] = [
@@ -46,9 +46,16 @@ const SIDE_BUSH_MIN_X: float = 9.5
 const TRUNK_RADIUS: float = 0.55
 const TRUNK_HEIGHT: float = 4.4
 
-## Transformaciones pendientes por modelo: ruta → Array[Transform3D].
+## Largo (en Z) de cada tramo de selva: un MultiMesh por modelo y tramo.
+const CHUNK_LENGTH: float = 40.0
+## Distancia (m) desde la cámara a la que un tramo deja de dibujarse.
+const VISIBLE_DISTANCE: float = 110.0
+
+## Transformaciones pendientes por "modelo:tramo" → Array[Transform3D].
 var _shadow_sets: Dictionary = {}
 var _flat_sets: Dictionary = {}
+## Malla ya cargada de cada modelo (para no abrir el glTF en cada tramo).
+var _meshes: Dictionary = {}
 
 
 func _ready() -> void:
@@ -104,19 +111,26 @@ func _add_side_bushes() -> void:
 ## Guarda la transformación de una copia para dibujarla después en su MultiMesh.
 func _queue(file: String, pos: Vector3, item_scale: float, rot_deg: float, shadow: bool) -> void:
 	var sets: Dictionary = _shadow_sets if shadow else _flat_sets
-	if not sets.has(file):
-		sets[file] = [] as Array[Transform3D]
+	# Se agrupa por modelo Y por tramo del nivel ("archivo:tramo"): así Godot
+	# deja de dibujar los tramos que la cámara no ve (si fuera un solo
+	# MultiMesh para todo el nivel, se dibujaría entero siempre).
+	var key: String = "%s:%d" % [file, floori(-pos.z / CHUNK_LENGTH)]
+	if not sets.has(key):
+		sets[key] = [] as Array[Transform3D]
 	var basis: Basis = Basis(Vector3.UP, deg_to_rad(rot_deg)).scaled(Vector3.ONE * item_scale)
-	(sets[file] as Array[Transform3D]).append(Transform3D(basis, pos))
+	(sets[key] as Array[Transform3D]).append(Transform3D(basis, pos))
 
 
-## Crea un MultiMeshInstance3D por modelo con todas sus copias.
+## Crea un MultiMeshInstance3D por modelo y tramo con todas sus copias.
 func _build_multimeshes(sets: Dictionary, shadow: bool) -> void:
-	for file: String in sets.keys():
-		var mesh: Mesh = _load_mesh(NATURE + file)
+	for key: String in sets.keys():
+		var file: String = key.get_slice(":", 0)
+		if not _meshes.has(file):
+			_meshes[file] = _load_mesh(NATURE + file)
+		var mesh: Mesh = _meshes[file]
 		if mesh == null:
 			continue
-		var transforms: Array[Transform3D] = sets[file]
+		var transforms: Array[Transform3D] = sets[key]
 		var multimesh: MultiMesh = MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		multimesh.mesh = mesh
@@ -127,6 +141,8 @@ func _build_multimeshes(sets: Dictionary, shadow: bool) -> void:
 		node.multimesh = multimesh
 		if not shadow:
 			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Los tramos lejanos se esconden (la niebla ya los tapa).
+		node.visibility_range_end = VISIBLE_DISTANCE
 		add_child(node)
 
 

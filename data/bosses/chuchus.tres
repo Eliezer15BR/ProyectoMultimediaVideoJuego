@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_chuchus_stats")
 max_health = 3000
+phase1_health = 1000
 move_speed = 4.5
 detection_range = 60.0
 melee_damage = 30

@@ -25,29 +25,34 @@ static func find_reserve_position(scene: Node, boss_pos: Vector3, fallback: Vect
 	return best_pos
 
 
-## Instancia los guardias y monos en los marcadores N2_R01..N2_R08 y devuelve cuántos creó.
+## Instancia guardias y monos en los marcadores N2_R01..N2_R08, alternando
+## guardia y mono, hasta el tope de SpawnLimit. Devuelve cuántos creó.
 static func spawn_all(scene: Node, stats: ChuchusStats, group_name: String) -> int:
 	if scene == null:
 		return 0
+	var guards: Array[Vector3] = _marker_positions(scene, "guardia")
+	var monkeys: Array[Vector3] = _marker_positions(scene, "mono")
 	var guard_packed: PackedScene = load(GUARD_SCENE) as PackedScene
 	var guard_res: Resource = load(GUARD_STATS)
 	var monkey_packed: PackedScene = load(MONKEY_SCENE) as PackedScene
 	var monkey_res: Resource = load(MONKEY_STATS)
 	var count: int = 0
+	for i: int in maxi(guards.size(), monkeys.size()):
+		if i < guards.size() and SpawnLimit.can_spawn(scene.get_tree()):
+			count += _spawn_one(scene, guard_packed, guard_res, guards[i], stats, group_name)
+		if i < monkeys.size() and SpawnLimit.can_spawn(scene.get_tree()):
+			count += _spawn_one(scene, monkey_packed, monkey_res, monkeys[i], stats, group_name)
+	return count
+
+
+## Posiciones de los marcadores del nivel cuyo "tipo" es kind.
+static func _marker_positions(scene: Node, kind: String) -> Array[Vector3]:
+	var positions: Array[Vector3] = []
 	for child: Node in scene.get_children():
 		var marker: Marker3D = child as Marker3D
-		if marker == null:
-			continue
-		var kind: String = str(marker.get_meta("tipo", ""))
-		if kind == "guardia":
-			count += _spawn_one(
-				scene, guard_packed, guard_res, marker.global_position, stats, group_name
-			)
-		elif kind == "mono":
-			count += _spawn_one(
-				scene, monkey_packed, monkey_res, marker.global_position, stats, group_name
-			)
-	return count
+		if marker != null and str(marker.get_meta("tipo", "")) == kind:
+			positions.append(marker.global_position)
+	return positions
 
 
 static func _spawn_one(
@@ -64,6 +69,8 @@ static func _spawn_one(
 	enemy.set("stats", _make_arena_stats(base_stats, boss_stats))
 	enemy.position = pos
 	enemy.add_to_group(group_name)
+	SpawnLimit.register(enemy)
+	enemy.set("follow_mode", EnemyBase.FollowMode.FOLLOWER)
 	scene.add_child(enemy)
 	return 1
 

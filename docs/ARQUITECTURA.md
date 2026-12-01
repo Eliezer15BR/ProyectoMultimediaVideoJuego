@@ -14,10 +14,10 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | (ejemplo) Movimiento del jugador | eliseo | `features/player/` | `player.tscn`, `player.gd` | pendiente |
 | Input Map (14 acciones, teclado y mando) | eliseo | `project.godot` | sección `[input]` | hecho |
 | HealthComponent (vida, chaleco, muerte; lo usan todos) | eliseo | `core/` | `health_component.gd`, `test/health_component_test.tscn` | hecho |
-| Movimiento y cámara (caminar, correr, saltar, agacharse) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
+| Movimiento y cámara (caminar, correr, saltar) | eliseo | `features/player/` | `player.tscn`, `player.gd`, `player_camera.gd`, `player_stats.gd`, `data/player/player_stats.tres`, `test/player_test.tscn` | hecho |
 | Vida, chaleco y muerte del jugador | eliseo | `features/player/` | `player.gd` (`_setup_health`, `_on_died`), nodo `HealthComponent` en `player.tscn`, `test/damage_pad.gd` | hecho |
-| Base de enemigo y hombre con palo | leonel | `features/enemies/` | `enemy_stats.gd`, `enemy_base.gd` (`start_chase()`), `enemy_mixamo_animator.gd` (arma en la mano y tinte), `club/club.gd`, `club/club.tscn`, `data/enemies/club.tres`, `club/test/club_test.tscn` | hecho |
-| Leojobs, minijefe del Nivel 1 | leonel | `features/enemies/leojobs/` | `leojobs.gd` (2 fases: al llegar a 0 recupera la vida y suelta monos), `leojobs.tscn`, `data/enemies/leojobs.tres`, `leojobs/test/leojobs_test.tscn` | hecho |
+| Base de enemigo y hombre con palo | leonel | `features/enemies/` | `enemy_stats.gd`, `enemy_base.gd` (`start_chase()`, rodea con `flank_radius`), `spawn_limit.gd` (tope de 5 generados vivos), `enemy_mixamo_animator.gd` (arma en la mano y tinte), `club/club.gd`, `club/club.tscn`, `data/enemies/club.tres`, `club/test/club_test.tscn` | hecho |
+| Leojobs, minijefe del Nivel 1 | leonel | `features/enemies/leojobs/` | `leojobs.gd` (una fase; la Fase 2 existe pero está apagada con `has_phase2 = false`), `leojobs.tscn`, `data/enemies/leojobs.tres`, `leojobs/test/leojobs_test.tscn` | hecho |
 | Enemigo armado, guardia y proyectil | leonel | `features/enemies/` | `armed/armed.gd`, `armed/armed.tscn`, `projectile/projectile.gd`, `projectile/projectile.tscn`, `data/enemies/armed.tres`, `data/enemies/guard.tres`, `armed/test/armed_test.tscn` | hecho |
 | Nivel 1: Infiltración en el Chapare | leonel | `features/levels/` | `nivel1.gd` (oleadas de monos), `nivel1.tscn`, `data/levels/niveles.json`, `data/levels/nivel1_stats.tres`, `level_stats.gd`, `nivel1_landscape.gd` (suelo, cercas, montañas), `nivel1_vegetation.gd` + `nivel1_road_trees.gd` (selva con MultiMesh), `ambient_birds.gd`, `tools/build_nivel1.gd` + `tools/nivel1_decor.gd` (usa el constructor común `level_builder.gd`; enemigos y Docmasita aparecen al empezar) | hecho |
 | Mono con cuchillo | leonel | `features/enemies/monkey/` | `monkey.gd`, `monkey.tscn`, `data/enemies/monkey.tres`, `monkey/test/monkey_test.tscn` | hecho |
@@ -53,7 +53,7 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Posición, giro o tamaño del fusil en la mano | `features/weapons/rifle_model.tscn` | nodo `Visual`, Transform en el Inspector |
 | Zoom al apuntar | `data/player/player_stats.tres` | `normal_fov`, `aim_fov`, `aim_zoom_speed` |
 | Qué golpea la bala | `features/weapons/rifle.gd` | constante `HIT_MASK` |
-| Velocidades, salto, altura agachado, sensibilidad del mouse por defecto | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...). La sensibilidad elegida en Configuraciones la guarda `SettingsStore` y tiene prioridad |
+| Velocidades, salto, sensibilidad del mouse por defecto | `data/player/player_stats.tres` | Inspector (`walk_speed`, `jump_velocity`, `mouse_sensitivity`...). La sensibilidad elegida en Configuraciones la guarda `SettingsStore` y tiene prioridad |
 | Vida y chaleco del jugador (100 / 100, empieza en 50) | `data/player/player_stats.tres` | `max_health`, `max_armor`, `start_armor` |
 | Vida o chaleco de una entidad | su escena, nodo `HealthComponent` | Inspector (`max_health`, `max_armor`, `start_armor`) |
 | Cómo se reparte el daño entre chaleco y vida | `core/health_component.gd` | `take_damage()` |

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btep6mqwpv6tw"]
 
 [ext_resource type="Script" uid="uid://u8w0x42fswjo" path="res://features/enemies/chuchus/chuchus.gd" id="1_xpl3a"]
-[ext_resource type="Resource" path="res://data/bosses/chuchus.tres" id="2_g6xx6"]
+[ext_resource type="Resource" uid="uid://bamiq62vvrip5" path="res://data/bosses/chuchus.tres" id="2_g6xx6"]
 [ext_resource type="PackedScene" uid="uid://c4f45xxo3a326" path="res://assets/models/chuchus.glb" id="3_i757x"]
 [ext_resource type="AnimationLibrary" uid="uid://cim64rwqb4fdk" path="res://assets/animations/libraries/chuchus.tres" id="4_7jak1"]
 [ext_resource type="Script" uid="uid://biiwd1l0qtshu" path="res://core/health_component.gd" id="5_sa75u"]
@@ -14,7 +14,7 @@ height = 2.4
 
 [node name="Chuchus" type="CharacterBody3D" unique_id=759749404]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_xpl3a")
 stats = ExtResource("2_g6xx6")
 
@@ -22,7 +22,7 @@ stats = ExtResource("2_g6xx6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("CapsuleShape3D_7jak1")
 
-[node name="Visual" type="Node3D" parent="." unique_id=2137481673 instance=ExtResource("3_i757x")]
+[node name="Visual" parent="." unique_id=2137481673 instance=ExtResource("3_i757x")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1856577077]

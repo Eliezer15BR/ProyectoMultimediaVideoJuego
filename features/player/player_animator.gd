@@ -5,7 +5,7 @@ extends AnimationPlayer
 ##
 ## Prioridad: die > acción (hit, melee, reload > shoot) > en el aire (jump,
 ## una sola vez)
-## > agachado (crouch; quieto = congelado) > run / walk / idle según la velocidad.
+## > run / walk / idle según la velocidad.
 
 ## Por debajo de esta velocidad (m/s) está quieto.
 const MOVE_THRESHOLD: float = 0.5
@@ -59,12 +59,6 @@ func _process(_delta: float) -> void:
 		return
 	var anim_name: String = _locomotion()
 	play(anim_name, BLEND_TIME)
-	# No hay clip de "agachado quieto": se congela el de caminar agachado.
-	# Se espera BLEND_TIME para que termine la mezcla y se vea agachado
-	# (si se pausa enseguida, la mezcla se congela todavía de pie).
-	var still: bool = _flat_speed() < MOVE_THRESHOLD
-	if anim_name == "crouch" and still and current_animation_position >= BLEND_TIME:
-		pause()
 
 
 ## El salto se pone UNA vez al dejar el suelo y se congela en su punto más
@@ -78,8 +72,6 @@ func _update_jump() -> void:
 
 ## Elige la animación de moverse según el estado del jugador.
 func _locomotion() -> String:
-	if _player.is_crouching():
-		return "crouch"
 	var speed: float = _flat_speed()
 	if speed >= RUN_THRESHOLD:
 		return "run"

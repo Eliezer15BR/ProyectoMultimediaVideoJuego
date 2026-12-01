@@ -35,13 +35,18 @@ func _perform_attack(target: Node3D) -> void:
 
 
 ## El armado no persigue: sobrescribe CHASE para que se quede en su sitio.
+## Si es seguidor (FOLLOWER), camina hacia el jugador hasta tenerlo a tiro.
 func _process_chase(player: Node3D) -> void:
 	if player == null:
 		_state = State.PATROL
 		return
-	var distance: float = _flat_distance_to(player.global_position)
-	if distance > stats.lose_target_range:
+	if not _in_range(player, stats.lose_target_range):
 		_state = State.PATROL
+		return
+	var distance: float = _flat_distance_to(player.global_position)
+	if follow_mode == FollowMode.FOLLOWER and distance > stats.attack_range:
+		_play_anim("run")
+		_move_towards(player.global_position + _flank_offset, stats.chase_speed)
 		return
 	# Se queda quieto apuntando al jugador aunque esté en "CHASE".
 	_stop_horizontal()

@@ -12,7 +12,7 @@
 
 **4. (Qué pasa si)** En `_apply_movement()`, ¿qué pasa si cambias `transform.basis * Vector3(...)` por solo `Vector3(...)`? Pruébalo pensando: giras la cámara 90° a la derecha y presionas W.
 
-**5. (Qué pasa si)** ¿Por qué el jugador no se levanta si sueltas Ctrl debajo del techo bajo? Nombra la función y el método de Godot que lo comprueban.
+**5. (Qué pasa si)** En `_current_speed()`, ¿qué pasa si borras el `if` que revisa la acción `aim`? Prueba pensando: mantienes clic derecho y Shift a la vez.
 
 **6. (Qué pasa si)** En `player_camera.gd`, ¿por qué el giro del stick se multiplica por `delta` y el del mouse no?
 
@@ -22,6 +22,6 @@
 
 **Práctica 2.** El jugador es azul. Hazlo verde y haz que la cámara pueda mirar hasta 60° hacia arriba.
 
-**Práctica 3.** Haz que el jugador **sí** pueda saltar estando agachado. Compruébalo en la escena de prueba.
+**Práctica 3.** Haz que el jugador **sí** pueda correr mientras apunta. Compruébalo en la escena de prueba.
 
 **Práctica 4.** Con el mando, la cámara gira demasiado lento. Haz que el stick derecho gire el doble de rápido, sin tocar la velocidad del mouse.

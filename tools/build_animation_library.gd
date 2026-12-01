@@ -10,7 +10,7 @@ const ANIMS: String = "res://assets/animations/"
 ## Clip de referencia para medir la altura de la cadera de pie.
 const REFERENCE_FBX: String = "rifle/Rifle_Idle.fbx"
 const FOOT_BONES: Array[String] = ["mixamorig_LeftToeBase", "mixamorig_RightToeBase"]
-const LOOP: Array[String] = ["idle", "walk", "run", "crouch"]
+const LOOP: Array[String] = ["idle", "walk", "run"]
 
 ## personaje -> { nombre del contrato -> archivo .fbx }
 const CHARACTERS: Dictionary = {
@@ -26,7 +26,20 @@ const CHARACTERS: Dictionary = {
 		"jump": "rifle/Rifle_Jump.fbx",
 		"reload": "rifle/Reload.fbx",
 		"reload_still": "rifle/Reloading.fbx",
-		"crouch": "locomotion/Walk_Crouching_Forward.fbx",
+	},
+	## Enemigo con palo y armado (farmer.glb). Mismos clips que eliseo.
+	"farmer":
+	{
+		"idle": "rifle/Rifle_Idle.fbx",
+		"walk": "rifle/Rifle_Walk.fbx",
+		"run": "rifle/Rifle_Run.fbx",
+		"shoot": "rifle/Firing_Rifle.fbx",
+		"melee": "melee/Punching.fbx",
+		"hit": "reactions_deaths/Hit_Reaction.fbx",
+		"die": "reactions_deaths/Death.fbx",
+		"jump": "rifle/Rifle_Jump.fbx",
+		"reload": "rifle/Reload.fbx",
+		"reload_still": "rifle/Reloading.fbx",
 	},
 	"monkey":
 	{

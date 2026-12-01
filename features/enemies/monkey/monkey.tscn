@@ -12,7 +12,7 @@ height = 1.0
 
 [node name="Monkey" type="CharacterBody3D" unique_id=368412868]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_716p1")
 stats = ExtResource("2_plprc")
 

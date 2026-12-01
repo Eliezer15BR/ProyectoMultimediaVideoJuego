@@ -13,7 +13,7 @@ Los nombres ya están en `project.godot`. Cada cuerpo se pone en **su capa** (la
 
 Máscaras recomendadas:
 - **Jugador** (mueve): detecta `world`.
-- **Enemigo** (mueve): detecta `world` y `player`.
+- **Enemigo** (mueve): detecta `world`, `player` y `enemies` (así los enemigos no se atraviesan entre sí).
 - **Disparo del fusil** (raycast): detecta `world` y `enemies`.
 - **Proyectil enemigo:** detecta `world` y `player`.
 - **Objetos recogibles y disparadores:** detectan `player`.

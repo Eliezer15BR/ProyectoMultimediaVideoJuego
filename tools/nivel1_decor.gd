@@ -102,7 +102,9 @@ static func add_road(root: Node3D, points: Array, width: float) -> void:
 		var seg: MeshInstance3D = MeshInstance3D.new()
 		seg.name = "RoadSeg_%d" % i
 		seg.mesh = mesh
-		seg.position = (a + b) * 0.5 + Vector3(0, 0.015, 0)
+		# Cada tramo a una altura distinta (4 cm + 1 cm por tramo): donde dos
+		# tramos se enciman, o el tramo y el suelo, ya no parpadean (z-fighting).
+		seg.position = (a + b) * 0.5 + Vector3(0, 0.04 + 0.01 * i, 0)
 		seg.rotation.y = atan2(b.x - a.x, b.z - a.z)
 		road.add_child(seg)
 

@@ -122,6 +122,8 @@ func _spawn_ambient_monkeys() -> void:
 	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
 	var base_z: float = player.global_position.z if player != null else LEVEL_MID_Z
 	for i: int in STATS.monkey_wave_count:
+		if not SpawnLimit.can_spawn(get_tree()):
+			break
 		var monkey: EnemyBase = packed.instantiate() as EnemyBase
 		if monkey == null:
 			continue
@@ -129,6 +131,7 @@ func _spawn_ambient_monkeys() -> void:
 		var x: float = side_sign * randf_range(MONKEY_SIDE_MIN_X, MONKEY_SIDE_MAX_X)
 		var z_offset: float = randf_range(-MONKEY_Z_SPREAD, MONKEY_Z_SPREAD)
 		var z: float = clampf(base_z + z_offset, LEVEL_MIN_Z, LEVEL_MAX_Z)
+		SpawnLimit.register(monkey)
 		add_child(monkey)
 		monkey.global_position = Vector3(x, SPAWN_HEIGHT, z)
 		if player != null:

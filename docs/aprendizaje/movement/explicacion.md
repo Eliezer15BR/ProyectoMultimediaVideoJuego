@@ -1,14 +1,14 @@
 # Movimiento y cámara: explicación
 
 ## Qué hace la feature
-El jugador (Eliseo) es un `CharacterBody3D` que camina (3 m/s), corre con Shift (6 m/s), salta con Espacio y se agacha manteniendo Ctrl (1,5 m/s). La cámara es en tercera persona, estilo shooter: el mouse gira el cuerpo del jugador a los lados y la cámara arriba/abajo. Todos los números viven en `data/player/player_stats.tres`. **En el aire la velocidad no cambia:** se guarda la que llevaba al despegar (`_air_speed`), así no se puede empezar a correr ni frenar en pleno salto; sí se puede cambiar de dirección.
+El jugador (Eliseo) es un `CharacterBody3D` que camina (3 m/s), corre con Shift (6 m/s), salta con Espacio y al apuntar camina (3 m/s). La cámara es en tercera persona, estilo shooter: el mouse gira el cuerpo del jugador a los lados y la cámara arriba/abajo. Todos los números viven en `data/player/player_stats.tres`. **En el aire la velocidad no cambia:** se guarda la que llevaba al despegar (`_air_speed`), así no se puede empezar a correr ni frenar en pleno salto; sí se puede cambiar de dirección.
 
 ## Mapa de archivos
 | Archivo | Responsabilidad |
 |---|---|
 | `features/player/player_stats.gd` | Clase `PlayerStats` (Resource): declara los valores del jugador con `@export`. |
 | `data/player/player_stats.tres` | Los valores reales que usa el juego (se editan en el Inspector). |
-| `features/player/player.gd` | Movimiento: gravedad, salto, caminar/correr, agacharse. |
+| `features/player/player.gd` | Movimiento: gravedad, salto, caminar/correr. |
 | `features/player/player_camera.gd` | Cámara: captura el mouse y gira cuerpo y pivote. |
 | `features/player/player.tscn` | La escena del jugador (árbol abajo). |
 | `features/player/test/player_test.tscn` + `player_test.gd` | Escena de prueba: suelo, cajas, techo bajo, postes y texto de posición/velocidad. Esc suelta el mouse. |
@@ -27,10 +27,9 @@ El `SpringArm3D` acerca la cámara si hay una pared detrás, para que no la atra
 ## Cómo funciona, paso a paso
 Cada frame de física, `_physics_process` (`player.gd`) llama en orden:
 1. `_apply_gravity(delta)`: si no está en el suelo, suma `get_gravity() * delta` a `velocity` (la gravedad del proyecto, 9,8).
-2. `_update_crouch()`: si se mantiene `crouch`, se agacha; al soltar, primero `_can_stand_up()` usa `test_move` para probar si el cuerpo cabe hacia arriba. Si hay techo, sigue agachado. `_set_height()` cambia la altura de la cápsula, aplasta el `Visual` y baja el `CameraPivot`.
-3. `_try_jump()`: con `jump` recién presionado, en el suelo y de pie, pone `velocity.y = jump_velocity`.
-4. `_apply_movement()`: `Input.get_vector(...)` junta WASD en un `Vector2`; `transform.basis *` lo gira según hacia dónde mira el cuerpo; se multiplica por `_current_speed()` (agachado > corriendo > caminando).
-5. `move_and_slide()`: Godot mueve el cuerpo con esa `velocity` y lo hace deslizar contra paredes y suelo.
+2. `_try_jump()`: con `jump` recién presionado y en el suelo, pone `velocity.y = jump_velocity`.
+3. `_apply_movement()`: `Input.get_vector(...)` junta WASD en un `Vector2`; `transform.basis *` lo gira según hacia dónde mira el cuerpo; se multiplica por `_current_speed()` (apuntando = caminar > corriendo > caminando).
+4. `move_and_slide()`: Godot mueve el cuerpo con esa `velocity` y lo hace deslizar contra paredes y suelo.
 
 **La cámara** (`player_camera.gd`): hay dos entradas y las dos terminan en la misma función `_look(yaw, pitch)`:
 - **Mouse** (`_unhandled_input`): cuando llega un `InputEventMouseMotion` y el mouse está capturado, usa los píxeles movidos × `mouse_sensitivity`.
@@ -45,9 +44,7 @@ Dentro de `_look`:
 |---|---|---|
 | `walk_speed` | 3 | Velocidad caminando (m/s) |
 | `run_speed` | 6 | Velocidad corriendo |
-| `crouch_speed` | 1,5 | Velocidad agachado |
 | `jump_velocity` | 5 | Impulso del salto (unos 1,2 m) |
-| `stand_height` / `crouch_height` | 1,8 / 1,0 | Altura de pie / agachado (m) |
 | `mouse_sensitivity` | 0,002 | Giro por píxel de mouse (radianes) |
 | `joystick_look_speed` | 3 | Giro con el stick derecho a fondo (radianes por segundo) |
 | `pitch_min_degrees` / `pitch_max_degrees` | -60 / 40 | Cuánto se puede mirar abajo / arriba |
@@ -62,9 +59,8 @@ La distancia de la cámara (3 m) y el hombro (0,5 m) están en el nodo `SpringAr
 4. **Poder mirar más arriba:** `player_stats.tres` → `pitch_max_degrees`.
 5. **Cámara más lejos:** `player.tscn` → `SpringArm3D` → `Spring Length`.
 6. **Cambiar el color del jugador:** `player.tscn` → `Visual` → Mesh → Material → `Albedo Color`.
-7. **Agacharse más bajo:** `player_stats.tres` → `crouch_height`.
-8. **Stick derecho más rápido:** `player_stats.tres` → `joystick_look_speed`.
-9. **Permitir saltar agachado:** `player.gd`, `_try_jump()`: quitar `and not _is_crouching`.
+7. **Stick derecho más rápido:** `player_stats.tres` → `joystick_look_speed`.
+8. **Poder correr apuntando:** `player.gd`, `_current_speed()`: quitar el `if` de `aim`.
 
 ## Qué pasa si se borra o rompe cada pieza
 - **`move_and_slide()`**: el jugador no se mueve nada (la velocidad se calcula pero nunca se aplica).
