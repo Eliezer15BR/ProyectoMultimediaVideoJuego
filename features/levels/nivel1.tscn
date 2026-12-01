@@ -1390,7 +1390,7 @@ transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76
 light_color = Color(1, 0.9, 0.68, 1)
 light_energy = 1.65
 shadow_enabled = true
-directional_shadow_max_distance = 160.0
+directional_shadow_max_distance = 80.0
 directional_shadow_blend_splits = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=262135615]
@@ -1399,31 +1399,31 @@ environment = SubResource("Environment_2tifl")
 [node name="DirtRoad" type="Node3D" parent="." unique_id=1788024481]
 
 [node name="RoadSeg_0" type="MeshInstance3D" parent="DirtRoad" unique_id=25035814]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.015, -30)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.04, -30)
 mesh = SubResource("BoxMesh_kedj2")
 
 [node name="RoadSeg_1" type="MeshInstance3D" parent="DirtRoad" unique_id=634733441]
-transform = Transform3D(-0.9805807, 0, 0.19611606, 0, 1, 0, -0.19611606, 0, -0.9805807, 5, 0.015, -85)
+transform = Transform3D(-0.9805807, 0, 0.19611606, 0, 1, 0, -0.19611606, 0, -0.9805807, 5, 0.05, -85)
 mesh = SubResource("BoxMesh_ipfna")
 
 [node name="RoadSeg_2" type="MeshInstance3D" parent="DirtRoad" unique_id=41235731]
-transform = Transform3D(-0.9950372, 0, 0.09950372, 0, 1, 0, -0.09950372, 0, -0.9950372, 12.5, 0.015, -135)
+transform = Transform3D(-0.9950372, 0, 0.09950372, 0, 1, 0, -0.09950372, 0, -0.9950372, 12.5, 0.06, -135)
 mesh = SubResource("BoxMesh_6gwm7")
 
 [node name="RoadSeg_3" type="MeshInstance3D" parent="DirtRoad" unique_id=16362616]
-transform = Transform3D(-0.95782626, 0, -0.28734794, 0, 1, 0, 0.28734794, 0, -0.95782626, 7.5, 0.015, -185)
+transform = Transform3D(-0.95782626, 0, -0.28734794, 0, 1, 0, 0.28734794, 0, -0.95782626, 7.5, 0.07, -185)
 mesh = SubResource("BoxMesh_seblr")
 
 [node name="RoadSeg_4" type="MeshInstance3D" parent="DirtRoad" unique_id=619626746]
-transform = Transform3D(-0.9805807, 0, -0.19611606, 0, 1, 0, 0.19611606, 0, -0.9805807, -5, 0.015, -235)
+transform = Transform3D(-0.9805807, 0, -0.19611606, 0, 1, 0, 0.19611606, 0, -0.9805807, -5, 0.08, -235)
 mesh = SubResource("BoxMesh_wfspl")
 
 [node name="RoadSeg_5" type="MeshInstance3D" parent="DirtRoad" unique_id=953949800]
-transform = Transform3D(-0.9805807, 0, 0.19611606, 0, 1, 0, -0.19611606, 0, -0.9805807, -5, 0.015, -285)
+transform = Transform3D(-0.9805807, 0, 0.19611606, 0, 1, 0, -0.19611606, 0, -0.9805807, -5, 0.09, -285)
 mesh = SubResource("BoxMesh_857q3")
 
 [node name="RoadSeg_6" type="MeshInstance3D" parent="DirtRoad" unique_id=1486742786]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.015, -330)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, -330)
 mesh = SubResource("BoxMesh_mxw3a")
 
 [node name="Scenery" type="Node3D" parent="." unique_id=1498687915]
