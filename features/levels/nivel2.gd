@@ -6,6 +6,7 @@ extends "res://features/levels/level_builder.gd"
 ##   - Al morir ChuChus: emite Events.level_completed("nivel2").
 
 const CHUCHUS_SCENE: String = "res://features/enemies/chuchus/chuchus.tscn"
+const BONUS_AMMO_NIVEL2: int = 150
 
 var _completed: bool = false
 
@@ -14,6 +15,21 @@ func _ready() -> void:
 	super._ready()
 	Events.enemy_died.connect(_on_enemy_died)
 	_spawn_chuchus()
+	_grant_bonus_ammo.call_deferred()
+
+
+## Da 150 balas adicionales al protagonista al iniciar el Nivel 2.
+func _grant_bonus_ammo() -> void:
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	var rifle: Rifle = player.get_node_or_null("CameraPivot/Rifle") as Rifle
+	if rifle == null or rifle.stats == null:
+		return
+	var local_stats: RifleStats = rifle.stats.duplicate() as RifleStats
+	local_stats.max_reserve = maxi(local_stats.max_reserve, rifle.in_reserve + BONUS_AMMO_NIVEL2)
+	rifle.stats = local_stats
+	rifle.add_ammo(BONUS_AMMO_NIVEL2)
 
 
 ## Instancia al jefe final sobre el marcador N2_BOSS_CHUCHUS.

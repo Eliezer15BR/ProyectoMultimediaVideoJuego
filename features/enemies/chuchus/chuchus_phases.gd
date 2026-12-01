@@ -16,6 +16,7 @@ const ROAR_FALLBACK_TIME: float = 2.0
 const CLUB_SCENE: String = "res://features/enemies/club/club.tscn"
 const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
 const PHASE1_CLUB_COUNT: int = 5
+const PHASE1_CLUB_INTERVAL: float = 20.0
 const PHASE3_MONKEY_COUNT: int = 5
 const PHASE3_MONKEY_INTERVAL: float = 15.0
 
@@ -30,6 +31,7 @@ var _retreat_target: Vector3 = Vector3.ZERO
 var _alive_reinforcements: int = 0
 var _roar_elapsed: float = 0.0
 var _roar_duration: float = ROAR_FALLBACK_TIME
+var _club_timer: Timer = null
 var _monkey_timer: Timer = null
 
 
@@ -99,6 +101,8 @@ func process_roar(delta: float) -> void:
 
 
 func clear_visuals() -> void:
+	if _club_timer != null:
+		_club_timer.stop()
 	if _monkey_timer != null:
 		_monkey_timer.stop()
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 0)
@@ -120,6 +124,8 @@ func _on_enemy_died(enemy: Node) -> void:
 
 func _enter_phase2() -> void:
 	phase = 2
+	if _club_timer != null:
+		_club_timer.stop()
 	_health.invulnerable = true
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 2)
 	Events.boss_phase_changed.emit(BOSS_NAME, 2)
@@ -156,6 +162,17 @@ func _enter_phase3() -> void:
 
 func _spawn_phase1_clubs() -> void:
 	_spawn_ring(CLUB_SCENE, PHASE1_CLUB_COUNT, 6.0)
+	_club_timer = Timer.new()
+	_club_timer.name = "Phase1ClubTimer"
+	_club_timer.wait_time = PHASE1_CLUB_INTERVAL
+	_club_timer.autostart = true
+	_club_timer.timeout.connect(_on_phase1_club_timeout)
+	add_child(_club_timer)
+
+
+func _on_phase1_club_timeout() -> void:
+	if phase == 1 and _boss != null and not _health.is_dead():
+		_spawn_ring(CLUB_SCENE, PHASE1_CLUB_COUNT, 6.0)
 
 
 func _start_phase3_monkeys() -> void:
