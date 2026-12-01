@@ -13,6 +13,11 @@ const REINFORCEMENT_GROUP: String = "chuchus_reinforcement"
 const RETREAT_ARRIVE_DIST: float = 2.0
 const ROAR_ANIM_SPEED: float = 2.5
 const ROAR_FALLBACK_TIME: float = 2.0
+const CLUB_SCENE: String = "res://features/enemies/club/club.tscn"
+const MONKEY_SCENE: String = "res://features/enemies/monkey/monkey.tscn"
+const PHASE1_CLUB_COUNT: int = 5
+const PHASE3_MONKEY_COUNT: int = 5
+const PHASE3_MONKEY_INTERVAL: float = 15.0
 
 var phase: int = 1
 
@@ -25,6 +30,7 @@ var _retreat_target: Vector3 = Vector3.ZERO
 var _alive_reinforcements: int = 0
 var _roar_elapsed: float = 0.0
 var _roar_duration: float = ROAR_FALLBACK_TIME
+var _monkey_timer: Timer = null
 
 
 ## Recibe las referencias del jefe (llamada hacia abajo desde chuchus.gd).
@@ -46,6 +52,7 @@ func announce_initial() -> void:
 		return
 	Events.boss_phase_changed.emit(BOSS_NAME, phase)
 	Events.boss_health_changed.emit(BOSS_NAME, _health.health, _health.max_health)
+	_spawn_phase1_clubs()
 
 
 func get_speed_multiplier() -> float:
@@ -92,12 +99,14 @@ func process_roar(delta: float) -> void:
 
 
 func clear_visuals() -> void:
+	if _monkey_timer != null:
+		_monkey_timer.stop()
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 0)
 
 
 func _on_health_changed(current: int, maximum: int) -> void:
 	Events.boss_health_changed.emit(BOSS_NAME, current, maximum)
-	if phase == 1 and _stats != null and current > 0 and current <= _stats.phase2_health_threshold:
+	if phase == 1 and _stats != null and current <= _stats.phase2_health_threshold:
 		_enter_phase2()
 
 
@@ -131,12 +140,50 @@ func _spawn_reinforcements() -> void:
 
 func _enter_phase3() -> void:
 	phase = 3
+	_health.reset()
 	_health.invulnerable = false
 	ChuchusPhaseVisuals.set_phase_aura(_boss, 3)
 	Events.boss_phase_changed.emit(BOSS_NAME, 3)
+	Events.boss_health_changed.emit(BOSS_NAME, _health.max_health, _health.max_health)
 	_roar_elapsed = 0.0
 	_roar_duration = ROAR_FALLBACK_TIME
 	if _anim != null and _anim.has_animation("phase_change"):
 		_anim.play("phase_change", -1.0, ROAR_ANIM_SPEED)
 		_roar_duration = _anim.get_animation("phase_change").length / ROAR_ANIM_SPEED
+	_start_phase3_monkeys()
 	phase_transition.emit(3)
+
+
+func _spawn_phase1_clubs() -> void:
+	_spawn_ring(CLUB_SCENE, PHASE1_CLUB_COUNT, 6.0)
+
+
+func _start_phase3_monkeys() -> void:
+	_spawn_ring(MONKEY_SCENE, PHASE3_MONKEY_COUNT, 7.5)
+	_monkey_timer = Timer.new()
+	_monkey_timer.name = "Phase3MonkeyTimer"
+	_monkey_timer.wait_time = PHASE3_MONKEY_INTERVAL
+	_monkey_timer.autostart = true
+	_monkey_timer.timeout.connect(_on_phase3_monkey_timeout)
+	add_child(_monkey_timer)
+
+
+func _on_phase3_monkey_timeout() -> void:
+	if phase == 3 and _boss != null and not _health.is_dead():
+		_spawn_ring(MONKEY_SCENE, PHASE3_MONKEY_COUNT, 7.5)
+
+
+func _spawn_ring(scene_path: String, count: int, radius: float) -> void:
+	if _boss == null or not ResourceLoader.exists(scene_path):
+		return
+	var packed: PackedScene = load(scene_path) as PackedScene
+	var level_root: Node = get_tree().current_scene
+	if packed == null or level_root == null:
+		return
+	for i: int in count:
+		var ang: float = (float(i) / float(count)) * TAU + randf_range(-0.2, 0.2)
+		var inst: Node3D = packed.instantiate() as Node3D
+		if inst == null:
+			continue
+		level_root.add_child(inst)
+		inst.global_position = _boss.global_position + Vector3(cos(ang) * radius, 0.1, sin(ang) * radius)

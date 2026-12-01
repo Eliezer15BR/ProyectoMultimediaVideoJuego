@@ -11,6 +11,8 @@ const THROW_RELEASE_RATIO: float = 0.5
 const THROW_FALLBACK_TIME: float = 1.6
 const TARGET_AIM_HEIGHT: float = 0.9
 
+var only_molotov: bool = false
+
 var _stats: ChuchusStats = null
 var _anim: AnimationPlayer = null
 var _origin: Marker3D = null
@@ -65,8 +67,13 @@ func process_throw(player: Node3D, delta: float) -> void:
 		_released = true
 		if player != null and _origin != null:
 			var target: Vector3 = player.global_position + Vector3.UP * TARGET_AIM_HEIGHT
-			ThrownObject.spawn_random(
-				_scene, get_tree().current_scene, _origin.global_position, target, _stats
-			)
+			if only_molotov:
+				ThrownObject.spawn_molotov(
+					_scene, get_tree().current_scene, _origin.global_position, target, _stats
+				)
+			else:
+				ThrownObject.spawn_random(
+					_scene, get_tree().current_scene, _origin.global_position, target, _stats
+				)
 	if _elapsed >= _duration:
 		throw_finished.emit()

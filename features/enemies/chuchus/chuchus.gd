@@ -64,7 +64,11 @@ func _run_state(player: Node3D, dist: float, delta: float) -> void:
 		State.MELEE:
 			_process_melee(player, dist)
 		State.THROW:
-			velocity = Vector3(0.0, velocity.y, 0.0)
+			if _phases.phase == 3 and player != null:
+				var move_spd: float = stats.move_speed * _phases.get_speed_multiplier() * 0.75
+				ChuchusMotion.move_towards(self, player.global_position, move_spd)
+			else:
+				velocity = Vector3(0.0, velocity.y, 0.0)
 			if not _thrower.is_released() and player != null:
 				ChuchusMotion.look_at_flat(self, player.global_position)
 			_thrower.process_throw(player, delta)
@@ -94,7 +98,9 @@ func _process_chase(player: Node3D, dist: float) -> void:
 
 func _begin_throw(player: Node3D) -> void:
 	_state = State.THROW
-	velocity = Vector3(0.0, velocity.y, 0.0)
+	if _phases.phase != 3:
+		velocity = Vector3(0.0, velocity.y, 0.0)
+	_thrower.only_molotov = (_phases.phase == 3)
 	ChuchusMotion.look_at_flat(self, player.global_position)
 	_thrower.start()
 
@@ -137,7 +143,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 
 func _on_died() -> void:
-	if _state == State.DEAD:
+	if _phases.phase < 3 or _state == State.DEAD:
 		return
 	_state = State.DEAD
 	collision_layer = 0

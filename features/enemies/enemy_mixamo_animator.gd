@@ -13,12 +13,12 @@ var _enemy_root: Node3D
 
 
 func _ready() -> void:
-	var visual: Node = get_parent()
-	if visual == null:
+	var parent_model: Node = get_parent()
+	if parent_model == null:
 		return
-	_enemy_root = visual.get_parent() as Node3D
-	_tint_meshes(visual)
-	_setup_hand_attachment(visual)
+	_enemy_root = parent_model.get_parent() as Node3D
+	_tint_meshes(parent_model)
+	_setup_hand_attachment(parent_model)
 
 
 func _process(_delta: float) -> void:
@@ -31,7 +31,6 @@ func _process(_delta: float) -> void:
 			_weapon.global_position = hand_pos
 			_weapon.global_basis = hand_basis * _weapon_base_basis
 		else:
-			# Misma alineación que player_animator.gd: apunta al frente del enemigo.
 			var root_basis: Basis = _enemy_root.global_basis.orthonormalized()
 			_weapon.global_position = hand_pos + root_basis * Vector3(0.0, 0.02, -0.16)
 			_weapon.global_basis = root_basis * _weapon_base_basis

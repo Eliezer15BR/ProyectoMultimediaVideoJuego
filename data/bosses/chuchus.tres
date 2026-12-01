@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_chuchus_stats")
-max_health = 1000
+max_health = 3000
 move_speed = 4.5
 detection_range = 60.0
 melee_damage = 30
@@ -20,7 +20,7 @@ molotov_damage = 35
 molotov_radius = 3.5
 crate_damage = 20
 can_damage = 10
-phase2_health_threshold = 500
+phase2_health_threshold = 0
 phase2_throw_range_multiplier = 2.0
 reinforcement_detection_range = 80.0
 guard_radar_range = 45.0

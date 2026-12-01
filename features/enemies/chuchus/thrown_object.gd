@@ -33,6 +33,16 @@ static func spawn_random(
 	projectile.launch(target_pos, ALL_KINDS.pick_random(), stats)
 
 
+## Instancia específicamente un molotov rojo con daño en área.
+static func spawn_molotov(
+	scene: PackedScene, parent: Node, origin: Vector3, target_pos: Vector3, stats: ChuchusStats
+) -> void:
+	var projectile: ThrownObject = scene.instantiate() as ThrownObject
+	parent.add_child(projectile)
+	projectile.global_position = origin
+	projectile.launch(target_pos, Kind.MOLOTOV, stats)
+
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
