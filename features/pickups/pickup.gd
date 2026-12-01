@@ -1,3 +1,4 @@
+class_name Pickup
 extends Area3D
 ## Objeto recogible (botiquín, balas o escudo). Capa 5 (pickups), detecta
 ## al jugador (capa 2). Usa modelos 3D reales para botiquín y chaleco, más un
@@ -22,7 +23,7 @@ var _time: float = 0.0
 var _base_y: float = 0.0
 
 @onready var _visual: Node3D = $Visual
-@onready var _glow: OmniLight3D = $GlowLight
+@onready var _glow: OmniLight3D = get_node_or_null("GlowLight")
 @onready var _prompt: Label3D = $Prompt
 
 
@@ -47,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## El jugador decide si le sirve: si devuelve true, el objeto desaparece.
+## La Docmasita (docmasita_pickup.gd) cambia solo esta función.
 func try_collect() -> void:
 	if _player != null and _player.collect(stats):
 		Sfx.play_3d(COLLECT_SOUND, global_position, self)
