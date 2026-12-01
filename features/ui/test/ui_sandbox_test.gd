@@ -1,5 +1,6 @@
 extends Control
 ## Escena sandbox aislada para probar visualmente HUD, Docmasita y Menú sin gameplay.
+## Simula el juego emitiendo las mismas señales de Events que emite el jugador.
 
 const HUD_SCENE_PATH: String = "res://features/ui/hud/hud.tscn"
 
@@ -22,9 +23,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("switch_weapon"):
 		_state.switch_weapon()
 	elif event.is_action_pressed("use_docmasita"):
-		_state.hud.trigger_docmasita(10.0)
-	elif event.is_action_pressed("aim"):
-		_state.toggle_ads()
+		Events.docmasita_activated.emit(10.0)
 
 
 func _build_backdrop() -> void:
@@ -33,7 +32,7 @@ func _build_backdrop() -> void:
 	bg.color = Color(0.14, 0.17, 0.21, 1.0)
 	add_child(bg)
 	var hint: Label = UiThemeHelper.make_label(
-		"UI SANDBOX TEST — Usa los botones o Clic/R/Q/F/ClicDer", 14, UiThemeHelper.MUTED_TEXT
+		"UI SANDBOX TEST — Usa los botones o Clic/R/Q/F", 14, UiThemeHelper.MUTED_TEXT
 	)
 	UiThemeHelper.set_box_rect(
 		hint, Vector4(0.5, 0.0, 0.5, 0.0), Vector4(-240.0, 96.0, 240.0, 120.0)
@@ -52,7 +51,6 @@ func _setup_hud() -> GameHud:
 			hud = GameHud.new()
 		hud.name = "GameHud"
 		add_child(hud)
-	hud.auto_connect_events = false
 	return hud
 
 
@@ -83,15 +81,11 @@ func _button_specs() -> Array[Array]:
 		["Disparar", _state.shoot],
 		["Recargar (2s)", _state.reload],
 		["Cambiar Arma", _state.switch_weapon],
-		["Toggle ADS", _state.toggle_ads],
-		["Hitmarker", _state.hud.trigger_hitmarker.bind(false)],
-		["Toggle [E] Aviso", _state.toggle_prompt],
 		["Mostrar Leojobs", _state.show_boss.bind("LEOJOBS", 500)],
 		["Mostrar ChuChus", _state.show_boss.bind("GENERAL CHUCHUS", 1000)],
 		["Dañar Jefe -120", _state.damage_boss],
-		["Ocultar Jefe", _state.hud.hide_boss_bar],
-		["Dar Docmasita", _state.hud.set_docmasita_available.bind(true)],
-		["Activar Docmasita 10s", _state.hud.trigger_docmasita.bind(10.0)],
+		["Dar Docmasita", Events.docmasita_collected.emit],
+		["Activar Docmasita 10s", Events.docmasita_activated.emit.bind(10.0)],
 		["Abrir Menú Principal", _state.toggle_menu],
 	]
 
