@@ -1,27 +1,27 @@
 # ChuChus (Fases 2 y 3): explicación
 
 ## Qué hace la feature
-Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fases 2 y 3** mediante composición (`ChuchusPhases`). Cuando ChuChus baja a `<= 500` de vida (50%), entra en **Fase 2**: activa `HealthComponent.invulnerable = true` con un escudo visual celeste, invoca **4 guardias** (`armed.tscn` con `guard.tres`) y **4 monos** (`monkey.tscn` con `monkey.tres`) en `N2_R01..N2_R08`, se retira corriendo a su reserva de planta más cercana (`N2_PLANTA_1` o `N2_PLANTA_2`) y desde ahí sigue lanzando objetos con el doble de alcance (`40 m`). Cuando caen los 8 refuerzos, entra en **Fase 3**: pierde la invulnerabilidad y el escudo, activa un aura rojiza, ruge quieto (`phase_change`) y vuelve al combate con **`+20%` de velocidad (`5,4 m/s`) y `+20%` de daño cuerpo a cuerpo (`36`)** hasta ser derrotado.
+Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fases 2 y 3** mediante composición (`ChuchusPhases`). Cuando ChuChus vacía su barra de la Fase 1 (`phase1_health = 1000`, umbral `phase2_health_threshold = 0`), entra en **Fase 2**: activa `HealthComponent.invulnerable = true` con un escudo visual celeste, invoca hasta **5 refuerzos** (guardias `armed.tscn` con `guard.tres` y monos `monkey.tscn`, alternados, por el tope de `SpawnLimit`) en los marcadores `N2_R01..N2_R08`, se retira corriendo a su reserva de planta más cercana (`N2_PLANTA_1` o `N2_PLANTA_2`) y desde ahí sigue lanzando objetos con el doble de alcance (`40 m`). Cuando caen los refuerzos (hasta 5), entra en **Fase 3**: pierde la invulnerabilidad y el escudo, activa un aura rojiza, recupera `3000` de vida (`max_health`), ruge quieto (`phase_change`) y vuelve al combate con **`+20%` de velocidad (`5,4 m/s`) y `+20%` de daño cuerpo a cuerpo (`36`)** hasta ser derrotado.
 
 ## Mapa de archivos
 | Archivo | Responsabilidad |
 |---|---|
 | `features/enemies/chuchus/chuchus_phases.gd` | Componente hijo `ChuchusPhases`: controla la fase (`1`, `2`, `3`), anuncios al HUD, invulnerabilidad, retirada y espera lanzando en Fase 2 (`process_retreat`, `process_phase2_hold`), conteo de refuerzos con `Events.enemy_died`, rugido de Fase 3 y multiplicadores. |
-| `features/enemies/chuchus/chuchus_reinforcements.gd` | Auxiliar puro: busca la reserva `"cajas_planta"` más cercana e instancia los 4 guardias y 4 monos en `N2_R01..N2_R08` duplicando sus stats en memoria para el radar de la arena. |
+| `features/enemies/chuchus/chuchus_reinforcements.gd` | Auxiliar puro: busca la reserva `"cajas_planta"` más cercana e instancia hasta 5 refuerzos (guardia y mono alternados, respetando `SpawnLimit`) en `N2_R01..N2_R08` duplicando sus stats en memoria para el radar de la arena. |
 | `features/enemies/chuchus/chuchus_phase_visuals.gd` | Auxiliar visual puro: crea y limpia el escudo celeste de Fase 2 y el aura rojiza de Fase 3 sobre ChuChus. |
 | `features/enemies/chuchus/chuchus_motion.gd` | Utilidades simples de desplazamiento plano, rotación y reproducción de animaciones protegidas para `chuchus.gd`. |
 | `features/enemies/chuchus/chuchus.gd` | FSM principal (`150` líneas) con `RETREAT`, `PHASE2_HOLD` y `PHASE_ROAR` delegados a `ChuchusPhases`; aplica los multiplicadores de velocidad y daño melee según la fase. |
 | `features/enemies/chuchus/chuchus_thrower.gd` | `can_throw()` acepta `range_multiplier` para duplicar el alcance solo en Fase 2 (`40 m`) y mantener `20 m` en Fases 1 y 3. |
-| `features/enemies/chuchus/chuchus_stats.gd` + `data/bosses/chuchus.tres` | Grupo `"Fases 2 y 3"` con umbral `500`, multiplicador de alcance Fase 2 (`2.0`), radares de monos (`80 m`), guardias (`45 m`), margen de pérdida (`10 m`) y multiplicadores Fase 3 (`1.2`). |
+| `features/enemies/chuchus/chuchus_stats.gd` + `data/bosses/chuchus.tres` | Grupo `"Fases 2 y 3"` con umbral `0` (entra al vaciar la barra), multiplicador de alcance Fase 2 (`2.0`), radares de monos (`80 m`), guardias (`45 m`), margen de pérdida (`10 m`) y multiplicadores Fase 3 (`1.2`). |
 | `features/enemies/chuchus/chuchus.tscn` | Incluye el nodo hijo `ChuchusPhases`. |
-| `features/enemies/chuchus/test/chuchus_test.{gd,tscn}` + `tools/{build_chuchus_scenes,chuchus_test_builder}.gd` | Escena de prueba con `N2_PLANTA_1/2`, `N2_R01..N2_R08`, `DropSpawner`, tecla `K` (200 de daño a ChuChus) y tecla `L` (eliminar 1 refuerzo vivo). |
+| `features/enemies/chuchus/test/chuchus_test.{gd,tscn}` | Escena de prueba con `N2_PLANTA_1/2`, `N2_R01..N2_R08`, `DropSpawner`, tecla `K` (200 de daño a ChuChus) y tecla `L` (eliminar 1 refuerzo vivo). |
 
 ## Cómo funciona, paso a paso
 
-### 1. Inicio y Fase 1 → Fase 2 (`<= 500` de vida)
+### 1. Inicio y Fase 1 → Fase 2 (al vaciar la barra)
 1. En `_ready()` de `chuchus.gd`, se conectan `phase_transition`, `retreat_arrived`, `phase2_throw_requested` y `roar_finished` de `ChuchusPhases` y se llama `_phases.setup(self, stats, _health, _anim)`.
 2. `ChuchusPhases.setup()` conecta `_health.health_changed` y `Events.enemy_died`.
-3. Cada vez que ChuChus recibe daño, `_on_health_changed()` emite `Events.boss_health_changed`. Si `phase == 1` y `current > 0` y `current <= stats.phase2_health_threshold` (`500`), llama `_enter_phase2()`.
+3. Cada vez que ChuChus recibe daño, `_on_health_changed()` emite `Events.boss_health_changed`. Si `phase == 1` y `current <= stats.phase2_health_threshold` (`0`), llama `_enter_phase2()`.
 4. `_enter_phase2()` hace 5 cosas:
    - Pone `phase = 2` y `_health.invulnerable = true` (los disparos y golpes del jugador ya no le quitan vida).
    - Muestra el escudo celeste con `ChuchusPhaseVisuals.set_phase_aura(_boss, 2)`.
@@ -35,7 +35,7 @@ Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fase
 3. Mientras tanto, `ChuchusReinforcements.spawn_all()` recorre los `Marker3D` de la escena actual: en cada `"guardia"` instancia `armed.tscn` con `guard.tres` y en cada `"mono"` instancia `monkey.tscn` con `monkey.tres`.
 4. Antes de `add_child()`, `_make_arena_stats()` **duplica en memoria** el `.tres` de cada refuerzo (sin tocar los archivos de Leonel) para ajustar su radar: `80 m` en monos (`projectile_speed == 0`) y `45 m` de detección/disparo en guardias (`projectile_speed > 0`). Además les asigna `enemy.position = pos` antes de `add_child()` para que `EnemyBase._ready()` guarde bien su punto inicial y los añade al grupo `"chuchus_reinforcement"`.
 
-### 3. Fase 2 → Fase 3 (al morir los 8 refuerzos)
+### 3. Fase 2 → Fase 3 (al morir los refuerzos (hasta 5))
 1. Cada vez que muere un enemigo, `Events.enemy_died` llega a `_on_enemy_died()` en `chuchus_phases.gd`. Si `phase == 2` y el enemigo pertenece al grupo `"chuchus_reinforcement"`, resta `1` a `_alive_reinforcements`.
 2. Al llegar a `0`, llama `_enter_phase3()`:
    - Pone `phase = 3` y `_health.invulnerable = false`.
@@ -47,7 +47,8 @@ Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fase
 
 ## Dónde viven los valores
 - **`data/bosses/chuchus.tres`** (grupo `"Fases 2 y 3"`, editable en el Inspector):
-  - `phase2_health_threshold = 500`
+  - `phase1_health = 1000` (vida de la Fase 1)
+  - `phase2_health_threshold = 0`
   - `phase2_throw_range_multiplier = 2.0` (`40 m` en Fase 2)
   - `reinforcement_detection_range = 80.0` (monos)
   - `guard_radar_range = 45.0` (guardias)

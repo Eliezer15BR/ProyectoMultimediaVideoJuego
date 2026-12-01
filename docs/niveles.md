@@ -38,7 +38,7 @@ Comportamiento: los de palo patrullan en un radio de 5 m y persiguen al detectar
 Arena plana de 70 x 70 m, centrada en (0,0,0). El jugador empieza al sur (0,0,32). Al fondo (norte) están el helicóptero y las cajas de planta, solo como decorado.
 - `N2_BOSS_CHUCHUS` aparece en (0,0,-12).
 - 12 coberturas repartidas (`N2_C01` a `N2_C12`) y 3 botiquines (`N2_M01` a `N2_M03`).
-- Fase 2 (ChuChus a 500 de vida): aparecen `N2_R01` a `N2_R08` (4 guardias y 4 monos). ChuChus es invulnerable mientras haya refuerzos vivos.
+- Fase 2 (ChuChus a 500 de vida): aparecen `N2_R01` a `N2_R08` (hasta 5 por el tope de enemigos generados: guardia y mono alternados, `SpawnLimit.MAX_ALIVE`). ChuChus es invulnerable mientras haya refuerzos vivos.
 - Fase 3: se define en el GDD (6.2). Fin del nivel al llegar ChuChus a 0 de vida (cinemática 3).
 
 ## Dibujos

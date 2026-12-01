@@ -15,8 +15,6 @@ Implementa al jefe final **General ChuChus** en su **Fase 1** (`1000` de vida), 
 | `features/enemies/chuchus/thrown_visuals.gd` | Placeholders visuales de molotov, caja, lata y explosión expansiva (fácil de reemplazar por modelos `.glb`). |
 | `features/enemies/chuchus/thrown_object.tscn` | Escena del objeto lanzado (capa `enemy_projectiles`, máscara `world + player`) con `CollisionShape3D` y `Visual`. |
 | `features/enemies/chuchus/test/chuchus_test.gd` (+ `.tscn`) | Escena de prueba jugable con jugador real, HUD real, coberturas y tecla `K` de depuración (200 de daño). |
-| `features/enemies/chuchus/tools/build_chuchus_scenes.gd` | `EditorScript` que genera `thrown_object.tscn`, `chuchus.tscn` y llama al builder de prueba sin editar `.tscn` a mano. |
-| `features/enemies/chuchus/tools/chuchus_test_builder.gd` | Auxiliar `@tool` que construye y guarda `chuchus_test.tscn`. |
 
 ## Cómo funciona, paso a paso
 

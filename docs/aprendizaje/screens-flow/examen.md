@@ -16,4 +16,4 @@ Responde con tus propias palabras (sin mirar el código al inicio) y luego compr
 7. El tribunal te pide cambiar la duración de la pantalla de carga de 5 segundos a 3 segundos sin tocar código. ¿Qué archivo `.tres` y propiedad cambias?
 8. Te piden agregar un botón nuevo en el menú de pausa o cambiar el texto de un consejo en la pantalla de carga del Nivel 2. ¿A qué archivos y lugares exactos vas?
 9. Si el jugador presiona `Esc` mientras tiene abierta la ventana de `Configuraciones` dentro de la Pausa, ¿qué ocurre y qué función lo controla?
-10. ¿Qué ocurre si se borra o falta `img_game_over.jpg` en disco? ¿El juego se cae o cómo reacciona?
+10. Te piden cambiar el texto "La operación ha fallado. Elige cómo continuar." del Game Over. ¿Dónde lo cambias? ¿Hace falta tocar código?

@@ -12,7 +12,7 @@ En `features/levels/nivel1.gd`, función `_on_enemy_died(enemy)`: cuando `enemy.
 El `@onready var _leojobs_spawn` falla en tiempo de ejecución con un error en el panel de Godot porque intenta resolver `$N1_BOSS_LEOJOBS` y el nodo no existe. La escena puede no iniciar correctamente.
 
 ## 4. Coordenadas de los enemigos
-Están en `data/levels/niveles.json`, dentro de la clave `"enemigos"` del nivel `"nivel1"` (entradas `N1_E01` a `N1_E14` y `N1_BOSS_LEOJOBS`), cada una con `"pos": [x, y, z]`. El constructor de niveles (`features/levels/level_builder.gd`, de Edwin) lee el JSON y coloca un `Marker3D` con el ID del JSON como nombre en esas coordenadas; los enemigos se instancian y se posicionan en esos markers.
+Están en `data/levels/niveles.json`, dentro de la clave `"enemigos"` del nivel `"nivel1"` (entradas `N1_E01` a `N1_E14` y `N1_BOSS_LEOJOBS`), cada una con `"pos": [x, y, z]`. En `nivel1.tscn` hay un `Marker3D` con ese mismo ID como nombre en esas coordenadas (el JSON es la referencia; la posición real es la del nodo en la escena). `nivel1.gd` instancia cada enemigo sobre su marker.
 
 ## Práctica 1
 En `features/levels/nivel1.gd`, función `_on_fin_trigger_entered`:

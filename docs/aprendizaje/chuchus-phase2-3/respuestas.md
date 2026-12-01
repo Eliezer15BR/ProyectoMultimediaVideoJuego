@@ -43,7 +43,7 @@ En `features/enemies/chuchus/chuchus.gd` (líneas 120–122), durante la Fase 2 
    elif phase == 3:
        boss.add_child(_make_aura(1.05, 2.7, Color(0.65, 0.15, 0.95, 0.25)))
    ```
-2. Ejecutar `chuchus_test.tscn` (`F6`): bajar a `<= 500` con `K` (escudo amarillo dorado) y eliminar los 8 refuerzos con `L` (aura morada).
+2. Ejecutar `chuchus_test.tscn` (`F6`): vaciar su barra con `K` × 5 (200 cada vez; escudo amarillo dorado) y eliminar los refuerzos (hasta 5) con `L` (aura morada).
 
 ## Práctica 3
 1. En `features/enemies/chuchus/chuchus_phases.gd`, función `_enter_phase3()` (líneas 132–142), después de `_health.invulnerable = false` agregar:
@@ -51,5 +51,5 @@ En `features/enemies/chuchus/chuchus.gd` (líneas 120–122), durante la Fase 2 
    _health.heal(100)
    print("[Prueba] ChuChus entra en Fase 3 con vida: %d" % _health.health)
    ```
-2. Ejecutar `chuchus_test.tscn` (`F6`), llegar a Fase 2 con `K` × 3 (`400` de vida) y eliminar los 8 refuerzos con `L`. Comprobar que la barra del HUD sube a `500 / 1000` y aparece el mensaje en Output.
+2. Ejecutar `chuchus_test.tscn` (`F6`), llegar a Fase 2 con `K` × 5 y eliminar los refuerzos (hasta 5) con `L`. Comprobar que la barra del HUD sube a `500 / 1000` y aparece el mensaje en Output.
 3. Al terminar el examen, descartar los cambios en la rama temporal (`docs/flujo/examen.md`).

@@ -3,43 +3,38 @@
 **No abrir hasta terminar el examen.**
 
 ## 1. Dónde se configuran el cielo, la luz y la niebla del Nivel 2
-Archivo: `tools/nivel2_decor.gd`, función `add_environment(root: Node3D)` (líneas 37–63).
+En `features/levels/nivel2.tscn`: el nodo `Sun` (`DirectionalLight3D`: color y energía del sol) y el nodo `WorldEnvironment` (su `Environment` tiene el cielo y la niebla). Se cambian en el Inspector.
 
 ## 2. Dónde aparece ChuChus y se emite `level_completed`
 Archivo: `features/levels/nivel2.gd`:
-- `_spawn_chuchus()` (líneas 20–29) instancia `chuchus.tscn` sobre `N2_BOSS_CHUCHUS`.
-- `_on_enemy_died(enemy: Node)` (líneas 33–36) comprueba `enemy.is_in_group("chuchus")` y emite `Events.level_completed.emit("nivel2")`.
+- `_spawn_chuchus()` instancia `chuchus.tscn` sobre `N2_BOSS_CHUCHUS`.
+- `_on_enemy_died(enemy: Node)` comprueba `enemy.is_in_group("chuchus")` y emite `Events.level_completed.emit("nivel2")`.
 
-## 3. Si no se oculta `N2_Z1/Visual` en `skin_level()`
-En `tools/nivel2_decor.gd` (líneas 69–70), `N2_Z1/Visual` es un plano verde liso creado por `level_builder.gd` justo encima del suelo base (`Ground`, que está `2 cm` más abajo). Si queda visible, tapa la textura del suelo y genera parpadeo visual (z-fighting) al moverse la cámara.
+## 3. Por qué la posición va antes de `add_child()`
+`chuchus.gd` guarda su punto de inicio en `_ready()` (ChuchusPhases lo usa como lugar de retirada de respaldo). `_ready()` se ejecuta al hacer `add_child()`. Si la posición se pusiera después, ChuChus guardaría `(0, 0, 0)` como su inicio.
 
-## 4. Por qué `_set_owner()` comprueba `child.scene_file_path == ""`
-En `tools/build_nivel2.gd` (líneas 86–90), los nodos que provienen de una escena externa instanciada (`Player`, `GameHud`, `DropSpawner`, botiquines, árboles `.gltf`, helicóptero `.glb`) tienen `scene_file_path != ""`. Si se cambiara el `owner` de sus hijos internos al nodo raíz `Nivel2`, Godot copiaría toda su jerarquía interna dentro de `nivel2.tscn` en vez de guardar una instancia enlazada, inflando la escena y desconectándola de futuros cambios en `player.tscn` o `hud.tscn`.
+## 4. Para qué sirve `_completed`
+Es una protección para emitir `level_completed` **una sola vez**. Hoy ChuChus avisa su muerte una sola vez, pero si algún día llegara un segundo aviso del grupo `chuchus`, sin `_completed` la victoria se anunciaría dos veces.
 
 ## 5. Si se borran `N2_PLANTA_1` y `N2_PLANTA_2` (o su `metadata/tipo`)
-En Fase 2, `ChuchusReinforcements.find_reserve_position()` busca `Marker3D` con `get_meta("tipo", "") == "cajas_planta"`. Si se eliminan, usa la posición de respaldo (`_spawn_pos`, en el centro norte `(0, 0, -12)`) y ChuChus deja de retirarse a las pilas de cajas de planta del fondo.
+En Fase 2, `ChuchusReinforcements.find_reserve_position()` busca `Marker3D` con `get_meta("tipo", "") == "cajas_planta"`. Si no hay, usa la posición de respaldo (el punto de inicio de ChuChus) y deja de retirarse a las cajas de planta del fondo.
 
-## 6. Por qué `level_builder.gd` no duplica el nivel al jugar `nivel2.tscn`
-En `features/levels/level_builder.gd` (`_ready()`, líneas 33–34), antes de llamar a `build()` comprueba `if has_node("PlayerStart"): return`. Como `nivel2.tscn` ya fue generada y guardada con `PlayerStart` y todas las piezas, **la escena manda** y `build()` no vuelve a ejecutarse.
+## 6. `bonus_ammo = 1000`
+No. `nivel2.gd` llama `player.add_ammo(1000)`, que llama `rifle.add_ammo()`, y ahí `in_reserve = mini(in_reserve + amount, stats.max_reserve)`: la reserva nunca pasa de `max_reserve` (`data/weapons/rifle.tres`). Para tener más balas también hay que subir `max_reserve`.
 
 ## Práctica 1
-1. En `tools/nivel2_decor.gd`, función `add_environment()` (líneas 37–63), cambiar por ejemplo:
-   - `sun.light_energy = 0.5`
-   - `sun.light_color = Color(0.55, 0.65, 0.95)`
-   - `sky_mat.sky_top_color = Color(0.05, 0.08, 0.20)`
-   - `sky_mat.sky_horizon_color = Color(0.15, 0.22, 0.40)`
-2. Abrir `tools/build_nivel2.gd` en Godot y pulsar `Ctrl + Shift + X`.
-3. Abrir `features/levels/nivel2.tscn` y pulsar `F6` para comprobar el ambiente nocturno.
+1. Abrir `features/levels/nivel2.tscn`.
+2. Nodo `Sun` → Inspector: `Light Energy = 0.5`, `Light Color` azulado (por ejemplo `0.55, 0.65, 0.95`).
+3. Nodo `WorldEnvironment` → `Environment` → `Sky` → `Sky Material`: oscurecer `Sky Top Color` y `Sky Horizon Color`.
+4. `F6` para comprobar.
 
 ## Práctica 2
-1. En `tools/nivel2_horizon.gd`, función `add_all()` (líneas 30–38), en la llamada de `"FarPeak"` cambiar:
-   - `min_h` de `30.0` a `45.0`
-   - `max_h` de `52.0` a `75.0`
-   - color de `Color(0.24, 0.30, 0.26)` a `Color(0.32, 0.22, 0.36)`
-2. Ejecutar `tools/build_nivel2.gd` (`Ctrl + Shift + X`) y probar `nivel2.tscn` con `F6`.
+1. En `nivel2.tscn`, desplegar `ChapareHorizon` y seleccionar los nodos `FarPeak*` (con Shift se seleccionan varios).
+2. Inspector → `Transform` → `Scale`: subir la Y (por ejemplo de `1` a `1.5`).
+3. `F6` para comprobar.
 
 ## Práctica 3
-1. En `features/levels/nivel2.gd`, función `_on_enemy_died()` (líneas 33–36), añadir el `print`:
+1. En `features/levels/nivel2.gd`, función `_on_enemy_died()`, añadir el `print`:
    ```gdscript
    func _on_enemy_died(enemy: Node) -> void:
        if not _completed and enemy.is_in_group("chuchus"):

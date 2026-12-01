@@ -1,7 +1,7 @@
 # Nivel 1: explicación
 
 ## Qué hace la feature
-El **Nivel 1** ("Infiltración en el Chapare") es la primera escena jugable del juego. Contiene 4 zonas (`N1_Z1` a `N1_Z4`) con un recorrido de ~350 m, 34 coberturas, 14 enemigos comunes (8 con palo y 6 armados), 3 botiquines y 5 posibles ubicaciones de la Docmasita. La escena se construye en el editor de Godot usando el constructor de niveles (`level_builder.gd`) con `data/levels/niveles.json`. El script `nivel1.gd` gestiona los 3 triggers:
+El **Nivel 1** ("Infiltración en el Chapare") es la primera escena jugable del juego. Contiene 4 zonas (`N1_Z1` a `N1_Z4`) con un recorrido de ~350 m, 34 coberturas, 14 enemigos comunes (8 con palo y 6 armados), 3 botiquines y 5 posibles ubicaciones de la Docmasita. La escena ya tiene guardadas todas sus piezas, con los IDs de `data/levels/niveles.json` como nombre de cada nodo. El script `nivel1.gd` gestiona los 3 triggers:
 - `N1_T_START`: punto de inicio del jugador (sin lógica).
 - `N1_T_LEOJOBS`: al cruzarlo aparece Leojobs (una sola vez).
 - `N1_T_FIN`: al cruzarlo **solo carga el Nivel 2 si Leojobs ya fue derrotado**.
