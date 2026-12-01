@@ -23,7 +23,7 @@ height = 0.9
 
 [node name="Club" type="CharacterBody3D" unique_id=113193113]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_g7n5r")
 stats = ExtResource("2_j61jb")
 

@@ -14,7 +14,7 @@ height = 1.8
 
 [node name="Armed" type="CharacterBody3D" unique_id=590594103]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_cvqpd")
 stats = ExtResource("2_npaxv")
 
