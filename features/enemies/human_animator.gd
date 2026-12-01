@@ -10,12 +10,17 @@ var _sk: Skeleton3D
 var _sk_path: String = ""
 var _g_rest: Array[Quaternion] = []
 var _l_rest: Array[Quaternion] = []
+var _hand_attach: BoneAttachment3D
+var _weapon: Node3D
+var _weapon_base_basis: Basis
+var _enemy_root: Node3D
 
 
 func _ready() -> void:
 	var parent_model: Node = get_parent()
 	if parent_model == null:
 		return
+	_enemy_root = parent_model.get_parent() as Node3D
 	var skeletons: Array[Node] = parent_model.find_children("*", "Skeleton3D", true, false)
 	if skeletons.is_empty():
 		return
@@ -23,7 +28,36 @@ func _ready() -> void:
 	_sk_path = str(parent_model.get_path_to(_sk))
 	_cache_rests(parent_model)
 	_build_library()
+	_setup_hand_attachment()
 	animation_started.connect(_on_animation_started)
+
+
+func _process(_delta: float) -> void:
+	if _hand_attach == null or _weapon == null or _enemy_root == null:
+		return
+	if current_animation == "die":
+		return
+	var hand_pos: Vector3 = _hand_attach.global_position
+	var hand_basis: Basis = _hand_attach.global_basis.orthonormalized()
+	if aim_pose:
+		var root_basis: Basis = _enemy_root.global_basis.orthonormalized()
+		_weapon.global_position = hand_pos + root_basis * Vector3(0.0, 0.02, -0.18)
+		_weapon.global_basis = root_basis * _weapon_base_basis
+	else:
+		_weapon.global_position = hand_pos
+		_weapon.global_basis = hand_basis * _weapon_base_basis
+
+
+func _setup_hand_attachment() -> void:
+	if _sk == null or _sk.find_bone("hand_r") == -1 or _enemy_root == null:
+		return
+	_hand_attach = BoneAttachment3D.new()
+	_hand_attach.bone_name = "hand_r"
+	_sk.add_child(_hand_attach)
+	var weapon_name: String = "RifleWeapon" if aim_pose else "ClubWeapon"
+	_weapon = _enemy_root.get_node_or_null(weapon_name) as Node3D
+	if _weapon != null:
+		_weapon_base_basis = _weapon.transform.basis
 
 
 func _on_animation_started(anim_name: StringName) -> void:

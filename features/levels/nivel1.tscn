@@ -24,12 +24,6 @@
 [ext_resource type="PackedScene" path="res://features/pickups/drop_spawner.tscn" id="22_drops"]
 [ext_resource type="Script" path="res://features/levels/ambient_birds.gd" id="23_birds"]
 [ext_resource type="Script" path="res://features/levels/nivel1_landscape.gd" id="24_landscape"]
-[ext_resource type="PackedScene" uid="uid://vcd874x8dnwa" path="res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/Military Vehicle_3.glb" id="25_milcar"]
-[ext_resource type="PackedScene" uid="uid://d2m5jwpnwjjh1" path="res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/Pick Up_11.glb" id="26_pickup"]
-[ext_resource type="PackedScene" uid="uid://lgutow7gepbe" path="res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/N Van_10.glb" id="27_van"]
-[ext_resource type="PackedScene" uid="uid://d2hplfepnwk5i" path="res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/Police Car N_4.glb" id="28_police"]
-[ext_resource type="PackedScene" uid="uid://cso5i58j7vu6n" path="res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/Hatchback Car_15.glb" id="29_hatch"]
-[ext_resource type="PackedScene" uid="uid://cg2gd3uh52uhg" path="res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/Classic Car_9.glb" id="30_classic"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lhmwp"]
 size = Vector3(90, 0.2, 380)
@@ -564,12 +558,6 @@ fog_density = 0.0042
 adjustment_enabled = true
 adjustment_contrast = 1.08
 adjustment_saturation = 1.22
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_car_mil"]
-size = Vector3(3.2, 2.8, 6.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_car_std"]
-size = Vector3(2.2, 1.9, 4.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7a34"]
 albedo_color = Color(0.55, 0.42, 0.28, 1)
@@ -1575,6 +1563,39 @@ transform = Transform3D(1.3594617, 0, 0.6339274, 0, 1.5, 0, -0.6339274, 0, 1.359
 [node name="Log_1" type="Node3D" parent="Scenery" unique_id=1730950435 instance=ExtResource("16_sorde")]
 transform = Transform3D(0.51303023, 0, 1.409539, 0, 1.5, 0, -1.409539, 0, 0.51303023, -20, 0, -145)
 
+[node name="Tent_3" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(1.555635, 0, -1.555635, 0, 2.2, 0, 1.555635, 0, 1.555635, 24, 0, -132)
+
+[node name="Tent_4" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(1.905256, 0, 1.1, 0, 2.2, 0, -1.1, 0, 1.905256, -24, 0, -156)
+
+[node name="Tent_5" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(-2.06732, 0, -0.752446, 0, 2.2, 0, 0.752446, 0, -2.06732, 22, 0, -148)
+
+[node name="Tent_6" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(0.382026, 0, 2.16657, 0, 2.2, 0, -2.16657, 0, 0.382026, -16, 0, -172)
+
+[node name="Tent_7" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(-1.1, 0, 1.905256, 0, 2.2, 0, -1.905256, 0, -1.1, 16, 0, -180)
+
+[node name="Bondfire_3" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 18, 0, -138)
+
+[node name="Bondfire_4" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -18, 0, -160)
+
+[node name="Bondfire_5" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 13, 0, -153)
+
+[node name="Bondfire_6" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -12, 0, -176)
+
+[node name="Log_2" type="Node3D" parent="Scenery" instance=ExtResource("16_sorde")]
+transform = Transform3D(1.3, 0, 0.75, 0, 1.5, 0, -0.75, 0, 1.3, 19, 0, -141)
+
+[node name="Log_3" type="Node3D" parent="Scenery" instance=ExtResource("16_sorde")]
+transform = Transform3D(-0.75, 0, 1.3, 0, 1.5, 0, -1.3, 0, -0.75, -15, 0, -163)
+
 [node name="House_0" type="StaticBody3D" parent="Scenery" unique_id=580012417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2, -218)
 collision_mask = 0
@@ -1663,6 +1684,116 @@ shape = SubResource("BoxShape3D_ouf4e")
 material_override = SubResource("StandardMaterial3D_adyvw")
 mesh = SubResource("BoxMesh_x27mr")
 
+[node name="House_4" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, -208)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_4"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_4"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_4" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.3, -208)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_4"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_4"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_5" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 2, -236)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_5"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_5"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_5" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 4.3, -236)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_5"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_5"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_6" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, -250)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_6"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_6"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_6" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 4.3, -250)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_6"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_6"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_7" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, -282)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_7"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_7"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_7" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.3, -282)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_7"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_7"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_8" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, -290)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_8"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_8"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_8" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 4.3, -290)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_8"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_8"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
 [node name="HaciendaGate" type="Node3D" parent="." unique_id=156593486]
 
 [node name="PillarLeft" type="StaticBody3D" parent="HaciendaGate" unique_id=236865854]
@@ -1711,85 +1842,6 @@ mesh = SubResource("BoxMesh_pmmcl")
 
 [node name="Landscape" type="Node3D" parent="."]
 script = ExtResource("24_landscape")
-
-[node name="Vehicles" type="Node3D" parent="."]
-
-[node name="CampMilVehicle" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(0.8829476, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.8829476, -9.5, 0, -136)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/CampMilVehicle"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
-shape = SubResource("BoxShape3D_car_mil")
-
-[node name="Model" parent="Vehicles/CampMilVehicle" instance=ExtResource("25_milcar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
-
-[node name="CampPickup" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(-0.819152, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, -0.819152, 10.5, 0, -154)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/CampPickup"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_car_std")
-
-[node name="Model" parent="Vehicles/CampPickup" instance=ExtResource("26_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-
-[node name="CampVan" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -11, 0, -170)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/CampVan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_car_std")
-
-[node name="Model" parent="Vehicles/CampVan" instance=ExtResource("27_van")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-
-[node name="TownPoliceCar" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -9.5, 0, -218)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/TownPoliceCar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_car_std")
-
-[node name="Model" parent="Vehicles/TownPoliceCar" instance=ExtResource("28_police")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-
-[node name="TownHatchback" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, 10, 0, -236)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/TownHatchback"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_car_std")
-
-[node name="Model" parent="Vehicles/TownHatchback" instance=ExtResource("29_hatch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-
-[node name="TownPickup" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, -10.5, 0, -254)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/TownPickup"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_car_std")
-
-[node name="Model" parent="Vehicles/TownPickup" instance=ExtResource("26_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-
-[node name="TownClassicCar" type="StaticBody3D" parent="Vehicles"]
-transform = Transform3D(-0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, -0.90630776, 9.5, 0, -270)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vehicles/TownClassicCar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_car_std")
-
-[node name="Model" parent="Vehicles/TownClassicCar" instance=ExtResource("30_classic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="AmbientBirds" type="Node3D" parent="."]
 script = ExtResource("23_birds")
