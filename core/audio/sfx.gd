@@ -29,6 +29,8 @@ static func play_2d(sound: SoundSet, parent: Node) -> AudioStreamPlayer:
 	if sound == null or parent == null or not parent.is_inside_tree():
 		return null
 	var player: AudioStreamPlayer = _make_player(sound)
+	# Sigue sonando con el juego en pausa (clics del menú de pausa, voces).
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	player.finished.connect(player.queue_free)
 	parent.get_tree().root.add_child(player)
 	player.play()
@@ -36,7 +38,7 @@ static func play_2d(sound: SoundSet, parent: Node) -> AudioStreamPlayer:
 
 
 ## Sonido en bucle (música, viento) como hijo de parent: se detiene cuando
-## parent sale de la escena. Al terminar, vuelve a empezar.
+## parent sale de la escena y se pausa si parent se pausa. Al terminar, vuelve a empezar.
 static func play_loop(sound: SoundSet, parent: Node) -> AudioStreamPlayer:
 	if sound == null or parent == null:
 		return null
@@ -53,6 +55,4 @@ static func _make_player(sound: SoundSet) -> AudioStreamPlayer:
 	player.volume_db = sound.volume_db
 	player.pitch_scale = sound.pick_pitch()
 	player.bus = sound.bus
-	# Sigue sonando con el juego en pausa (clics del menú de pausa, música).
-	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	return player
