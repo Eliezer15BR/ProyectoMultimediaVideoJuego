@@ -33,9 +33,7 @@ func _build_backdrop() -> void:
 	bg.color = Color(0.14, 0.17, 0.21, 1.0)
 	add_child(bg)
 	var hint: Label = UiThemeHelper.make_label(
-		"UI SANDBOX TEST — Usa los botones o Clic/R/Q/F/ClicDer",
-		14,
-		UiThemeHelper.MUTED_TEXT
+		"UI SANDBOX TEST — Usa los botones o Clic/R/Q/F/ClicDer", 14, UiThemeHelper.MUTED_TEXT
 	)
 	UiThemeHelper.set_box_rect(
 		hint, Vector4(0.5, 0.0, 0.5, 0.0), Vector4(-240.0, 96.0, 240.0, 120.0)

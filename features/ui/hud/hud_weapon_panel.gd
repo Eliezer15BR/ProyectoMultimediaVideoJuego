@@ -32,8 +32,8 @@ func _ready() -> void:
 func set_weapon(weapon_name: String, icon_path: String = "", uses_ammo: bool = true) -> void:
 	_uses_ammo = uses_ammo
 	_weapon_name_label.text = weapon_name.to_upper()
-	var path: String = icon_path if not icon_path.is_empty() else (
-		ICON_RIFLE if uses_ammo else ICON_MELEE
+	var path: String = (
+		icon_path if not icon_path.is_empty() else (ICON_RIFLE if uses_ammo else ICON_MELEE)
 	)
 	_weapon_icon.texture = load(path) as Texture2D
 	_mag_label.visible = uses_ammo
@@ -41,6 +41,7 @@ func set_weapon(weapon_name: String, icon_path: String = "", uses_ammo: bool = t
 	if not uses_ammo:
 		_set_low_ammo_blink(false)
 		cancel_reload()
+
 
 func set_ammo(in_magazine: int, in_reserve: int) -> void:
 	var mag: int = maxi(in_magazine, 0)
@@ -51,6 +52,7 @@ func set_ammo(in_magazine: int, in_reserve: int) -> void:
 	_mag_label.text = "%02d" % mag
 	_reserve_label.text = "/ %d" % res
 	_set_low_ammo_blink(_uses_ammo and mag <= LOW_AMMO_THRESHOLD)
+
 
 func play_shot_feedback() -> void:
 	if _recoil_tween and _recoil_tween.is_valid():
@@ -69,6 +71,7 @@ func start_reload(duration: float = 2.0) -> void:
 	_reload_tween = create_tween()
 	_reload_tween.tween_property(_reload_bar, "value", 100.0, maxf(duration, 0.1))
 	_reload_tween.tween_callback(func() -> void: _reload_box.visible = false)
+
 
 func cancel_reload() -> void:
 	if _reload_tween and _reload_tween.is_valid():
