@@ -16,7 +16,6 @@ const TREES: Array[String] = [
 	"GiantPine_3.gltf",
 ]
 const BUSH: String = NATURE + "glTF/Bush_Common.gltf"
-const CARS_DIR: String = "res://assets/inventario_assets/vehicles/Cars/Awbmecreations/Models/"
 
 var _rock_mat: StandardMaterial3D
 var _wood_mat: StandardMaterial3D
@@ -29,7 +28,6 @@ func _ready() -> void:
 	_add_perimeter_fences()
 	_add_dense_vegetation()
 	_add_roadside_trees_and_bushes()
-	_add_camp_and_town_vehicles()
 	_add_chapare_mountains()
 
 
@@ -160,88 +158,6 @@ func _spawn_solid_tree(scene: PackedScene, pos: Vector3, s: float, rot_y: float)
 	col.shape = cyl
 	body.add_child(col)
 	add_child(body)
-
-
-## Autos y camionetas con colisión sólida en los campamentos (Z2) y el pueblo (Z3).
-func _add_camp_and_town_vehicles() -> void:
-	var placements: Array[Array] = [
-		# Campamentos (Z2: -130 a -178) — visibles junto al camino y carpas
-		["Military Vehicle_3.glb", Vector3(-9.5, 0.0, -136.0),  28.0],
-		["Pick Up_11.glb",         Vector3(10.5, 0.0, -154.0), -145.0],
-		["N Van_10.glb",           Vector3(-11.0, 0.0, -170.0), 110.0],
-		# Pueblo (Z3: -212 a -278) — visibles junto al camino y cabañas
-		["Police Car N_4.glb",     Vector3(-9.5, 0.0, -218.0),  18.0],
-		["Hatchback Car_15.glb",   Vector3(10.0, 0.0, -236.0), -165.0],
-		["Pick Up_11.glb",         Vector3(-10.5, 0.0, -254.0), -25.0],
-		["Classic Car_9.glb",      Vector3(9.5, 0.0, -270.0),  155.0],
-	]
-	for item: Array in placements:
-		var path: String = CARS_DIR + String(item[0])
-		if not ResourceLoader.exists(path):
-			continue
-		var scene: PackedScene = load(path) as PackedScene
-		if scene != null:
-			_spawn_solid_vehicle(scene, item[1], item[2])
-
-
-func _spawn_solid_vehicle(scene: PackedScene, pos: Vector3, rot_y: float) -> void:
-	var inst := scene.instantiate() as Node3D
-	if inst == null:
-		return
-	var raw_aabb: AABB = _compute_mesh_aabb(inst, Transform3D.IDENTITY)
-	var max_horiz: float = maxf(raw_aabb.size.x, raw_aabb.size.z)
-	var target_len: float = 4.6
-	var s: float = target_len / max_horiz if max_horiz > 0.01 else 1.0
-	var scaled_size: Vector3 = raw_aabb.size * s
-	var bottom_y: float = raw_aabb.position.y * s
-	var center_xz: Vector2 = Vector2(
-		(raw_aabb.position.x + raw_aabb.size.x * 0.5) * s,
-		(raw_aabb.position.z + raw_aabb.size.z * 0.5) * s
-	)
-
-	var body := StaticBody3D.new()
-	body.position = pos
-	body.rotation_degrees.y = rot_y
-	body.collision_layer = 1
-	body.collision_mask = 0
-
-	# Envolver inst en Visual para preservar la escala interna del GLB.
-	var visual := Node3D.new()
-	visual.scale = Vector3.ONE * s
-	visual.position = Vector3(-center_xz.x, -bottom_y, -center_xz.y)
-	visual.add_child(inst)
-	body.add_child(visual)
-
-	var col := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(
-		maxf(scaled_size.x, 1.8),
-		maxf(scaled_size.y, 1.5),
-		maxf(scaled_size.z, 1.8)
-	)
-	col.shape = box
-	col.position = Vector3(0.0, box.size.y * 0.5, 0.0)
-	body.add_child(col)
-	add_child(body)
-
-
-func _compute_mesh_aabb(node: Node, parent_xform: Transform3D) -> AABB:
-	var xform: Transform3D = parent_xform
-	if node is Node3D:
-		xform = parent_xform * (node as Node3D).transform
-	var result := AABB()
-	var has_aabb := false
-	if node is MeshInstance3D:
-		var mi := node as MeshInstance3D
-		if mi.mesh != null:
-			result = xform * mi.mesh.get_aabb()
-			has_aabb = true
-	for child: Node in node.get_children():
-		var sub: AABB = _compute_mesh_aabb(child, xform)
-		if sub.size != Vector3.ZERO:
-			result = result.merge(sub) if has_aabb else sub
-			has_aabb = true
-	return result
 
 
 ## Anillo de montañas low-poly facetadas alrededor del valle del Chapare.
