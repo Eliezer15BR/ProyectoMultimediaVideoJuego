@@ -4,8 +4,7 @@ extends CharacterBody3D
 ## Usa una máquina de estados simple con enum y match.
 
 enum State { PATROL, CHASE, ATTACK, DEAD }
-## NON_FOLLOWER (no seguidor): patrulla y solo persigue si te detecta.
-## FOLLOWER (seguidor): sabe dónde estás y te persigue siempre, a cualquier distancia.
+## NON_FOLLOWER (no seguidor): solo persigue si te detecta. FOLLOWER (seguidor): siempre.
 enum FollowMode { NON_FOLLOWER, FOLLOWER }
 
 @export var stats: EnemyStats
@@ -56,15 +55,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-## Si un enemigo que patrulla está a más de sleep_distance del jugador, "duerme":
-## no se mueve ni se anima (ahorra CPU; tan lejos no se ve). Al acercarse el
-## jugador, despierta solo. Los que ya persiguen o son seguidores nunca duermen.
+## Patrullando a más de sleep_distance del jugador "duerme": no se mueve ni se
+## anima (ahorra CPU). Los seguidores nunca duermen (_in_range siempre es true).
 func _is_asleep(player: Node3D) -> bool:
 	var far: bool = (
-		player != null
-		and _state == State.PATROL
-		and follow_mode == FollowMode.NON_FOLLOWER
-		and _flat_distance_to(player.global_position) > stats.sleep_distance
+		player != null and _state == State.PATROL and not _in_range(player, stats.sleep_distance)
 	)
 	if _anim != null:
 		_anim.active = not far
@@ -117,14 +112,10 @@ func _in_range(player: Node3D, max_distance: float) -> bool:
 
 ## Persigue al jugador hasta alcanzarlo o perderlo por distancia.
 func _process_chase(player: Node3D) -> void:
-	if player == null:
+	if player == null or not _in_range(player, stats.lose_target_range):
 		_state = State.PATROL
 		return
-	if not _in_range(player, stats.lose_target_range):
-		_state = State.PATROL
-		return
-	var distance: float = _flat_distance_to(player.global_position)
-	if distance <= stats.attack_range:
+	if _flat_distance_to(player.global_position) <= stats.attack_range:
 		_state = State.ATTACK
 		_stop_horizontal()
 		return
