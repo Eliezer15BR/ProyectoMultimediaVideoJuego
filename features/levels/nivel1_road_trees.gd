@@ -1,0 +1,43 @@
+class_name Nivel1RoadTrees
+extends RefCounted
+## Posiciones (x, z) de los árboles sólidos junto al camino del Nivel 1.
+## El jugador choca con ellos. Las usa nivel1_vegetation.gd.
+
+const POSITIONS: Array[Vector2] = [
+	Vector2(-9.5, -22),
+	Vector2(10.5, -34),
+	Vector2(-7.5, -52),
+	Vector2(8.0, -68),
+	Vector2(-11.0, -88),
+	Vector2(7.0, -104),
+	Vector2(-8.5, -126),
+	Vector2(11.5, -142),
+	Vector2(-7.0, -162),
+	Vector2(9.0, -184),
+	Vector2(-10.5, -204),
+	Vector2(7.5, -224),
+	Vector2(-8.0, -246),
+	Vector2(10.5, -268),
+	Vector2(-9.0, -288),
+	Vector2(8.5, -308),
+	Vector2(-11.0, -328),
+	Vector2(11.0, -338),
+	Vector2(-6.5, -15),
+	Vector2(12.0, -44),
+	Vector2(-10.0, -62),
+	Vector2(6.5, -78),
+	Vector2(-12.0, -98),
+	Vector2(9.5, -116),
+	Vector2(-7.0, -136),
+	Vector2(10.0, -154),
+	Vector2(-9.5, -172),
+	Vector2(7.0, -194),
+	Vector2(-8.5, -214),
+	Vector2(11.0, -234),
+	Vector2(-9.0, -256),
+	Vector2(8.0, -278),
+	Vector2(-10.0, -298),
+	Vector2(9.5, -318),
+	Vector2(-7.5, -342),
+	Vector2(12.5, -352),
+]

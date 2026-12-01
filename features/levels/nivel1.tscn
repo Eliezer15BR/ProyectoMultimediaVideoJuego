@@ -21,6 +21,9 @@
 [ext_resource type="Resource" uid="uid://bli77s35e16dh" path="res://data/player/player_stats.tres" id="19_583sr"]
 [ext_resource type="PackedScene" uid="uid://dqqvligfeg4jf" path="res://features/ui/hud/hud.tscn" id="20_yuc3p"]
 [ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="21_7vq57"]
+[ext_resource type="PackedScene" path="res://features/pickups/drop_spawner.tscn" id="22_drops"]
+[ext_resource type="Script" path="res://features/levels/ambient_birds.gd" id="23_birds"]
+[ext_resource type="Script" path="res://features/levels/nivel1_landscape.gd" id="24_landscape"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lhmwp"]
 size = Vector3(90, 0.2, 380)
@@ -535,6 +538,10 @@ size = Vector3(90, 4, 1)
 size = Vector3(90, 4, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vpko2"]
+sky_top_color = Color(0.14, 0.4, 0.58, 1)
+sky_horizon_color = Color(0.42, 0.62, 0.46, 1)
+ground_bottom_color = Color(0.08, 0.16, 0.08, 1)
+ground_horizon_color = Color(0.28, 0.45, 0.25, 1)
 
 [sub_resource type="Sky" id="Sky_f73yw"]
 sky_material = SubResource("ProceduralSkyMaterial_vpko2")
@@ -542,6 +549,15 @@ sky_material = SubResource("ProceduralSkyMaterial_vpko2")
 [sub_resource type="Environment" id="Environment_2tifl"]
 background_mode = 2
 sky = SubResource("Sky_f73yw")
+ambient_light_source = 3
+ambient_light_energy = 0.52
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.3, 0.48, 0.34, 1)
+fog_density = 0.0042
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.22
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7a34"]
 albedo_color = Color(0.55, 0.42, 0.28, 1)
@@ -1377,8 +1393,11 @@ shape = SubResource("BoxShape3D_m6s02")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=319692678]
 transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76604444, -0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
-light_energy = 1.2
+light_color = Color(1, 0.9, 0.68, 1)
+light_energy = 1.65
 shadow_enabled = true
+directional_shadow_max_distance = 160.0
+directional_shadow_blend_splits = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=262135615]
 environment = SubResource("Environment_2tifl")
@@ -1544,6 +1563,39 @@ transform = Transform3D(1.3594617, 0, 0.6339274, 0, 1.5, 0, -0.6339274, 0, 1.359
 [node name="Log_1" type="Node3D" parent="Scenery" unique_id=1730950435 instance=ExtResource("16_sorde")]
 transform = Transform3D(0.51303023, 0, 1.409539, 0, 1.5, 0, -1.409539, 0, 0.51303023, -20, 0, -145)
 
+[node name="Tent_3" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(1.555635, 0, -1.555635, 0, 2.2, 0, 1.555635, 0, 1.555635, 24, 0, -132)
+
+[node name="Tent_4" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(1.905256, 0, 1.1, 0, 2.2, 0, -1.1, 0, 1.905256, -24, 0, -156)
+
+[node name="Tent_5" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(-2.06732, 0, -0.752446, 0, 2.2, 0, 0.752446, 0, -2.06732, 22, 0, -148)
+
+[node name="Tent_6" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(0.382026, 0, 2.16657, 0, 2.2, 0, -2.16657, 0, 0.382026, -16, 0, -172)
+
+[node name="Tent_7" type="Node3D" parent="Scenery" instance=ExtResource("14_ilpx5")]
+transform = Transform3D(-1.1, 0, 1.905256, 0, 2.2, 0, -1.905256, 0, -1.1, 16, 0, -180)
+
+[node name="Bondfire_3" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 18, 0, -138)
+
+[node name="Bondfire_4" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -18, 0, -160)
+
+[node name="Bondfire_5" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 13, 0, -153)
+
+[node name="Bondfire_6" type="Node3D" parent="Scenery" instance=ExtResource("15_asesf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -12, 0, -176)
+
+[node name="Log_2" type="Node3D" parent="Scenery" instance=ExtResource("16_sorde")]
+transform = Transform3D(1.3, 0, 0.75, 0, 1.5, 0, -0.75, 0, 1.3, 19, 0, -141)
+
+[node name="Log_3" type="Node3D" parent="Scenery" instance=ExtResource("16_sorde")]
+transform = Transform3D(-0.75, 0, 1.3, 0, 1.5, 0, -1.3, 0, -0.75, -15, 0, -163)
+
 [node name="House_0" type="StaticBody3D" parent="Scenery" unique_id=580012417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2, -218)
 collision_mask = 0
@@ -1632,6 +1684,116 @@ shape = SubResource("BoxShape3D_ouf4e")
 material_override = SubResource("StandardMaterial3D_adyvw")
 mesh = SubResource("BoxMesh_x27mr")
 
+[node name="House_4" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, -208)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_4"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_4"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_4" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.3, -208)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_4"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_4"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_5" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 2, -236)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_5"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_5"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_5" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 4.3, -236)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_5"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_5"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_6" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, -250)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_6"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_6"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_6" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 4.3, -250)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_6"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_6"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_7" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, -282)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_7"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_7"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_7" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.3, -282)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_7"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_7"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
+[node name="House_8" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, -290)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/House_8"]
+shape = SubResource("BoxShape3D_ldvon")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/House_8"]
+material_override = SubResource("StandardMaterial3D_41vc7")
+mesh = SubResource("BoxMesh_40vm6")
+
+[node name="HouseRoof_8" type="StaticBody3D" parent="Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 4.3, -290)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/HouseRoof_8"]
+shape = SubResource("BoxShape3D_07uns")
+
+[node name="Visual" type="MeshInstance3D" parent="Scenery/HouseRoof_8"]
+material_override = SubResource("StandardMaterial3D_adyvw")
+mesh = SubResource("BoxMesh_ckqxk")
+
 [node name="HaciendaGate" type="Node3D" parent="." unique_id=156593486]
 
 [node name="PillarLeft" type="StaticBody3D" parent="HaciendaGate" unique_id=236865854]
@@ -1678,11 +1840,19 @@ shape = SubResource("BoxShape3D_ypvep")
 material_override = SubResource("StandardMaterial3D_mttek")
 mesh = SubResource("BoxMesh_pmmcl")
 
+[node name="Landscape" type="Node3D" parent="."]
+script = ExtResource("24_landscape")
+
+[node name="AmbientBirds" type="Node3D" parent="."]
+script = ExtResource("23_birds")
+
 [node name="Player" type="CharacterBody3D" parent="." unique_id=180177837 instance=ExtResource("17_0n4t5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 collision_layer = 2
 script = ExtResource("18_j8vlh")
 stats = ExtResource("19_583sr")
+
+[node name="DropSpawner" type="Node" parent="." unique_id=36910101 instance=ExtResource("22_drops")]
 
 [node name="GameHud" type="CanvasLayer" parent="." unique_id=156950813 instance=ExtResource("20_yuc3p")]
 script = ExtResource("21_7vq57")
