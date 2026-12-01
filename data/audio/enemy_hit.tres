@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundSet" format=3]
+
+[ext_resource type="Script" path="res://core/audio/sound_set.gd" id="1_sound_set"]
+[ext_resource type="AudioStream" path="res://assets/audio/combat/punch.wav" id="2_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/combat/punch_2.wav" id="3_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/combat/punch_3.wav" id="4_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/combat/crunch_quick.wav" id="5_s"]
+
+[resource]
+script = ExtResource("1_sound_set")
+streams = Array[AudioStream]([ExtResource("2_s"), ExtResource("3_s"), ExtResource("4_s"), ExtResource("5_s")])
+volume_db = -4.0
+pitch_variation = 0.1
+bus = &"SFX"
