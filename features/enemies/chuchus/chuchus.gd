@@ -65,7 +65,11 @@ func _run_state(player: Node3D, dist: float, delta: float) -> void:
 			_process_melee(player, dist)
 		State.THROW:
 			if _phases.phase == 3 and player != null:
-				var move_spd: float = stats.move_speed * _phases.get_speed_multiplier() * 0.75
+				var move_spd: float = (
+					stats.move_speed
+					* _phases.get_speed_multiplier()
+					* stats.phase3_throw_move_factor
+				)
 				ChuchusMotion.move_towards(self, player.global_position, move_spd)
 			else:
 				velocity = Vector3(0.0, velocity.y, 0.0)
