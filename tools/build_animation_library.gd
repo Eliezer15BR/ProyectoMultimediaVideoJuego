@@ -27,6 +27,20 @@ const CHARACTERS: Dictionary = {
 		"reload": "rifle/Reload.fbx",
 		"reload_still": "rifle/Reloading.fbx",
 	},
+	## Enemigo con palo y armado (farmer.glb). Mismos clips que eliseo.
+	"farmer":
+	{
+		"idle": "rifle/Rifle_Idle.fbx",
+		"walk": "rifle/Rifle_Walk.fbx",
+		"run": "rifle/Rifle_Run.fbx",
+		"shoot": "rifle/Firing_Rifle.fbx",
+		"melee": "melee/Punching.fbx",
+		"hit": "reactions_deaths/Hit_Reaction.fbx",
+		"die": "reactions_deaths/Death.fbx",
+		"jump": "rifle/Rifle_Jump.fbx",
+		"reload": "rifle/Reload.fbx",
+		"reload_still": "rifle/Reloading.fbx",
+	},
 	"monkey":
 	{
 		"idle": "locomotion/Mutant_Idle.fbx",
