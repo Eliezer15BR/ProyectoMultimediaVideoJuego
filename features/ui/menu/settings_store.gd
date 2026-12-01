@@ -4,6 +4,10 @@ extends RefCounted
 
 const CONFIG_PATH: String = "user://settings.cfg"
 
+## Sensibilidad del mouse elegida por el jugador (-1 = aún no se leyó del disco).
+## Es static para que la cámara la lea sin tener una instancia de SettingsStore.
+static var mouse_sensitivity: float = -1.0
+
 var data: Dictionary = {
 	"master_volume": 0.85,
 	"mouse_sensitivity": 0.002,
@@ -29,8 +33,20 @@ func save_to_disk() -> void:
 	cfg.save(CONFIG_PATH)
 
 
-## Aplica volumen maestro y modo de pantalla completa al motor.
+## Sensibilidad actual: la guardada en user://settings.cfg o, si no hay, fallback.
+static func current_mouse_sensitivity(fallback: float) -> float:
+	if mouse_sensitivity < 0.0:
+		var cfg: ConfigFile = ConfigFile.new()
+		var loaded: bool = cfg.load(CONFIG_PATH) == OK
+		mouse_sensitivity = (
+			float(cfg.get_value("user", "mouse_sensitivity", fallback)) if loaded else fallback
+		)
+	return mouse_sensitivity
+
+
+## Aplica volumen maestro, sensibilidad del mouse y pantalla completa.
 func apply_system() -> void:
+	mouse_sensitivity = float(data["mouse_sensitivity"])
 	var vol: float = clampf(float(data["master_volume"]), 0.0001, 1.0)
 	AudioServer.set_bus_volume_db(0, linear_to_db(vol))
 	var mode: DisplayServer.WindowMode = (
