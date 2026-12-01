@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://features/weapons/rifle.gd" id="1_yx6a5"]
 [ext_resource type="Resource" path="res://data/weapons/rifle.tres" id="2_etvec"]
-[ext_resource type="PackedScene" uid="uid://u66ohr6jc0yx" path="res://assets/inventario_assets/weapons/firearms/M4A1.fbx" id="3_m4a1"]
 
 [node name="Rifle" type="Node3D" unique_id=1063519676]
 script = ExtResource("1_yx6a5")
@@ -13,9 +12,6 @@ one_shot = true
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=979781498]
 one_shot = true
-
-[node name="Visual" type="Node3D" parent="." unique_id=961659926 instance=ExtResource("3_m4a1")]
-transform = Transform3D(-0.045, 0, -3.93402e-09, 0, 0.045, 0, 3.93402e-09, 0, -0.045, 0, 0, 0)
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=1537739482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
