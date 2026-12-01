@@ -4,6 +4,7 @@ extends Node
 
 const MENU_SCENE: String = "res://features/ui/menu/main_menu.tscn"
 const TRANSITION_SCENE: String = "res://features/ui/screens/level_transition.tscn"
+const FLOW_OVERLAY_SCRIPT: GDScript = preload("res://features/ui/screens/flow_overlay.gd")
 const LEVEL_SCENES: Dictionary = {
 	"nivel1": "res://features/levels/nivel1.tscn",
 	"nivel2": "res://features/levels/nivel2.tscn",
@@ -11,6 +12,13 @@ const LEVEL_SCENES: Dictionary = {
 
 var current_level_id: String = "nivel1"
 var _pending_level_id: String = "nivel1"
+var _flow_overlay: Node
+
+
+func _ready() -> void:
+	_flow_overlay = FLOW_OVERLAY_SCRIPT.new()
+	_flow_overlay.name = "FlowOverlay"
+	add_child(_flow_overlay)
 
 
 ## Inicia una partida nueva desde el Nivel 1 pasando por su pantalla de carga.
@@ -69,6 +77,8 @@ func get_level_scene_path(level_id: String) -> String:
 
 
 func _prepare_scene_switch(show_cursor: bool) -> void:
+	if _flow_overlay != null:
+		_flow_overlay.call("hide_all")
 	get_tree().paused = false
 	if show_cursor:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
