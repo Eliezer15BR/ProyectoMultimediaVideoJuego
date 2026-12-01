@@ -63,6 +63,7 @@ func _play_anim(anim_name: String, force: bool = false) -> void:
 func _on_health_changed(current: int, maximum: int) -> void:
 	if _state != State.DEAD and current > 0 and current < maximum:
 		_play_anim("hit", true)
+		_play_sound(stats.hit_sound)
 
 
 ## Aplica gravedad cuando el enemigo está en el aire.
@@ -112,6 +113,7 @@ func _process_attack(player: Node3D) -> void:
 
 ## Ataque cuerpo a cuerpo por defecto; otros enemigos pueden sobrescribirlo.
 func _perform_attack(target: Node3D) -> void:
+	_play_sound(stats.attack_sound)
 	var target_health: Node = target.get_node_or_null("HealthComponent")
 	if target_health != null:
 		target_health.take_damage(stats.attack_damage)
@@ -160,7 +162,13 @@ func _on_died() -> void:
 	collision_layer = 0
 	set_physics_process(false)
 	Events.enemy_died.emit(self)
+	_play_sound(stats.death_sound)
 	if _anim != null and _anim.has_animation("die"):
 		_anim.play("die")
 		await _anim.animation_finished
 	queue_free()
+
+
+## Suena en la posición del enemigo (se oye más fuerte de cerca).
+func _play_sound(sound: SoundSet) -> void:
+	Sfx.play_3d(sound, global_position, self)

@@ -40,3 +40,11 @@ extends Resource
 @export var phase2_monkey_count: int = 0
 ## Segundos entre oleadas de monos en la fase 2.
 @export var phase2_monkey_interval: float = 15.0
+
+@export_group("Sonidos")
+## Al recibir daño (sin morir).
+@export var hit_sound: SoundSet
+## Al morir.
+@export var death_sound: SoundSet
+## Al atacar (golpe con palo, zarpazo o disparo).
+@export var attack_sound: SoundSet
