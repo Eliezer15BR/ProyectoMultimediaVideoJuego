@@ -1534,7 +1534,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0jj6x")
 
-[sub_resource type="MultiMesh" id="MultiMesh_1wb2v"]
+[sub_resource type="MultiMesh" id="MultiMesh_u1erg"]
 transform_format = 1
 instance_count = 2
 mesh = SubResource("ArrayMesh_0n887")
@@ -1618,7 +1618,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4t8a5")
 
-[sub_resource type="MultiMesh" id="MultiMesh_fafc4"]
+[sub_resource type="MultiMesh" id="MultiMesh_g8qtx"]
 transform_format = 1
 instance_count = 2
 mesh = SubResource("ArrayMesh_lqdga")
@@ -1702,9 +1702,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_e7erv")
 
-[sub_resource type="MultiMesh" id="MultiMesh_fufe2"]
+[sub_resource type="MultiMesh" id="MultiMesh_vkqwy"]
 transform_format = 1
-instance_count = 4
+instance_count = 2
 mesh = SubResource("ArrayMesh_w0vbb")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ix0lg"]
@@ -1786,9 +1786,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_74nyr")
 
-[sub_resource type="MultiMesh" id="MultiMesh_k5hey"]
+[sub_resource type="MultiMesh" id="MultiMesh_gm61e"]
 transform_format = 1
-instance_count = 5
+instance_count = 2
 mesh = SubResource("ArrayMesh_c84dj")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_imuqt"]
@@ -1870,225 +1870,250 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8rtt0")
 
-[sub_resource type="MultiMesh" id="MultiMesh_3bgpq"]
+[sub_resource type="MultiMesh" id="MultiMesh_cbevj"]
 transform_format = 1
-instance_count = 2
+instance_count = 4
 mesh = SubResource("ArrayMesh_8gdjn")
 
-[sub_resource type="MultiMesh" id="MultiMesh_57u0h"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_0jnpi"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_qjbrl"]
+[sub_resource type="MultiMesh" id="MultiMesh_xgqaj"]
 transform_format = 1
 instance_count = 5
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_csbby"]
-transform_format = 1
-instance_count = 3
 mesh = SubResource("ArrayMesh_0n887")
 
-[sub_resource type="MultiMesh" id="MultiMesh_qwnjq"]
+[sub_resource type="MultiMesh" id="MultiMesh_nly4y"]
 transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_lqdga")
 
-[sub_resource type="MultiMesh" id="MultiMesh_0stjs"]
+[sub_resource type="MultiMesh" id="MultiMesh_k3wwn"]
 transform_format = 1
-instance_count = 3
+instance_count = 4
 mesh = SubResource("ArrayMesh_w0vbb")
 
-[sub_resource type="MultiMesh" id="MultiMesh_r3c11"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_6dowo"]
-transform_format = 1
-instance_count = 5
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_8lwdw"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_hg7ag"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_yeef4"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ep4mk"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_emmu1"]
-transform_format = 1
-instance_count = 5
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_47wy4"]
-transform_format = 1
-instance_count = 5
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_l63oc"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_pfatw"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_fa7ey"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_f25ib"]
+[sub_resource type="MultiMesh" id="MultiMesh_if8ju"]
 transform_format = 1
 instance_count = 5
 mesh = SubResource("ArrayMesh_c84dj")
 
-[sub_resource type="MultiMesh" id="MultiMesh_vgfns"]
+[sub_resource type="MultiMesh" id="MultiMesh_nt8gk"]
 transform_format = 1
-instance_count = 3
+instance_count = 7
 mesh = SubResource("ArrayMesh_8gdjn")
 
-[sub_resource type="MultiMesh" id="MultiMesh_0j6bp"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_03pum"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_3sqed"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_tw7yy"]
+[sub_resource type="MultiMesh" id="MultiMesh_5lms7"]
 transform_format = 1
 instance_count = 5
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_aeh1t"]
-transform_format = 1
-instance_count = 3
 mesh = SubResource("ArrayMesh_0n887")
 
-[sub_resource type="MultiMesh" id="MultiMesh_sye7h"]
+[sub_resource type="MultiMesh" id="MultiMesh_ilpx5"]
 transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_lqdga")
 
-[sub_resource type="MultiMesh" id="MultiMesh_edc1a"]
+[sub_resource type="MultiMesh" id="MultiMesh_asesf"]
 transform_format = 1
-instance_count = 2
+instance_count = 5
 mesh = SubResource("ArrayMesh_w0vbb")
 
-[sub_resource type="MultiMesh" id="MultiMesh_sdwio"]
+[sub_resource type="MultiMesh" id="MultiMesh_sorde"]
 transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_c84dj")
 
-[sub_resource type="MultiMesh" id="MultiMesh_0ph6i"]
+[sub_resource type="MultiMesh" id="MultiMesh_0n4t5"]
 transform_format = 1
 instance_count = 5
 mesh = SubResource("ArrayMesh_0n887")
 
-[sub_resource type="MultiMesh" id="MultiMesh_avtux"]
+[sub_resource type="MultiMesh" id="MultiMesh_j8vlh"]
 transform_format = 1
-instance_count = 5
+instance_count = 4
 mesh = SubResource("ArrayMesh_lqdga")
 
-[sub_resource type="MultiMesh" id="MultiMesh_72mfk"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_c18gc"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ak3mg"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_j1028"]
+[sub_resource type="MultiMesh" id="MultiMesh_583sr"]
 transform_format = 1
 instance_count = 5
 mesh = SubResource("ArrayMesh_w0vbb")
 
-[sub_resource type="MultiMesh" id="MultiMesh_frrsv"]
+[sub_resource type="MultiMesh" id="MultiMesh_yuc3p"]
 transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_c84dj")
 
-[sub_resource type="MultiMesh" id="MultiMesh_dnqm0"]
+[sub_resource type="MultiMesh" id="MultiMesh_7vq57"]
 transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_8gdjn")
 
-[sub_resource type="MultiMesh" id="MultiMesh_b6mij"]
+[sub_resource type="MultiMesh" id="MultiMesh_lhmwp"]
 transform_format = 1
-instance_count = 3
+instance_count = 7
 mesh = SubResource("ArrayMesh_0n887")
 
-[sub_resource type="MultiMesh" id="MultiMesh_3f641"]
+[sub_resource type="MultiMesh" id="MultiMesh_jl686"]
 transform_format = 1
-instance_count = 2
+instance_count = 5
 mesh = SubResource("ArrayMesh_lqdga")
 
-[sub_resource type="MultiMesh" id="MultiMesh_0hrjn"]
+[sub_resource type="MultiMesh" id="MultiMesh_1i3q2"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_bgvcm"]
 transform_format = 1
 instance_count = 4
 mesh = SubResource("ArrayMesh_c84dj")
 
-[sub_resource type="MultiMesh" id="MultiMesh_uxk5a"]
+[sub_resource type="MultiMesh" id="MultiMesh_e42av"]
 transform_format = 1
 instance_count = 5
 mesh = SubResource("ArrayMesh_8gdjn")
 
-[sub_resource type="MultiMesh" id="MultiMesh_u01dr"]
+[sub_resource type="MultiMesh" id="MultiMesh_6u6bg"]
 transform_format = 1
-instance_count = 3
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_klfc5"]
-transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_lqdga")
 
-[sub_resource type="MultiMesh" id="MultiMesh_6r2is"]
+[sub_resource type="MultiMesh" id="MultiMesh_np26k"]
 transform_format = 1
-instance_count = 3
+instance_count = 5
 mesh = SubResource("ArrayMesh_w0vbb")
 
-[sub_resource type="MultiMesh" id="MultiMesh_cc0oa"]
+[sub_resource type="MultiMesh" id="MultiMesh_wqeqh"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_vw3u1"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_7kk4f"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_mbpg1"]
+transform_format = 1
+instance_count = 7
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_yn2e2"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_dpjco"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_rke5c"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_dongm"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_rw5t5"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_arnsk"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_p5ie8"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_aw250"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_lgbcl"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_2e2cd"]
+transform_format = 1
+instance_count = 7
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_hafmp"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_76qew"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_h5cfl"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_xca7k"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_jk4ey"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_fxd7j"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ssrku"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_4p1kl"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_e2o6b"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_m58s3"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_anc70"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_he8oc"]
 transform_format = 1
 instance_count = 2
 mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ncjg2"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_w0vbb")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ej421"]
 resource_name = "Leaves_TwistedTree"
@@ -2133,295 +2158,310 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_utlit")
 
-[sub_resource type="MultiMesh" id="MultiMesh_yhwvh"]
+[sub_resource type="MultiMesh" id="MultiMesh_anaye"]
+transform_format = 1
+instance_count = 12
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_vf6al"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_hr22w"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_hggi6"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_x65f5"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_y0lkr"]
+transform_format = 1
+instance_count = 54
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_vmnog"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_78mw3"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_6bkmg"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_mgqjq"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_4qsa2"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_tjje2"]
+transform_format = 1
+instance_count = 52
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_pq5di"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_hfqvl"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_uinou"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_0lutu"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_vdu77"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_v8qfn"]
+transform_format = 1
+instance_count = 56
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_myitg"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_7ekhw"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_uylgj"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_l1eac"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_s3d7f"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_3n580"]
+transform_format = 1
+instance_count = 54
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_o7a3o"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_2rtw4"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_5w4sj"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_tuisf"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_tdnae"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ip6vs"]
+transform_format = 1
+instance_count = 53
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_o1kqb"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_eyuk4"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_27ren"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_iqi55"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ctf12"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_15edp"]
+transform_format = 1
+instance_count = 54
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_0vm35"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_5n02c"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_sin08"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_r2v0b"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ng8qd"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_g2yar"]
+transform_format = 1
+instance_count = 54
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_va7l0"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_a2alp"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_j8afr"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_54cnq"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ltk2m"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_jnru4"]
+transform_format = 1
+instance_count = 53
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_6rc1h"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_uyodb"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_fucca"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod52"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("ArrayMesh_c84dj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_bctxu"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_0303t"]
+transform_format = 1
+instance_count = 51
+mesh = SubResource("ArrayMesh_y5ogi")
+
+[sub_resource type="MultiMesh" id="MultiMesh_wynoe"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_wdcce"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_lqdga")
+
+[sub_resource type="MultiMesh" id="MultiMesh_rs0qv"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("ArrayMesh_w0vbb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_7op6g"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_8gdjn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_ujdry"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("ArrayMesh_0n887")
+
+[sub_resource type="MultiMesh" id="MultiMesh_7rghu"]
 transform_format = 1
 instance_count = 8
 mesh = SubResource("ArrayMesh_y5ogi")
 
-[sub_resource type="MultiMesh" id="MultiMesh_kt344"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_hx3yn"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_hidwe"]
-transform_format = 1
-instance_count = 36
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_vd6qs"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_4km30"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_8t56w"]
+[sub_resource type="MultiMesh" id="MultiMesh_x4qwc"]
 transform_format = 1
 instance_count = 2
 mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_l5fca"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_3ftp4"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_qexxj"]
-transform_format = 1
-instance_count = 38
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_0c3au"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_3fldt"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_21q8r"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_mfeg4"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_dcoul"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_3uqpx"]
-transform_format = 1
-instance_count = 36
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_lhpen"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_xcbby"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_50ihi"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_nucpx"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_m523l"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_57mbs"]
-transform_format = 1
-instance_count = 38
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_sdoca"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_m505b"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_f56sb"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_keg7k"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_p4cyn"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_xt670"]
-transform_format = 1
-instance_count = 37
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_4qqcr"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_t2uxx"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_1lqhp"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_pkr2l"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_u7pku"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_u5u62"]
-transform_format = 1
-instance_count = 36
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_cgeb5"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_t7lwg"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_yjypc"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_rijvu"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_wok8e"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_y0he7"]
-transform_format = 1
-instance_count = 38
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_7h5ty"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_4dh73"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_gluuv"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ronbf"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_c46dl"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_8fc3f"]
-transform_format = 1
-instance_count = 37
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ewpwn"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_gpff4"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_vph7i"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ysti6"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_qtfda"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_8gdjn")
-
-[sub_resource type="MultiMesh" id="MultiMesh_0tv87"]
-transform_format = 1
-instance_count = 33
-mesh = SubResource("ArrayMesh_y5ogi")
-
-[sub_resource type="MultiMesh" id="MultiMesh_jbu5a"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_krq5m"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_lqdga")
-
-[sub_resource type="MultiMesh" id="MultiMesh_7i6bc"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_w0vbb")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ubwu8"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_c84dj")
-
-[sub_resource type="MultiMesh" id="MultiMesh_glsvw"]
-transform_format = 1
-instance_count = 2
-mesh = SubResource("ArrayMesh_0n887")
-
-[sub_resource type="MultiMesh" id="MultiMesh_37snv"]
-transform_format = 1
-instance_count = 4
-mesh = SubResource("ArrayMesh_y5ogi")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_mjytx"]
 height = 4.4
@@ -4530,488 +4570,524 @@ mesh = SubResource("CylinderMesh_gx4b4")
 
 [node name="Jungle" type="Node3D" parent="Landscape" unique_id=101158529]
 
-[node name="Chunk" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=628448562]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_1wb2v")
+[node name="Chunk" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=593355266]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_u1erg")
 
-[node name="Chunk2" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1451346434]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_fafc4")
+[node name="Chunk2" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2043343666]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_g8qtx")
 
-[node name="Chunk3" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1102515376]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_fufe2")
+[node name="Chunk3" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1680908566]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_vkqwy")
 
-[node name="Chunk4" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1423880845]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_k5hey")
+[node name="Chunk4" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1887851000]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_gm61e")
 
-[node name="Chunk5" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=913166911]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_3bgpq")
+[node name="Chunk5" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=110287150]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_cbevj")
 
-[node name="Chunk6" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1589955593]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_57u0h")
+[node name="Chunk6" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1423433770]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_xgqaj")
 
-[node name="Chunk7" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=223423323]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0jnpi")
+[node name="Chunk7" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1934338811]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_nly4y")
 
-[node name="Chunk8" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=939466881]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_qjbrl")
+[node name="Chunk8" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=190941601]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_k3wwn")
 
-[node name="Chunk9" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=250832277]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_csbby")
+[node name="Chunk9" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1308936570]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_if8ju")
 
-[node name="Chunk10" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1566356608]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_qwnjq")
+[node name="Chunk10" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1260080419]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_nt8gk")
 
-[node name="Chunk11" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=211764239]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0stjs")
+[node name="Chunk11" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1696232130]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_5lms7")
 
-[node name="Chunk12" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1553680322]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_r3c11")
+[node name="Chunk12" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=720853549]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ilpx5")
 
-[node name="Chunk13" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2067120092]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_6dowo")
+[node name="Chunk13" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1913628232]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_asesf")
 
-[node name="Chunk14" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1706299988]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_8lwdw")
+[node name="Chunk14" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1450635186]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_sorde")
 
-[node name="Chunk15" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1173623365]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_hg7ag")
+[node name="Chunk15" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1877527528]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_0n4t5")
 
-[node name="Chunk16" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=875809924]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_yeef4")
+[node name="Chunk16" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=580907877]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_j8vlh")
 
-[node name="Chunk17" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1100962872]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_ep4mk")
+[node name="Chunk17" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1313836354]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_583sr")
 
-[node name="Chunk18" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=972486888]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_emmu1")
+[node name="Chunk18" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=385397122]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_yuc3p")
 
-[node name="Chunk19" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1727245916]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_47wy4")
+[node name="Chunk19" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1487237093]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_7vq57")
 
-[node name="Chunk20" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2084424604]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_l63oc")
+[node name="Chunk20" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=388810660]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_lhmwp")
 
-[node name="Chunk21" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=75003621]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_pfatw")
+[node name="Chunk21" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1477664616]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_jl686")
 
-[node name="Chunk22" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=496771751]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_fa7ey")
+[node name="Chunk22" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=489998170]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_1i3q2")
 
-[node name="Chunk23" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=498383044]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_f25ib")
+[node name="Chunk23" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=953469907]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_bgvcm")
 
-[node name="Chunk24" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1600468479]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_vgfns")
+[node name="Chunk24" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=260096736]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_e42av")
 
-[node name="Chunk25" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1957046256]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0j6bp")
+[node name="Chunk25" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1503880597]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_6u6bg")
 
-[node name="Chunk26" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1429321728]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_03pum")
+[node name="Chunk26" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=879351943]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_np26k")
 
-[node name="Chunk27" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=34143890]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_3sqed")
+[node name="Chunk27" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1867634651]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_wqeqh")
 
-[node name="Chunk28" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1073998410]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_tw7yy")
+[node name="Chunk28" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=451455967]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_vw3u1")
 
-[node name="Chunk29" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=441707189]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_aeh1t")
+[node name="Chunk29" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1340162218]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_7kk4f")
 
-[node name="Chunk30" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1235239896]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_sye7h")
+[node name="Chunk30" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=278049192]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_mbpg1")
 
-[node name="Chunk31" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=611180407]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_edc1a")
+[node name="Chunk31" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=304103267]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_yn2e2")
 
-[node name="Chunk32" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=467708936]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_sdwio")
+[node name="Chunk32" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=146501807]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_dpjco")
 
-[node name="Chunk33" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=211888750]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0ph6i")
+[node name="Chunk33" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1423029024]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_rke5c")
 
-[node name="Chunk34" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1178581285]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_avtux")
+[node name="Chunk34" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=484817060]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_dongm")
 
-[node name="Chunk35" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1069109607]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_72mfk")
+[node name="Chunk35" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=515918772]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_rw5t5")
 
-[node name="Chunk36" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=719358189]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_c18gc")
+[node name="Chunk36" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1051829562]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_arnsk")
 
-[node name="Chunk37" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1797942476]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_ak3mg")
+[node name="Chunk37" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=852525666]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_p5ie8")
 
-[node name="Chunk38" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1758050774]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_j1028")
+[node name="Chunk38" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2035546850]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_aw250")
 
-[node name="Chunk39" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2098762547]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_frrsv")
+[node name="Chunk39" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1687855388]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_lgbcl")
 
-[node name="Chunk40" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1429498119]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_dnqm0")
+[node name="Chunk40" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1888232983]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_2e2cd")
 
-[node name="Chunk41" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1619919960]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_b6mij")
+[node name="Chunk41" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=466341053]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_hafmp")
 
-[node name="Chunk42" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1752082151]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_3f641")
+[node name="Chunk42" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1100957611]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_76qew")
 
-[node name="Chunk43" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=218124339]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0hrjn")
+[node name="Chunk43" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=198729931]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_h5cfl")
 
-[node name="Chunk44" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=17878868]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_uxk5a")
+[node name="Chunk44" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=971364707]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_xca7k")
 
-[node name="Chunk45" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=10669922]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_u01dr")
+[node name="Chunk45" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=449305489]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_jk4ey")
 
-[node name="Chunk46" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=950335028]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_klfc5")
+[node name="Chunk46" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=31553592]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_fxd7j")
 
-[node name="Chunk47" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1166626610]
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_6r2is")
+[node name="Chunk47" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=576144005]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ssrku")
 
-[node name="Chunk48" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1622920348]
+[node name="Chunk48" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1818121493]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_4p1kl")
+
+[node name="Chunk49" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1770761355]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_e2o6b")
+
+[node name="Chunk50" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=662065748]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_m58s3")
+
+[node name="Chunk51" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1281128088]
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_anc70")
+
+[node name="Chunk52" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=833786948]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_cc0oa")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_he8oc")
 
-[node name="Chunk49" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1197223739]
+[node name="Chunk53" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=647218077]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_yhwvh")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ncjg2")
 
-[node name="Chunk50" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1538092904]
+[node name="Chunk54" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=652775126]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_kt344")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_anaye")
 
-[node name="Chunk51" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1027685530]
+[node name="Chunk55" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=969774493]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_hx3yn")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_vf6al")
 
-[node name="Chunk52" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1823978105]
+[node name="Chunk56" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=450472471]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_hidwe")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_hr22w")
 
-[node name="Chunk53" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=410667165]
+[node name="Chunk57" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1422207062]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_vd6qs")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_hggi6")
 
-[node name="Chunk54" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=637985644]
+[node name="Chunk58" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1875804077]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_4km30")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_x65f5")
 
-[node name="Chunk55" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1842999336]
+[node name="Chunk59" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1760187085]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_8t56w")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_y0lkr")
 
-[node name="Chunk56" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1893037000]
+[node name="Chunk60" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=564374593]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_l5fca")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_vmnog")
 
-[node name="Chunk57" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1836739322]
+[node name="Chunk61" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1632286009]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_3ftp4")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_78mw3")
 
-[node name="Chunk58" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=242834847]
+[node name="Chunk62" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=291659072]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_qexxj")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_6bkmg")
 
-[node name="Chunk59" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1056079744]
+[node name="Chunk63" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=759653108]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0c3au")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_mgqjq")
 
-[node name="Chunk60" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=445692539]
+[node name="Chunk64" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=489635316]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_3fldt")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_4qsa2")
 
-[node name="Chunk61" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=730822445]
+[node name="Chunk65" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1161565793]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_21q8r")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_tjje2")
 
-[node name="Chunk62" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=777580636]
+[node name="Chunk66" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1981047567]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_mfeg4")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_pq5di")
 
-[node name="Chunk63" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1294435514]
+[node name="Chunk67" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1033550048]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_dcoul")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_hfqvl")
 
-[node name="Chunk64" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1099000980]
+[node name="Chunk68" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1057874968]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_3uqpx")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_uinou")
 
-[node name="Chunk65" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1956853510]
+[node name="Chunk69" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=388016794]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_lhpen")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_0lutu")
 
-[node name="Chunk66" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1051833921]
+[node name="Chunk70" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=487638421]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_xcbby")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_vdu77")
 
-[node name="Chunk67" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=512266084]
+[node name="Chunk71" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1691400293]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_50ihi")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_v8qfn")
 
-[node name="Chunk68" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=20139136]
+[node name="Chunk72" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1006831192]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_nucpx")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_myitg")
 
-[node name="Chunk69" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=838422056]
+[node name="Chunk73" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=836725682]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_m523l")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_7ekhw")
 
-[node name="Chunk70" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=125978717]
+[node name="Chunk74" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=390257726]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_57mbs")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_uylgj")
 
-[node name="Chunk71" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=646438931]
+[node name="Chunk75" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1398640622]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_sdoca")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_l1eac")
 
-[node name="Chunk72" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1886634092]
+[node name="Chunk76" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=749782940]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_m505b")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_s3d7f")
 
-[node name="Chunk73" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2028655414]
+[node name="Chunk77" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2118054162]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_f56sb")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_3n580")
 
-[node name="Chunk74" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=539199859]
+[node name="Chunk78" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1097225447]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_keg7k")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_o7a3o")
 
-[node name="Chunk75" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1672267151]
+[node name="Chunk79" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=602312323]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_p4cyn")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_2rtw4")
 
-[node name="Chunk76" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=47025172]
+[node name="Chunk80" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=377324270]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_xt670")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_5w4sj")
 
-[node name="Chunk77" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=961590275]
+[node name="Chunk81" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2086563236]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_4qqcr")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_tuisf")
 
-[node name="Chunk78" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1140556331]
+[node name="Chunk82" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1601358898]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_t2uxx")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_tdnae")
 
-[node name="Chunk79" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1079872206]
+[node name="Chunk83" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=505366644]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_1lqhp")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ip6vs")
 
-[node name="Chunk80" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2115055400]
+[node name="Chunk84" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=64463814]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_pkr2l")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_o1kqb")
 
-[node name="Chunk81" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1862836242]
+[node name="Chunk85" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=296846855]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_u7pku")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_eyuk4")
 
-[node name="Chunk82" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=360284516]
+[node name="Chunk86" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=496127454]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_u5u62")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_27ren")
 
-[node name="Chunk83" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1657979441]
+[node name="Chunk87" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=397306380]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_cgeb5")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_iqi55")
 
-[node name="Chunk84" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1598247515]
+[node name="Chunk88" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2140337594]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_t7lwg")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ctf12")
 
-[node name="Chunk85" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1904280544]
+[node name="Chunk89" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1423337599]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_yjypc")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_15edp")
 
-[node name="Chunk86" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1943201492]
+[node name="Chunk90" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=479286853]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_rijvu")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_0vm35")
 
-[node name="Chunk87" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=22852626]
+[node name="Chunk91" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=653439451]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_wok8e")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_5n02c")
 
-[node name="Chunk88" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=476204521]
+[node name="Chunk92" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=240690211]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_y0he7")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_sin08")
 
-[node name="Chunk89" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=209485357]
+[node name="Chunk93" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1859060958]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_7h5ty")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_r2v0b")
 
-[node name="Chunk90" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=724430163]
+[node name="Chunk94" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=49325663]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_4dh73")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ng8qd")
 
-[node name="Chunk91" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1325821014]
+[node name="Chunk95" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=2096611135]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_gluuv")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_g2yar")
 
-[node name="Chunk92" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=54381444]
+[node name="Chunk96" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=816707051]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_ronbf")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_va7l0")
 
-[node name="Chunk93" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1949206196]
+[node name="Chunk97" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1104621919]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_c46dl")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_a2alp")
 
-[node name="Chunk94" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=565632952]
+[node name="Chunk98" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=420323941]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_8fc3f")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_j8afr")
 
-[node name="Chunk95" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1526951679]
+[node name="Chunk99" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1175061890]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_ewpwn")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_54cnq")
 
-[node name="Chunk96" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=816629930]
+[node name="Chunk100" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=658769489]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_gpff4")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ltk2m")
 
-[node name="Chunk97" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=523323571]
+[node name="Chunk101" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1495620436]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_vph7i")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_jnru4")
 
-[node name="Chunk98" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1392458644]
+[node name="Chunk102" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1775070570]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_ysti6")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_6rc1h")
 
-[node name="Chunk99" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1315117606]
+[node name="Chunk103" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=48223360]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_qtfda")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_uyodb")
 
-[node name="Chunk100" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=439664423]
+[node name="Chunk104" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=75095177]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_0tv87")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_fucca")
 
-[node name="Chunk101" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=911285446]
+[node name="Chunk105" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1501835373]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_jbu5a")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_mod52")
 
-[node name="Chunk102" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=804019779]
+[node name="Chunk106" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=654241751]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_krq5m")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_bctxu")
 
-[node name="Chunk103" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=357402411]
+[node name="Chunk107" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=54596397]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_7i6bc")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_0303t")
 
-[node name="Chunk104" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1382847712]
+[node name="Chunk108" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1902533890]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_ubwu8")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_wynoe")
 
-[node name="Chunk105" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=822972977]
+[node name="Chunk109" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1249014049]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_glsvw")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_wdcce")
 
-[node name="Chunk106" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1347438587]
+[node name="Chunk110" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=442672246]
 cast_shadow = 0
-visibility_range_end = 110.0
-multimesh = SubResource("MultiMesh_37snv")
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_rs0qv")
+
+[node name="Chunk111" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=124311362]
+cast_shadow = 0
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_7op6g")
+
+[node name="Chunk112" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=984251270]
+cast_shadow = 0
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_ujdry")
+
+[node name="Chunk113" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1289453625]
+cast_shadow = 0
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_7rghu")
+
+[node name="Chunk114" type="MultiMeshInstance3D" parent="Landscape/Jungle" unique_id=1283240839]
+cast_shadow = 0
+visibility_range_end = 150.0
+multimesh = SubResource("MultiMesh_x4qwc")
 
 [node name="RoadTrunks" type="Node3D" parent="Landscape" unique_id=386318946]
 
@@ -5270,17 +5346,17 @@ shape = SubResource("CylinderShape3D_vmgnq")
 [node name="AmbientBirds" type="Node3D" parent="." unique_id=1197247942]
 script = ExtResource("23_birds")
 
-[node name="Bird1" type="Node3D" parent="AmbientBirds" unique_id=952746530 instance=ExtResource("20_u1erg")]
+[node name="Bird1" parent="AmbientBirds" unique_id=952746530 instance=ExtResource("20_u1erg")]
 
-[node name="Bird2" type="Node3D" parent="AmbientBirds" unique_id=1250849146 instance=ExtResource("20_u1erg")]
+[node name="Bird2" parent="AmbientBirds" unique_id=1250849146 instance=ExtResource("20_u1erg")]
 
-[node name="Bird3" type="Node3D" parent="AmbientBirds" unique_id=2065788629 instance=ExtResource("20_u1erg")]
+[node name="Bird3" parent="AmbientBirds" unique_id=2065788629 instance=ExtResource("20_u1erg")]
 
-[node name="Bird4" type="Node3D" parent="AmbientBirds" unique_id=1379649062 instance=ExtResource("20_u1erg")]
+[node name="Bird4" parent="AmbientBirds" unique_id=1379649062 instance=ExtResource("20_u1erg")]
 
-[node name="Bird5" type="Node3D" parent="AmbientBirds" unique_id=1426176779 instance=ExtResource("20_u1erg")]
+[node name="Bird5" parent="AmbientBirds" unique_id=1426176779 instance=ExtResource("20_u1erg")]
 
-[node name="Bird6" type="Node3D" parent="AmbientBirds" unique_id=1314742656 instance=ExtResource("20_u1erg")]
+[node name="Bird6" parent="AmbientBirds" unique_id=1314742656 instance=ExtResource("20_u1erg")]
 
 [node name="Player" parent="." unique_id=180177837 instance=ExtResource("17_0n4t5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
