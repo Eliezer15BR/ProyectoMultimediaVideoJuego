@@ -7,7 +7,7 @@ Responde **sin IA**, con tus palabras. Después compara con `respuestas.md`.
 2. ¿Qué hace `call_deferred` y en qué dos archivos se usa en esta feature?
 3. Pulsas R con 5 balas en el cargador. ¿Qué funciones y señales se ejecutan hasta que aparece la barra de recarga?
 4. ¿Para qué guarda el HUD la variable `_ammo`? ¿Qué se vería mal si no existiera?
-5. ¿Qué ocurre si borras la línea `events.player_weapon_changed.connect(_on_weapon_changed)` en `hud.gd`?
+5. ¿Qué ocurre si borras la línea `Events.player_weapon_changed.connect(_on_weapon_changed)` en `hud.gd`?
 6. ¿Por qué el HUD escucha `Events` en lugar de conectarse directamente al nodo `Player`?
 
 ## Práctica (en el editor, sin IA)

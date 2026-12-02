@@ -1,25 +1,24 @@
 class_name HudDocmasitaSlot
 extends PanelContainer
-## Slot táctico en el HUD para la estatua Docmasita (estado, tecla [F] y cuenta regresiva).
+## Casilla de la Docmasita en el HUD: VACÍO (gris), LISTA (borde azul, tecla F)
+## o ACTIVA (borde morado con cuenta regresiva).
+## Los nodos están en hud.tscn (DocmasitaSlot). Este script solo cambia su estado.
 
-const ICON_PATH: String = "res://assets/ui_assets/weapons_img/doctormasita.png"
 const COLOR_READY_BORDER: Color = Color(0.32, 0.72, 1.0, 0.95)
 const COLOR_ACTIVE_BORDER: Color = Color(0.68, 0.34, 1.0, 1.0)
 
-var _icon: TextureRect
-var _key_label: Label
-var _status_label: Label
-var _timer_bar: ProgressBar
 var _is_active: bool = false
 var _remaining: float = 0.0
 var _duration: float = 10.0
 var _pulse_tween: Tween
 
+@onready var _icon: TextureRect = %Icon
+@onready var _key_label: Label = %KeyLabel
+@onready var _status_label: Label = %StatusLabel
+@onready var _timer_bar: ProgressBar = %TimerBar
+
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	custom_minimum_size = Vector2(96.0, 108.0)
-	_build_ui()
 	set_available(false)
 
 
@@ -34,7 +33,7 @@ func _process(delta: float) -> void:
 		set_available(false)
 
 
-## Cambia el estado visual del slot entre bloqueado (desaturado) y disponible (iluminado).
+## Cambia entre bloqueado (gris) y disponible (iluminado, parpadeando).
 func set_available(available: bool) -> void:
 	if _is_active:
 		return
@@ -46,7 +45,7 @@ func set_available(available: bool) -> void:
 		_apply_locked_visual()
 
 
-## Inicia la barra y contador regresivo cuando el jugador activa la Docmasita.
+## Inicia la barra y el contador regresivo cuando el jugador activa la Docmasita.
 func start_active_countdown(duration: float = 10.0) -> void:
 	_stop_pulse()
 	_is_active = true
@@ -58,42 +57,6 @@ func start_active_countdown(duration: float = 10.0) -> void:
 	_status_label.text = "%.1fs" % _remaining
 	_status_label.add_theme_color_override("font_color", Color(0.75, 0.60, 1.0))
 	_set_border(COLOR_ACTIVE_BORDER, 2)
-
-
-## Reinicia el slot a su estado bloqueado inicial.
-func reset_slot() -> void:
-	_is_active = false
-	_remaining = 0.0
-	set_available(false)
-
-
-func _build_ui() -> void:
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 4)
-	add_child(vbox)
-	vbox.add_child(_build_top_row())
-	_icon = UiThemeHelper.make_icon(ICON_PATH, Vector2(56.0, 52.0))
-	_icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vbox.add_child(_icon)
-	_timer_bar = UiThemeHelper.make_bar(UiThemeHelper.BG_TRACK, Color(0.55, 0.35, 1.0))
-	_timer_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_timer_bar.custom_minimum_size = Vector2(0.0, 6.0)
-	vbox.add_child(_timer_bar)
-
-
-func _build_top_row() -> HBoxContainer:
-	var row: HBoxContainer = HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_key_label = UiThemeHelper.make_label("[F]", 13, UiThemeHelper.AMBER_TOP)
-	row.add_child(_key_label)
-	var spacer: Control = Control.new()
-	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
-	_status_label = UiThemeHelper.make_label("VACÍO", 11, UiThemeHelper.MUTED_TEXT)
-	row.add_child(_status_label)
-	return row
 
 
 func _apply_ready_visual() -> void:

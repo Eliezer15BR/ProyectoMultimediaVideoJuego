@@ -57,7 +57,7 @@ Cada tipo usa una de estas rutas fijas (`armado` y `guardia` comparten escena). 
 La escena raíz de cada enemigo es un `CharacterBody3D` con hijos `HealthComponent`, `Visual` (el placeholder) y `CollisionShape3D`. Se coloca con `global_position` donde esté su `Marker3D`.
  
 ## 5. Constructor de niveles
-`features/levels/level_builder.gd` (dueño: Edwin) lee `data/levels/niveles.json` para un nivel y genera: suelo y zonas, coberturas, `Marker3D` por cada spawn con su ID como nombre y disparadores. Lo usan el Nivel 1 (Leonel) y el Nivel 2 (Edwin).
+Los niveles ya están guardados en `nivel1.tscn` y `nivel2.tscn` (se generaron desde `data/levels/niveles.json`): suelo y zonas, coberturas, un `Marker3D` por cada spawn con su ID como nombre y disparadores. Para cambiar una posición se mueve el nodo en el editor y se actualiza `niveles.json`.
 - Las escenas de nivel son `features/levels/nivel1.tscn` y `nivel2.tscn` (ya referenciadas en `core/game.gd`).
 - Cuando una escena de nivel ya está generada, **la escena manda** sobre el JSON.
 - Para dar balas al jugador, un nivel llama `player.add_ammo(cantidad)` (llamada hacia abajo). Nunca busca nodos internos del jugador (`CameraPivot/Rifle`) ni cambia sus `stats`. El máximo del fusil se respeta siempre.
@@ -75,7 +75,7 @@ Siempre en archivos `.tres` por feature: `data/weapons/`, `data/enemies/`, `data
 - Capas y máscaras de colisión de `docs/capas_colision.md`.
 ## 9. Cosas de otro dueño que nadie toca
 Cada carpeta de `features/` y de `data/` es del dueño indicado en `docs/reparto.md`, **salvo dos carpetas compartidas donde la división es por archivo**:
-- `features/levels/`: `level_builder.gd` y `nivel2*` son de Edwin; `nivel1*` es de Leonel.
+- `features/levels/`: `nivel2*` son de Edwin; `nivel1*` es de Leonel.
 - `data/levels/niveles.json`: es la semilla de ambos niveles. Leonel solo edita las entradas `N1_*` y Edwin solo las `N2_*`; la estructura del archivo la define Edwin. Una vez generada una escena de nivel, la escena manda.
 Si necesitas algo de un archivo de otro dueño, pídelo o abre un PR pequeño y avisa.
  

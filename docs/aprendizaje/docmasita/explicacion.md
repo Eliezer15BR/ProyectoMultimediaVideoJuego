@@ -5,7 +5,7 @@ La Docmasita es una estatua coleccionable que aparece una vez en el Nivel 1, en 
 
 ## Mapa de archivos
 - `core/events.gd`: señales `docmasita_collected` y `docmasita_activated(duration: float)`.
-- `features/pickups/docmasita_pickup.gd` / `.tscn`: la estatua en el mundo (gira, flota, muestra "E: recoger" y emite `docmasita_collected`).
+- `features/pickups/docmasita_pickup.gd` / `.tscn`: la estatua en el mundo. Hereda de `Pickup` (`pickup.gd`), que ya hace girar, flotar, mostrar "E: recoger" y detectar la tecla E; solo cambia `try_collect()` para emitir `docmasita_collected`.
 - `features/player/docmasita_power.gd` (`class_name DocmasitaPower`): guarda la Docmasita, escucha F y controla la inmunidad con un `Timer`.
 - `features/player/player.gd`: `_add_docmasita_power()` crea el componente en `_ready()`.
 - `features/player/player_stats.gd`: `docmasita_duration` (10 s).
@@ -15,12 +15,12 @@ La Docmasita es una estatua coleccionable que aparece una vez en el Nivel 1, en 
 ## Cómo funciona, paso a paso
 
 ### Recogerla (E)
-1. `docmasita_pickup.gd` `_on_body_entered()` detecta al jugador (grupo `player`) y muestra el letrero.
-2. `_unhandled_input()` ve la acción `interact` y llama `_collect()`.
-3. `_collect()` emite `Events.docmasita_collected` y borra la estatua con `queue_free()`.
+1. `_on_body_entered()` (heredada de `pickup.gd`) detecta al jugador (grupo `player`) y muestra el letrero.
+2. `_unhandled_input()` (también de `pickup.gd`) ve la acción `interact` y llama `try_collect()`.
+3. `try_collect()` de `docmasita_pickup.gd` emite `Events.docmasita_collected` y borra la estatua con `queue_free()`.
 4. Dos nodos escuchan esa señal:
    - `DocmasitaPower._on_collected()` pone `_available = true`.
-   - `hud.gd` llama `set_docmasita_available(true)` (con `bind(true)`) y el slot dice "LISTA".
+   - `hud.gd` llama `_docmasita_slot.set_available(true)` (con `bind(true)`) y el slot dice "LISTA".
 
 ### Usarla (F)
 1. `DocmasitaPower._unhandled_input()` ve `use_docmasita`. Solo hace algo si `_available` es `true`.
@@ -33,12 +33,12 @@ La Docmasita es una estatua coleccionable que aparece una vez en el Nivel 1, en 
 - Duración de la inmunidad: `data/player/player_stats.tres` → `docmasita_duration` (por defecto 10.0 en `player_stats.gd`). Viene de `docs/decisiones.md`.
 - Tecla: acción `use_docmasita` del Input Map (F y botón 10 del mando).
 - Puntos donde puede aparecer: `data/levels/niveles.json` → `docmasita_candidatos` del Nivel 1.
-- Giro, flotación y altura de la estatua: constantes `SPIN_SPEED`, `BOB_AMPLITUDE`, `BOB_SPEED` y `TARGET_HEIGHT` en `docmasita_pickup.gd`.
+- Giro y flotación de la estatua: constantes `SPIN_SPEED`, `BOB_AMPLITUDE` y `BOB_SPEED` en `pickup.gd` (las comparte con los botiquines). Altura: `TARGET_HEIGHT` en `docmasita_pickup.gd`.
 
 ## Cómo cambiar X
 1. **Inmunidad más larga o más corta**: `data/player/player_stats.tres`, `docmasita_duration` (la cuenta del HUD cambia sola).
 2. **Cambiar la tecla**: Proyecto > Configuración del proyecto > Mapa de entradas > `use_docmasita`.
-3. **Que la estatua gire más rápido**: `docmasita_pickup.gd`, `SPIN_SPEED`.
+3. **Que la estatua gire más rápido**: `pickup.gd`, `SPIN_SPEED` (también cambia los demás pickups).
 4. **Que la estatua sea más grande**: `docmasita_pickup.gd`, `TARGET_HEIGHT`.
 5. **Añadir un lugar donde puede aparecer**: un nuevo candidato en `docmasita_candidatos` de `niveles.json` (y regenerar la escena).
 6. **Que se pueda usar varias veces**: en `docmasita_power.gd` `_activate()`, quitar `_available = false`.

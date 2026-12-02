@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/ui/screens/flow_overlay.gd" id="1_lxhek"]
+[ext_resource type="PackedScene" path="res://features/ui/screens/pause_overlay.tscn" id="2_mahwn"]
+[ext_resource type="Script" path="res://features/ui/screens/pause_overlay.gd" id="3_wop55"]
+[ext_resource type="PackedScene" path="res://features/ui/screens/game_over_overlay.tscn" id="4_2v3pl"]
+[ext_resource type="Script" path="res://features/ui/screens/game_over_overlay.gd" id="5_jsmts"]
+[ext_resource type="PackedScene" path="res://features/ui/screens/victory_overlay.tscn" id="6_g00o0"]
+[ext_resource type="Script" path="res://features/ui/screens/victory_overlay.gd" id="7_5v4cg"]
+
+[node name="FlowOverlay" type="CanvasLayer" unique_id=900091705]
+process_mode = 3
+layer = 20
+script = ExtResource("1_lxhek")
+
+[node name="Pause" type="Control" parent="." unique_id=920154346 instance=ExtResource("2_mahwn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_wop55")
+
+[node name="GameOver" type="Control" parent="." unique_id=230426762 instance=ExtResource("4_2v3pl")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_jsmts")
+
+[node name="Victory" type="Control" parent="." unique_id=1853293387 instance=ExtResource("6_g00o0")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_5v4cg")

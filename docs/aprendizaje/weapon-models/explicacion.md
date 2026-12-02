@@ -14,7 +14,7 @@ El cálculo del daño no depende de los modelos: el fusil sigue disparando desde
 - `features/weapons/rifle.tscn`: conserva la lógica y el punto de disparo; el modelo M4A1 lo gestiona `RifleInHand`.
 - `features/weapons/melee.tscn`: instancia el cuchillo como `Visual`; `player_animator.gd` lo une al hueso `mixamorig_RightHand`.
 - `features/weapons/melee.gd`: se quitó `_play_punch()` (movía el cubo hacia delante al golpear).
-- `tools/build_rifle_model.gd`: script que generó `rifle_model.tscn` y quitó los dos cubos.
+- `rifle_model.tscn` se generó con una herramienta de editor que ya se borró (está en el tag de git `herramientas-respaldo`); ahora se edita directo en el editor.
 
 ## Cómo funciona, paso a paso
 1. `player.gd` `_ready()` llama `_add_rifle_in_hand()`, que hace `$Visual/Armature/Skeleton3D.add_child(RifleInHand.new())`.

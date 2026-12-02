@@ -1,19 +1,17 @@
 class_name FlowOverlay
 extends CanvasLayer
-## Capa persistente (capa 20) que coordina Pausa, Game Over y Victoria.
+## Capa que siempre está encima del juego (la crea Game) y coordina las
+## pantallas de Pausa, Game Over y Victoria (instancias en flow_overlay.tscn).
+## Funciona aunque el juego esté en pausa (process_mode = Always en la escena).
 
-const OVERLAY_LAYER: int = 20
 const FINAL_LEVEL_ID: String = "nivel2"
 
-var _pause: PauseOverlay
-var _game_over: GameOverOverlay
-var _victory: VictoryOverlay
+@onready var _pause: PauseOverlay = %Pause
+@onready var _game_over: GameOverOverlay = %GameOver
+@onready var _victory: VictoryOverlay = %Victory
 
 
 func _ready() -> void:
-	layer = OVERLAY_LAYER
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	_build_screens()
 	_connect_signals()
 
 
@@ -34,15 +32,6 @@ func hide_all() -> void:
 	_pause.close_screen()
 	_game_over.close_screen()
 	_victory.close_screen()
-
-
-func _build_screens() -> void:
-	_pause = PauseOverlay.new()
-	_game_over = GameOverOverlay.new()
-	_victory = VictoryOverlay.new()
-	add_child(_pause)
-	add_child(_game_over)
-	add_child(_victory)
 
 
 func _connect_signals() -> void:

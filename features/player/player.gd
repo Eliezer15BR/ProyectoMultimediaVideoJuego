@@ -10,7 +10,6 @@ var _air_speed: float = 0.0
 ## Arma en la mano (el fusil o el cuerpo a cuerpo).
 var _current_weapon: Node3D
 
-@onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _health: HealthComponent = $HealthComponent
 @onready var _rifle: Rifle = $CameraPivot/Rifle
 @onready var _melee: Melee = $CameraPivot/Melee

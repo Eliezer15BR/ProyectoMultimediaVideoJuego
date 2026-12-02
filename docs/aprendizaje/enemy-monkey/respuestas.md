@@ -13,11 +13,10 @@
 2. Seleccionar el nodo `Visual` (el `MeshInstance3D` naranja) y eliminarlo.
 3. Arrastrar `assets/models/monkey.glb` como hijo del nodo raíz `Monkey` y renombrarlo `Visual`.
 4. Ajustar la escala/posición si hace falta (el pivote del modelo debe estar en los pies, como indica `docs/assets_contrato.md`).
-5. En el Inspector del nodo raíz `Monkey`, activar `use_model = true`.
 
 ## 4. Diferencia entre mono y hombre con palo en código
 **Comparten:** toda la lógica de `EnemyBase` (estados, gravedad, detección, ataque por `HealthComponent`, muerte y emisión de `Events.enemy_died`).
-**Lo que cambia:** únicamente los valores en sus archivos `.tres` (`attack_damage`, `attack_cooldown`, `attack_range`, `chase_speed`, `patrol_speed`) y el tamaño del `CollisionShape3D` y `Visual` en la escena (1,0 m vs 1,8 m). `monkey.gd` agrega solo la opción `use_model` para ocultar el placeholder.
+**Lo que cambia:** únicamente los valores en sus archivos `.tres` (`attack_damage`, `attack_cooldown`, `attack_range`, `chase_speed`, `patrol_speed`) y el tamaño del `CollisionShape3D` y `Visual` en la escena (1,0 m vs 1,8 m). `monkey.gd` no agrega nada: solo hereda de `EnemyBase`.
 
 ## Práctica 1
 1. `data/enemies/monkey.tres` → `attack_damage = 20`, `attack_cooldown = 1.0`.

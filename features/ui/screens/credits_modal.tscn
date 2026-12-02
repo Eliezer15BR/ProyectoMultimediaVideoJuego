@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/ui/screens/credits_modal.gd" id="1_ct8jv"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Black_Ops_One/BlackOpsOne-Regular.ttf" id="2_t4qlo"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Bold.ttf" id="3_gmirl"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Light.ttf" id="4_qu57j"]
+[ext_resource type="Script" path="res://features/ui/components/tactical_button.gd" id="5_sps32"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5s141"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.09, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0ewj"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.88, 0.54, 0.14, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bycg4"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.704, 0.432, 0.112, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q7gyv"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.67, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l08u"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.67, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CreditsModal" type="Control" unique_id=956067119]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_ct8jv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1980883982]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.03, 0.05, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1574387330]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1461297751]
+custom_minimum_size = Vector2(540, 380)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5s141")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=158371832]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=384829033]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("2_t4qlo")
+theme_override_font_sizes/font_size = 28
+text = "CRÉDITOS"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2067870446]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("3_gmirl")
+theme_override_font_sizes/font_size = 15
+text = "LA CAPTURA DEL CHUCHUS"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1567714032]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=821066884]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2033340878]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_gmirl")
+theme_override_font_sizes/font_size = 16
+text = "ELISEO"
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=762468827]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_qu57j")
+theme_override_font_sizes/font_size = 15
+text = "Jugador, armas, pickups y Docmasita"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1047924605]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1807982834]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_gmirl")
+theme_override_font_sizes/font_size = 16
+text = "LEONEL"
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1438912728]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_qu57j")
+theme_override_font_sizes/font_size = 15
+text = "Enemigos base, Leojobs y Nivel 1"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=581062318]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=149520557]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_gmirl")
+theme_override_font_sizes/font_size = 16
+text = "EDWIN"
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=699375809]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_qu57j")
+theme_override_font_sizes/font_size = 15
+text = "Jefe ChuChus, Nivel 2, HUD y flujo de pantallas"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1694910022]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1933020976]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_gmirl")
+theme_override_font_sizes/font_size = 16
+text = "JOEL"
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1492681846]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_qu57j")
+theme_override_font_sizes/font_size = 15
+text = "Arte 3D, animaciones, audio y cinemáticas"
+
+[node name="Label3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=731244433]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.73, 0.8, 1)
+theme_override_fonts/font = ExtResource("4_qu57j")
+theme_override_font_sizes/font_size = 13
+text = "Motor: Godot Engine 4.7 (GDScript) · Proyecto Multimedia"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=538168364]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnCerrar" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=279140304]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_colors/font_focus_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_fonts/font = ExtResource("3_gmirl")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_a0ewj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bycg4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q7gyv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3l08u")
+text = "CERRAR"
+script = ExtResource("5_sps32")

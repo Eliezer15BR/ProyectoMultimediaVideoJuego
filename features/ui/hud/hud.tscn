@@ -1,19 +1,658 @@
 [gd_scene format=3 uid="uid://dqqvligfeg4jf"]
 
-[ext_resource type="Script" uid="uid://b0llirann3whu" path="res://features/ui/hud/hud.gd" id="1_m4pq7"]
-[ext_resource type="PackedScene" uid="uid://bsnf8fg7nnrl7" path="res://features/ui/components/docmasita_effect.tscn" id="2_33v1q"]
-[ext_resource type="Script" uid="uid://dgk3qeg7ss5gr" path="res://features/ui/components/docmasita_effect.gd" id="3_3n3ef"]
+[ext_resource type="Script" path="res://features/ui/hud/hud.gd" id="1_m4pq7"]
+[ext_resource type="PackedScene" path="res://features/ui/components/docmasita_effect.tscn" id="2_33v1q"]
+[ext_resource type="Script" path="res://features/ui/components/docmasita_effect.gd" id="3_3n3ef"]
+[ext_resource type="Script" path="res://features/ui/hud/hud_boss_bar.gd" id="4_okon5"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Bold.ttf" id="5_n8yhx"]
+[ext_resource type="Script" path="res://features/ui/hud/hud_vital_bars.gd" id="6_8mxrg"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets/weapons_img/shield.png" id="7_e654f"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets/weapons_img/cross.png" id="8_4rno0"]
+[ext_resource type="Script" path="res://features/ui/components/hud_docmasita_slot.gd" id="9_411du"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets/weapons_img/doctormasita.png" id="10_8fnxw"]
+[ext_resource type="Script" path="res://features/ui/hud/hud_weapon_panel.gd" id="11_bjsan"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets/weapons_img/M4AI.png" id="12_js0lc"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Light.ttf" id="13_8s2h5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gcywu"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.08, 0.11, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.24, 0.24, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tkob"]
+bg_color = Color(0.11, 0.13, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnr74"]
+bg_color = Color(0.98, 0.82, 0.35, 0.92)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_an4xo"]
+bg_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ron3t"]
+bg_color = Color(0.9, 0.22, 0.21, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4klle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.08, 0.11, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.34, 0.42, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3ckl"]
+bg_color = Color(0.11, 0.13, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s26t6"]
+bg_color = Color(0.84, 0.94, 1, 0.92)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uv26u"]
+bg_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_umrn8"]
+bg_color = Color(0.16, 0.71, 0.96, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu0u1"]
+bg_color = Color(0.11, 0.13, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oleup"]
+bg_color = Color(0.98, 0.82, 0.35, 0.92)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15smp"]
+bg_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_81jyx"]
+bg_color = Color(0.9, 0.22, 0.21, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_odhdu"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.08, 0.11, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.34, 0.42, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qd38w"]
+bg_color = Color(0.11, 0.13, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loi1s"]
+bg_color = Color(0.55, 0.35, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hv686"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.08, 0.11, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.34, 0.42, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpfb6"]
+bg_color = Color(0.11, 0.13, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sw0cc"]
+bg_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="GameHud" type="CanvasLayer" unique_id=156950813]
+layer = 10
 script = ExtResource("1_m4pq7")
 
 [node name="Root" type="Control" parent="." unique_id=1133851340]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="DocmasitaEffect" type="Control" parent="Root" unique_id=1272535271 instance=ExtResource("2_33v1q")]
+unique_name_in_owner = true
 anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 script = ExtResource("3_3n3ef")
+
+[node name="Crosshair" type="Control" parent="Root" unique_id=1707962988]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ReticleRoot" type="Control" parent="Root/Crosshair" unique_id=1788741909]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Root/Crosshair/ReticleRoot" unique_id=772011856]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -20.0
+offset_right = 1.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(0.95, 0.98, 1, 0.94)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="Root/Crosshair/ReticleRoot/ColorRect" unique_id=482124669]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+border_color = Color(0, 0, 0, 0.85)
+editor_only = false
+
+[node name="ColorRect2" type="ColorRect" parent="Root/Crosshair/ReticleRoot" unique_id=1905276443]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 10.0
+offset_right = 1.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.95, 0.98, 1, 0.94)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="Root/Crosshair/ReticleRoot/ColorRect2" unique_id=218893556]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+border_color = Color(0, 0, 0, 0.85)
+editor_only = false
+
+[node name="ColorRect3" type="ColorRect" parent="Root/Crosshair/ReticleRoot" unique_id=1784261676]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -1.0
+offset_right = -10.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.95, 0.98, 1, 0.94)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="Root/Crosshair/ReticleRoot/ColorRect3" unique_id=1833693704]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+border_color = Color(0, 0, 0, 0.85)
+editor_only = false
+
+[node name="ColorRect4" type="ColorRect" parent="Root/Crosshair/ReticleRoot" unique_id=397620937]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -1.0
+offset_right = 20.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.95, 0.98, 1, 0.94)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="Root/Crosshair/ReticleRoot/ColorRect4" unique_id=702740823]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+border_color = Color(0, 0, 0, 0.85)
+editor_only = false
+
+[node name="BossBar" type="PanelContainer" parent="Root" unique_id=333425395]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(520, 62)
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 86.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gcywu")
+script = ExtResource("4_okon5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/BossBar" unique_id=349832580]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/BossBar/VBoxContainer" unique_id=735549779]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Root/BossBar/VBoxContainer/HBoxContainer" unique_id=1013455659]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 16
+text = "JEFE"
+
+[node name="Control" type="Control" parent="Root/BossBar/VBoxContainer/HBoxContainer" unique_id=2090694824]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PhaseLabel" type="Label" parent="Root/BossBar/VBoxContainer/HBoxContainer" unique_id=524797242]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 13
+text = "FASE 1"
+
+[node name="Control" type="Control" parent="Root/BossBar/VBoxContainer" unique_id=1016976851]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GhostBar" type="ProgressBar" parent="Root/BossBar/VBoxContainer/Control" unique_id=409504114]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_4tkob")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jnr74")
+value = 100.0
+show_percentage = false
+
+[node name="MainBar" type="ProgressBar" parent="Root/BossBar/VBoxContainer/Control" unique_id=129465901]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_an4xo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ron3t")
+value = 100.0
+show_percentage = false
+
+[node name="VitalBars" type="PanelContainer" parent="Root" unique_id=1701020114]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 96)
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -124.0
+offset_right = 338.0
+offset_bottom = -28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4klle")
+script = ExtResource("6_8mxrg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/VitalBars" unique_id=768532932]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/VitalBars/VBoxContainer" unique_id=1554852539]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="Root/VitalBars/VBoxContainer/HBoxContainer" unique_id=819831366]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_e654f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="Root/VitalBars/VBoxContainer/HBoxContainer" unique_id=208529499]
+custom_minimum_size = Vector2(190, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="ArmorGhost" type="ProgressBar" parent="Root/VitalBars/VBoxContainer/HBoxContainer/Control" unique_id=35725362]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_k3ckl")
+theme_override_styles/fill = SubResource("StyleBoxFlat_s26t6")
+value = 50.0
+show_percentage = false
+
+[node name="ArmorBar" type="ProgressBar" parent="Root/VitalBars/VBoxContainer/HBoxContainer/Control" unique_id=1247878338]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_uv26u")
+theme_override_styles/fill = SubResource("StyleBoxFlat_umrn8")
+value = 50.0
+show_percentage = false
+
+[node name="ArmorValue" type="Label" parent="Root/VitalBars/VBoxContainer/HBoxContainer" unique_id=1997262396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 18
+text = "50"
+horizontal_alignment = 2
+
+[node name="HealthRow" type="HBoxContainer" parent="Root/VitalBars/VBoxContainer" unique_id=562032670]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="Root/VitalBars/VBoxContainer/HealthRow" unique_id=1885054570]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_4rno0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="Root/VitalBars/VBoxContainer/HealthRow" unique_id=981194550]
+custom_minimum_size = Vector2(190, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="HealthGhost" type="ProgressBar" parent="Root/VitalBars/VBoxContainer/HealthRow/Control" unique_id=969426402]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_pu0u1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_oleup")
+value = 100.0
+show_percentage = false
+
+[node name="HealthBar" type="ProgressBar" parent="Root/VitalBars/VBoxContainer/HealthRow/Control" unique_id=2091093914]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_15smp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_81jyx")
+value = 100.0
+show_percentage = false
+
+[node name="HealthValue" type="Label" parent="Root/VitalBars/VBoxContainer/HealthRow" unique_id=409782915]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 18
+text = "100"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root" unique_id=1170340428]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -298.0
+offset_top = -246.0
+offset_right = -28.0
+offset_bottom = -28.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="DocmasitaSlot" type="PanelContainer" parent="Root/VBoxContainer" unique_id=1587011439]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 108)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_odhdu")
+script = ExtResource("9_411du")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/VBoxContainer/DocmasitaSlot" unique_id=1619574858]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/VBoxContainer/DocmasitaSlot/VBoxContainer" unique_id=2093886326]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KeyLabel" type="Label" parent="Root/VBoxContainer/DocmasitaSlot/VBoxContainer/HBoxContainer" unique_id=1652225970]
+unique_name_in_owner = true
+modulate = Color(0.55, 0.55, 0.55, 0.55)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 13
+text = "[F]"
+
+[node name="Control" type="Control" parent="Root/VBoxContainer/DocmasitaSlot/VBoxContainer/HBoxContainer" unique_id=1028616165]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Root/VBoxContainer/DocmasitaSlot/VBoxContainer/HBoxContainer" unique_id=76497901]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.73, 0.8, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 11
+text = "VACÍO"
+
+[node name="Icon" type="TextureRect" parent="Root/VBoxContainer/DocmasitaSlot/VBoxContainer" unique_id=41636416]
+unique_name_in_owner = true
+modulate = Color(0.38, 0.4, 0.44, 0.45)
+custom_minimum_size = Vector2(56, 52)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("10_8fnxw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerBar" type="ProgressBar" parent="Root/VBoxContainer/DocmasitaSlot/VBoxContainer" unique_id=1406987069]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qd38w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_loi1s")
+value = 100.0
+show_percentage = false
+
+[node name="WeaponPanel" type="PanelContainer" parent="Root/VBoxContainer" unique_id=824866276]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 108)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hv686")
+script = ExtResource("11_bjsan")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/VBoxContainer/WeaponPanel" unique_id=640925849]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer" unique_id=786599521]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="WeaponIcon" type="TextureRect" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/HBoxContainer" unique_id=209936217]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 52)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_js0lc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/HBoxContainer" unique_id=848756910]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="WeaponNameLabel" type="Label" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=94659072]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.73, 0.8, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 13
+text = "FUSIL"
+horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2116922905]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="MagLabel" type="Label" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1623722551]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 34
+text = "30"
+
+[node name="ReserveLabel" type="Label" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1907251742]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.68, 0.73, 0.8, 1)
+theme_override_fonts/font = ExtResource("13_8s2h5")
+theme_override_font_sizes/font_size = 18
+text = "/ 90"
+
+[node name="ReloadBox" type="VBoxContainer" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer" unique_id=1660914626]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/ReloadBox" unique_id=323920611]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("5_n8yhx")
+theme_override_font_sizes/font_size = 11
+text = "RECARGANDO..."
+horizontal_alignment = 2
+
+[node name="ReloadBar" type="ProgressBar" parent="Root/VBoxContainer/WeaponPanel/VBoxContainer/ReloadBox" unique_id=1657181332]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jpfb6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sw0cc")
+show_percentage = false

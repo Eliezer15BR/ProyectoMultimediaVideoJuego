@@ -11,7 +11,7 @@ Conecta los sonidos de Joel (`assets/audio/`) con el juego:
 | `core/audio/sound_set.gd` (`SoundSet`) | Recurso de un sonido: `streams` (uno o varios audios), `volume_db`, `pitch_variation` y `bus`. |
 | `core/audio/sfx.gd` (`Sfx`) | Funciones `static` para reproducir: `play_3d`, `play_2d` y `play_loop`. |
 | `data/audio/*.tres` | Un `SoundSet` por sonido (24 archivos). |
-| `default_bus_layout.tres` / `tools/build_audio_buses.gd` | Buses `Master` → `Music`, `SFX`, `UI`. |
+| `default_bus_layout.tres` | Buses `Master` → `Music`, `SFX`, `UI` (se editan en el panel Audio del editor). |
 | `features/player/player_sounds.gd` (`PlayerSounds`) | Pasos, salto, daño y Docmasita del jugador. |
 | `features/levels/level_audio.gd` (`LevelAudio`) | Música, ambiente y pasos de cada nivel, leídos de su `LevelStats`. |
 | `features/enemies/enemy_stats.gd` | `hit_sound`, `death_sound`, `attack_sound` de cada tipo de enemigo. |

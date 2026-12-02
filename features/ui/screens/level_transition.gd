@@ -1,47 +1,47 @@
 class_name LevelTransition
 extends Control
-## Pantalla de carga entre niveles: muestra imagen, objetivo y barra configurable.
+## Pantalla de carga entre niveles. Los nodos están en level_transition.tscn;
+## este script pone la imagen y los textos del nivel que se va a cargar,
+## lo carga en segundo plano y llena la barra. Dura al menos
+## transition_min_seconds (data/ui/screens_flow.tres) aunque cargue antes.
 
-const CARD_ANCHORS: Vector4 = Vector4(0.0, 1.0, 0.56, 1.0)
-const CARD_OFFSETS: Vector4 = Vector4(28.0, -172.0, 0.0, -24.0)
-const BAR_HEIGHT: float = 14.0
 const LEVEL_INFO: Dictionary = {
 	"nivel1":
 	{
-		"image": "res://assets/ui_assets/images/pantalla_carga_1.jpg",
+		"image": preload("res://assets/ui_assets/images/pantalla_carga_1.jpg"),
 		"title": "NIVEL 1 · SELVA DEL CHAPARE",
 		"subtitle": "Sobrevive al descenso, derrota a Leojobs y avanza al campamento.",
 		"tip": "CONSEJO: Corre con Shift, cambia de arma con Q y recoge suministros con E.",
 	},
 	"nivel2":
 	{
-		"image": "res://assets/ui_assets/images/pantalla_carga_2.jpg",
+		"image": preload("res://assets/ui_assets/images/pantalla_carga_2.jpg"),
 		"title": "NIVEL 2 · CAMPAMENTO DE CHUCHUS",
 		"subtitle": "Enfrenta al General ChuChus en sus tres fases para capturarlo.",
 		"tip": "CONSEJO: Esquiva los objetos lanzados y controla los refuerzos en fase 2 y 3.",
 	},
 }
 
-var _config: ScreenFlowConfig
+var _config: ScreenFlowConfig = ScreenUiHelper.load_config()
 var _target_scene_path: String = ""
 var _elapsed: float = 0.0
 var _is_switching: bool = false
-var _progress_bar: ProgressBar
-var _status_label: Label
+
+@onready var _progress_bar: ProgressBar = %ProgressBar
+@onready var _status_label: Label = %StatusLabel
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_config = ScreenUiHelper.load_config()
 	var level_id: String = Game.current_level_id
-	_target_scene_path = Game.get_level_scene_path(level_id)
 	var info: Dictionary = LEVEL_INFO.get(level_id, LEVEL_INFO["nivel1"]) as Dictionary
-	ScreenUiHelper.add_screen_background(
-		self, info["image"] as String, ScreenUiHelper.BG_FALLBACK_DARK
-	)
-	_build_loading_card(info)
+	%BgImage.texture = info["image"]
+	%TitleLabel.text = info["title"]
+	%SubtitleLabel.text = info["subtitle"]
+	%TipLabel.text = info["tip"]
+	_progress_bar.value = 0.0
+	_target_scene_path = Game.get_level_scene_path(level_id)
 	if not _target_scene_path.is_empty():
 		ResourceLoader.load_threaded_request(_target_scene_path)
 	ScreenUiHelper.fade_in(self, _config.screen_fade_seconds)
@@ -83,42 +83,3 @@ func _finish_loading(use_packed: bool) -> void:
 			get_tree().change_scene_to_packed(packed)
 			return
 	get_tree().change_scene_to_file(_target_scene_path)
-
-
-func _build_loading_card(info: Dictionary) -> void:
-	var panel: PanelContainer = ScreenUiHelper.make_card_panel(
-		ScreenUiHelper.BG_CARD_DARK, UiThemeHelper.AMBER_TOP
-	)
-	UiThemeHelper.set_box_rect(panel, CARD_ANCHORS, CARD_OFFSETS)
-	add_child(panel)
-	var col: VBoxContainer = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	panel.add_child(col)
-	col.add_child(
-		UiThemeHelper.make_label(
-			info["title"] as String, 22, UiThemeHelper.AMBER_TOP, UiThemeHelper.FONT_BLACK_OPS
-		)
-	)
-	var sub: Label = UiThemeHelper.make_label(
-		info["subtitle"] as String, 14, UiThemeHelper.CREAM_TEXT
-	)
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(sub)
-	var tip: Label = UiThemeHelper.make_label(
-		info["tip"] as String, 12, UiThemeHelper.MUTED_TEXT, UiThemeHelper.FONT_CHAKRA_LIGHT
-	)
-	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(tip)
-	_build_progress_block(col)
-
-
-func _build_progress_block(parent: VBoxContainer) -> void:
-	_status_label = UiThemeHelper.make_label(
-		"CARGANDO OPERACIÓN... 0%", 13, UiThemeHelper.AMBER_TOP
-	)
-	parent.add_child(_status_label)
-	var bar_holder: Control = Control.new()
-	bar_holder.custom_minimum_size = Vector2(0.0, BAR_HEIGHT)
-	parent.add_child(bar_holder)
-	_progress_bar = UiThemeHelper.make_bar(UiThemeHelper.BG_TRACK, UiThemeHelper.AMBER_TOP, 0.0)
-	bar_holder.add_child(_progress_bar)

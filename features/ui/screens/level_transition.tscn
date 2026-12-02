@@ -1,10 +1,122 @@
 [gd_scene format=3 uid="uid://cc8eghxkw4wea"]
 
-[ext_resource type="Script" uid="uid://d1joy4jtk03i4" path="res://features/ui/screens/level_transition.gd" id="1_5ja1k"]
+[ext_resource type="Script" path="res://features/ui/screens/level_transition.gd" id="1_5ja1k"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets/images/pantalla_carga_1.jpg" id="2_ai8sv"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Black_Ops_One/BlackOpsOne-Regular.ttf" id="3_rj6al"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Bold.ttf" id="4_q8q22"]
+[ext_resource type="FontFile" path="res://assets/ui_assets/fonts/Chakra_Petch/ChakraPetch-Light.ttf" id="5_lsd3y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2ofc"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05, 0.07, 0.1, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sa1k7"]
+bg_color = Color(0.11, 0.13, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w20u4"]
+bg_color = Color(1, 0.718, 0.302, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="LevelTransition" type="Control" unique_id=1082706180]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_5ja1k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=29973149]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.07, 0.1, 1)
+
+[node name="BgImage" type="TextureRect" parent="." unique_id=1981550284]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_ai8sv")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=182763928]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 0.56
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -172.0
+offset_bottom = -24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2ofc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=749714228]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=2068576577]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("3_rj6al")
+theme_override_font_sizes/font_size = 22
+text = "NIVEL 1 · SELVA DEL CHAPARE"
+
+[node name="SubtitleLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1861753291]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.933, 0.839, 1)
+theme_override_fonts/font = ExtResource("4_q8q22")
+theme_override_font_sizes/font_size = 14
+text = "Sobrevive al descenso, derrota a Leojobs y avanza al campamento."
+autowrap_mode = 3
+
+[node name="TipLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1339090381]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.73, 0.8, 1)
+theme_override_fonts/font = ExtResource("5_lsd3y")
+theme_override_font_sizes/font_size = 12
+text = "CONSEJO: Corre con Shift, cambia de arma con Q y recoge suministros con E."
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1543718323]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.718, 0.302, 1)
+theme_override_fonts/font = ExtResource("4_q8q22")
+theme_override_font_sizes/font_size = 13
+text = "CARGANDO OPERACIÓN... 30%"
+
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1670087998]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="PanelContainer/VBoxContainer/Control" unique_id=1369739413]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_sa1k7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_w20u4")
+value = 30.15
+show_percentage = false

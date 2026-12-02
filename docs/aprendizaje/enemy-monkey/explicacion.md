@@ -1,12 +1,12 @@
 # Mono (enemy-monkey): explicación
 
 ## Qué hace la feature
-El **mono** es el enemigo más rápido del juego: persigue al jugador a 5,5 m/s (frente a 4,5 del hombre con palo) y lo corta con un cuchillo haciendo 12 de daño cada 0,8 s a 1,4 m de alcance. Es más pequeño (1,0 m de altura). Tiene 60 de vida como los demás enemigos comunes. Su modelo real ya existe en `assets/models/monkey.glb` (hecho por Joel). Toda su lógica (patrulla, persecución, ataque, muerte) la hereda de `EnemyBase`; `monkey.gd` solo añade la opción de ocultar el placeholder cuando hay modelo real (`use_model = true` desde el Inspector).
+El **mono** es el enemigo más rápido del juego: persigue al jugador a 5,5 m/s (frente a 4,5 del hombre con palo) y lo corta con un cuchillo haciendo 12 de daño cada 0,8 s a 1,4 m de alcance. Es más pequeño (1,0 m de altura). Tiene 60 de vida como los demás enemigos comunes. Su modelo real ya existe en `assets/models/monkey.glb` (hecho por Joel). Toda su lógica (patrulla, persecución, ataque, muerte) la hereda de `EnemyBase`; `monkey.gd` no agrega nada más.
 
 ## Mapa de archivos
 | Archivo | Responsabilidad |
 |---|---|
-| `features/enemies/monkey/monkey.gd` | Extiende `EnemyBase`; oculta el placeholder si `use_model = true`. |
+| `features/enemies/monkey/monkey.gd` | Extiende `EnemyBase` sin agregar nada: toda la lógica está en la base. |
 | `features/enemies/monkey/monkey.tscn` | Escena: cápsula naranja de 1,0 m (placeholder), `HealthComponent`, `CollisionShape3D`. Cuando Joel entregue el modelo, se reemplaza el `Visual`. |
 | `data/enemies/monkey.tres` | Balance: 60 vida, 12 daño, 0,8 s cooldown, 1,4 m alcance, 3,0 / 5,5 m/s. |
 | `assets/models/monkey.glb` | Modelo 3D real (Joel). Ya disponible en el repositorio. |
@@ -20,7 +20,7 @@ Idéntico al hombre con palo pero con estos valores distintos:
 - **Alcance:** 1,4 m (un poco menor que el palo).
 - **Altura:** 1,0 m — el `CollisionShape3D` y el `Visual` son más pequeños.
 
-Para conectar el modelo de Joel: en `monkey.tscn`, reemplaza el nodo `Visual` por una instancia de `assets/models/monkey.glb` y activa `use_model = true` en el Inspector.
+El modelo de Joel (`assets/models/monkey.glb`) ya está puesto como nodo `Visual` en `monkey.tscn`.
 
 ## Dónde viven los valores
 En `data/enemies/monkey.tres`:
@@ -30,7 +30,7 @@ En `data/enemies/monkey.tres`:
 ## Cómo cambiar X
 1. **Que corra más rápido:** `data/enemies/monkey.tres` → `chase_speed`.
 2. **Que haga más daño:** `data/enemies/monkey.tres` → `attack_damage`.
-3. **Conectar el modelo real de Joel:** en `monkey.tscn`, reemplazar `Visual` por instancia de `monkey.glb` y poner `use_model = true`.
+3. **Cambiar el modelo del mono:** en `monkey.tscn`, reemplazar el nodo `Visual` por una instancia de otro `.glb` (con el pivote en los pies).
 4. **Cambiar el tamaño del placeholder:** en `monkey.tscn`, `CollisionShape3D` → `CapsuleShape3D` → `height = 1.0`, `radius = 0.3`.
 
 ## Qué pasa si se borra o rompe cada pieza

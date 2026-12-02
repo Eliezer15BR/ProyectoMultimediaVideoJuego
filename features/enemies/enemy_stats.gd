@@ -38,16 +38,6 @@ extends Resource
 ## Velocidad del proyectil en m/s (0 si es cuerpo a cuerpo).
 @export var projectile_speed: float = 0.0
 
-@export_group("Segunda fase (solo jefes)")
-## Si es true, al llegar a 0 de vida pasa a una segunda fase con la vida llena.
-@export var has_phase2: bool = false
-## Segundos que se queda quieto e invulnerable antes de empezar la fase 2.
-@export var phase2_charge_time: float = 0.0
-## Monos que suelta en cada oleada de la fase 2.
-@export var phase2_monkey_count: int = 0
-## Segundos entre oleadas de monos en la fase 2.
-@export var phase2_monkey_interval: float = 15.0
-
 @export_group("Sonidos")
 ## Al recibir daño (sin morir).
 @export var hit_sound: SoundSet

@@ -1,28 +1,19 @@
 class_name DocmasitaEffect
 extends Control
-## Efecto especial de la Docmasita: animación 3D estilo Tótem y vignette de inmunidad.
+## Efecto de pantalla al activar la Docmasita: la estatua 3D entra girando
+## (Stage), un destello azul y un borde (vignette) que parpadea más rápido
+## cuando quedan WARNING_TIME segundos de inmunidad.
+## Los nodos están en docmasita_effect.tscn; este script solo los anima.
 
-signal effect_started(duration: float)
-signal effect_finished
-
-const SHADER_PATH: String = "res://features/ui/shaders/docmasita_vignette.gdshader"
 const DEFAULT_DURATION: float = 10.0
 const WARNING_TIME: float = 2.5
 
-var _vignette: ColorRect
-var _vignette_mat: ShaderMaterial
-var _flash_rect: ColorRect
-var _stage: DocmasitaStage
 var _vignette_tween: Tween
 
-
-func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_build_vignette()
-	_build_flash_overlay()
-	_stage = DocmasitaStage.new()
-	add_child(_stage)
+@onready var _vignette: ColorRect = %Vignette
+@onready var _vignette_mat: ShaderMaterial = _vignette.material as ShaderMaterial
+@onready var _flash_rect: ColorRect = %FlashRect
+@onready var _stage: DocmasitaStage = %Stage
 
 
 ## Activa la animación 3D de entrada/giro y el borde de inmunidad por `duration` segundos.
@@ -31,7 +22,6 @@ func trigger_docmasita(duration: float = DEFAULT_DURATION) -> void:
 	stop_effect()
 	_stage.play_totem(_flash_rect)
 	_play_vignette_cycle(safe_duration)
-	effect_started.emit(safe_duration)
 
 
 ## Detiene de inmediato cualquier animación o efecto activo de la Docmasita.
@@ -42,26 +32,6 @@ func stop_effect() -> void:
 	_vignette.visible = false
 	_vignette_mat.set_shader_parameter("intensity", 0.0)
 	_flash_rect.color.a = 0.0
-
-
-func _build_vignette() -> void:
-	_vignette = ColorRect.new()
-	_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_vignette.visible = false
-	_vignette_mat = ShaderMaterial.new()
-	_vignette_mat.shader = load(SHADER_PATH) as Shader
-	_vignette_mat.set_shader_parameter("intensity", 0.0)
-	_vignette.material = _vignette_mat
-	add_child(_vignette)
-
-
-func _build_flash_overlay() -> void:
-	_flash_rect = ColorRect.new()
-	_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_flash_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_flash_rect.color = Color(0.55, 0.78, 1.0, 0.0)
-	add_child(_flash_rect)
 
 
 func _play_vignette_cycle(duration: float) -> void:
@@ -88,4 +58,3 @@ func _enable_warning_blink() -> void:
 
 func _finish_vignette() -> void:
 	_vignette.visible = false
-	effect_finished.emit()

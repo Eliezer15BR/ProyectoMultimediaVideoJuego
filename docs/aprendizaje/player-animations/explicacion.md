@@ -10,7 +10,7 @@ La cápsula azul ahora es el **modelo de Eliseo** (`assets/models/eliseo.glb`), 
 | `features/player/player_animator.gd` | `Animator` (un `AnimationPlayer`): elige la animación. |
 | `assets/animations/libraries/eliseo.tres` | `AnimationLibrary` con las 10 animaciones. |
 | `features/weapons/rifle.gd`, `melee.gd` | Señales `fired` y `swung`. |
-| `tools/build_animation_library.gd`, `tools/retarget.gd` | Herramienta del editor que crea animaciones a partir de los `.fbx` de Mixamo. No se usa al jugar. |
+| (borrada) `tools/build_animation_library.gd`, `tools/retarget.gd` | Herramienta del editor que creó las librerías `.tres` a partir de los `.fbx` de Mixamo. Se borró porque el juego no la usa; está en el tag de git `herramientas-respaldo`. |
 
 ## Las ideas clave
 1. **`AnimationPlayer` + `AnimationLibrary`.** La librería es un archivo con muchas animaciones con nombre. El `AnimationPlayer` la carga (`libraries/`) y con `play("walk")` pone una. Sus pistas apuntan a `Armature/Skeleton3D:mixamorig_Hips`, etc., contando desde su `root_node` (`..` = `Visual`).
@@ -24,7 +24,7 @@ La cápsula azul ahora es el **modelo de Eliseo** (`assets/models/eliseo.glb`), 
 9. **Agacharse (eliminado).** El juego ya no tiene agacharse: se quitaron la acción `crouch`, su lógica y su animación.
 
 10. **El salto se pone una vez.** `Rifle_Jump` dura 0,6 s y encoge las rodillas al principio y al final. Si se llamara `play("jump")` en cada frame, con un salto más largo se repetiría y parecería que se agacha una y otra vez. Por eso `_update_jump()` lo pone una sola vez y, al llegar a `JUMP_HOLD_TIME` (0,27 s, el punto más alto), hace `pause()` hasta aterrizar. Usa `assigned_animation`, porque `current_animation` queda vacío cuando está en pausa.
-11. **Por qué se cruzaban las manos.** El modelo de Eliseo tiene los brazos en otra pose de reposo que el esqueleto de Mixamo. Si se copia "cuánto giró cada hueso desde su reposo", esa diferencia se queda siempre (unos 50° en antebrazos y manos). `tools/retarget.gd` ahora hornea frame a frame haciendo que **cada hueso apunte hacia donde apunta el de Mixamo**. Las librerías de Leojobs, ChuChus y el mono se rehicieron igual.
+11. **Por qué se cruzaban las manos.** El modelo de Eliseo tiene los brazos en otra pose de reposo que el esqueleto de Mixamo. Si se copia "cuánto giró cada hueso desde su reposo", esa diferencia se queda siempre (unos 50° en antebrazos y manos). `tools/retarget.gd` (hoy borrada, en el tag `herramientas-respaldo`) horneaba frame a frame haciendo que **cada hueso apunte hacia donde apunta el de Mixamo**. Las librerías de Leojobs, ChuChus y el mono se rehicieron igual.
 
 
 ## Cómo probar
