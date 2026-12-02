@@ -2,9 +2,83 @@
 
 [ext_resource type="Script" path="res://features/pickups/pickup.gd" id="1_luk2s"]
 [ext_resource type="Resource" path="res://data/pickups/medkit.tres" id="2_6qnkw"]
+[ext_resource type="PackedScene" path="res://assets/inventario_assets/pickups/first_aid_kit.glb" id="3_ve1lj"]
+[ext_resource type="PackedScene" path="res://assets/inventario_assets/pickups/tactical_armor_vest.glb" id="4_d8bxu"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ve1lj"]
 radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwxxw"]
+albedo_color = Color(0.22, 0.3, 0.16, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xbbof"]
+material = SubResource("StandardMaterial3D_lwxxw")
+size = Vector3(0.42, 0.24, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7w8a"]
+albedo_color = Color(0.95, 0.78, 0.22, 1)
+metallic = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_lkkep"]
+material = SubResource("StandardMaterial3D_p7w8a")
+size = Vector3(0.43, 0.05, 0.29)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ycjm6"]
+material = SubResource("StandardMaterial3D_p7w8a")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8e75k"]
+material = SubResource("StandardMaterial3D_p7w8a")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tfycw"]
+material = SubResource("StandardMaterial3D_p7w8a")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icfpt"]
+transparency = 1
+albedo_color = Color(0.2, 1, 0.35, 0.38)
+emission_enabled = true
+emission = Color(0.2, 1, 0.35, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uv8wo"]
+material = SubResource("StandardMaterial3D_icfpt")
+top_radius = 0.44
+bottom_radius = 0.44
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0igjb"]
+transparency = 1
+albedo_color = Color(0.95, 0.8, 0.2, 0.38)
+emission_enabled = true
+emission = Color(0.95, 0.8, 0.2, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1dhmn"]
+material = SubResource("StandardMaterial3D_0igjb")
+top_radius = 0.44
+bottom_radius = 0.44
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ib333"]
+transparency = 1
+albedo_color = Color(0.25, 0.55, 1, 0.38)
+emission_enabled = true
+emission = Color(0.25, 0.55, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pd3c0"]
+material = SubResource("StandardMaterial3D_ib333")
+top_radius = 0.44
+bottom_radius = 0.44
+height = 0.02
 
 [node name="Pickup" type="Area3D" unique_id=211365558]
 collision_layer = 16
@@ -19,6 +93,37 @@ shape = SubResource("SphereShape3D_ve1lj")
 [node name="Visual" type="Node3D" parent="." unique_id=1078433564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 
+[node name="Health" type="Node3D" parent="Visual" unique_id=556928923]
+
+[node name="Sketchfab_Scene" type="Node3D" parent="Visual/Health" unique_id=2020570433 instance=ExtResource("3_ve1lj")]
+transform = Transform3D(0.1297758, 0, 0, 0, 0.1297758, 0, 0, 0, 0.1297758, 0, -0.024985865, 0.105087176)
+
+[node name="Ammo" type="Node3D" parent="Visual" unique_id=1373835634]
+
+[node name="Crate" type="MeshInstance3D" parent="Visual/Ammo" unique_id=952234970]
+mesh = SubResource("BoxMesh_xbbof")
+
+[node name="Stripe" type="MeshInstance3D" parent="Visual/Ammo" unique_id=1440526332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_lkkep")
+
+[node name="Shell1" type="MeshInstance3D" parent="Visual/Ammo" unique_id=880420796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.18, 0)
+mesh = SubResource("CylinderMesh_ycjm6")
+
+[node name="Shell2" type="MeshInstance3D" parent="Visual/Ammo" unique_id=1916389748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("CylinderMesh_8e75k")
+
+[node name="Shell3" type="MeshInstance3D" parent="Visual/Ammo" unique_id=1490449492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.18, 0)
+mesh = SubResource("CylinderMesh_tfycw")
+
+[node name="Armor" type="Node3D" parent="Visual" unique_id=1118691791]
+
+[node name="Sketchfab_Scene" type="Node3D" parent="Visual/Armor" unique_id=1185923827 instance=ExtResource("4_d8bxu")]
+transform = Transform3D(0.9946306, 0, 0, 0, 0.9946306, 0, 0, 0, 0.9946306, -0.00040168283, -1.3311802, 0.029087812)
+
 [node name="GlowLight" type="OmniLight3D" parent="." unique_id=1078433565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 light_energy = 1.6
@@ -31,3 +136,17 @@ billboard = 1
 text = "E: recoger"
 font_size = 40
 outline_size = 8
+
+[node name="Halos" type="Node3D" parent="." unique_id=411692075]
+
+[node name="Health" type="MeshInstance3D" parent="Halos" unique_id=1308463499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("CylinderMesh_uv8wo")
+
+[node name="Ammo" type="MeshInstance3D" parent="Halos" unique_id=1099874940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("CylinderMesh_1dhmn")
+
+[node name="Armor" type="MeshInstance3D" parent="Halos" unique_id=795624121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("CylinderMesh_pd3c0")

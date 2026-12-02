@@ -1,8 +1,8 @@
 extends Node3D
 ## Bandada ligera de aves planeando en círculos sobre la selva del Nivel 1.
-## No depende de assets externos: genera siluetas simples con alas animadas.
+## Cada ave es un hijo de este nodo (ambient_bird.tscn, con LeftWing y
+## RightWing). Este script solo las mueve: vuelo en círculo y aleteo.
 
-const BIRD_COUNT: int = 6
 ## Puntos sobre los que dan vueltas las aves (se reparten entre ellos).
 const CENTER_POINTS: Array[Vector3] = [
 	Vector3(-12, 22, -65),
@@ -10,8 +10,6 @@ const CENTER_POINTS: Array[Vector3] = [
 	Vector3(-8, 24, -225),
 	Vector3(10, 26, -300),
 ]
-const BIRD_COLOR: Color = Color(0.14, 0.14, 0.16)
-const WING_SIZE: Vector3 = Vector3(0.55, 0.04, 0.2)
 ## Radio del círculo: base + paso según el ave (en metros).
 const ORBIT_RADIUS: float = 14.0
 const ORBIT_RADIUS_STEP: float = 5.0
@@ -43,16 +41,12 @@ class AmbientBird:
 
 
 func _ready() -> void:
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = BIRD_COLOR
-	for i: int in BIRD_COUNT:
+	var children: Array[Node] = get_children()
+	for i: int in children.size():
 		var bird: AmbientBird = AmbientBird.new()
-		bird.node = Node3D.new()
-		bird.left_wing = _make_wing(material, -1.0)
-		bird.right_wing = _make_wing(material, 1.0)
-		bird.node.add_child(bird.left_wing)
-		bird.node.add_child(bird.right_wing)
-		add_child(bird.node)
+		bird.node = children[i]
+		bird.left_wing = bird.node.get_node("LeftWing")
+		bird.right_wing = bird.node.get_node("RightWing")
 		bird.center = CENTER_POINTS[i % CENTER_POINTS.size()]
 		bird.radius = ORBIT_RADIUS + float(i % 3) * ORBIT_RADIUS_STEP
 		bird.speed = ORBIT_SPEED + float(i % 2) * ORBIT_SPEED_STEP
@@ -71,14 +65,3 @@ func _process(delta: float) -> void:
 		var flap: float = sin(_time * FLAP_SPEED + bird.phase) * FLAP_ANGLE
 		bird.left_wing.rotation.z = flap
 		bird.right_wing.rotation.z = -flap
-
-
-## Un ala es una caja plana a un lado del cuerpo (side = -1 izquierda, 1 derecha).
-func _make_wing(material: StandardMaterial3D, side: float) -> MeshInstance3D:
-	var box: BoxMesh = BoxMesh.new()
-	box.size = WING_SIZE
-	box.material = material
-	var wing: MeshInstance3D = MeshInstance3D.new()
-	wing.mesh = box
-	wing.position = Vector3(side * WING_SIZE.x * 0.5, 0.0, 0.0)
-	return wing

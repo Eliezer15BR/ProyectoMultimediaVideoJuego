@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hf3ko"]
+albedo_color = Color(0.14, 0.14, 0.16, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w5rgg"]
+material = SubResource("StandardMaterial3D_hf3ko")
+size = Vector3(0.55, 0.04, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gati7"]
+material = SubResource("StandardMaterial3D_hf3ko")
+size = Vector3(0.55, 0.04, 0.2)
+
+[node name="AmbientBird" type="Node3D" unique_id=952746530]
+
+[node name="LeftWing" type="MeshInstance3D" parent="." unique_id=1691542410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.275, 0, 0)
+mesh = SubResource("BoxMesh_w5rgg")
+
+[node name="RightWing" type="MeshInstance3D" parent="." unique_id=806602779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 0, 0)
+mesh = SubResource("BoxMesh_gati7")

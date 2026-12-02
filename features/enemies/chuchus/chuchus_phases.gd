@@ -100,7 +100,7 @@ func process_roar(delta: float) -> void:
 ## Al morir: quita el aura y detiene las oleadas.
 func clear_visuals() -> void:
 	_waves.stop()
-	ChuchusPhaseVisuals.set_phase_aura(_boss, 0)
+	_show_aura(0)
 
 
 func _on_health_changed(current: int, maximum: int) -> void:
@@ -121,7 +121,7 @@ func _enter_phase2() -> void:
 	phase = 2
 	_waves.stop()
 	_health.invulnerable = true
-	ChuchusPhaseVisuals.set_phase_aura(_boss, 2)
+	_show_aura(2)
 	Events.boss_phase_changed.emit(BOSS_NAME, 2)
 	_spawn_reinforcements.call_deferred()
 	_retreat_target = ChuchusReinforcements.find_reserve_position(
@@ -143,7 +143,7 @@ func _enter_phase3() -> void:
 	_health.max_health = _stats.max_health
 	_health.reset()
 	_health.invulnerable = false
-	ChuchusPhaseVisuals.set_phase_aura(_boss, 3)
+	_show_aura(3)
 	Events.boss_phase_changed.emit(BOSS_NAME, 3)
 	Events.boss_health_changed.emit(BOSS_NAME, _health.max_health, _health.max_health)
 	_roar_elapsed = 0.0
@@ -153,3 +153,9 @@ func _enter_phase3() -> void:
 		_roar_duration = _anim.get_animation("phase_change").length / ROAR_ANIM_SPEED
 	_waves.start_phase3()
 	phase_transition.emit(3)
+
+
+## Escudo en Fase 2 y aura roja en Fase 3 (nodos de chuchus.tscn); 0 apaga ambos.
+func _show_aura(aura_phase: int) -> void:
+	_boss.get_node("ShieldAura").visible = aura_phase == 2
+	_boss.get_node("RageAura").visible = aura_phase == 3
