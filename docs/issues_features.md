@@ -41,9 +41,9 @@ Cada bloque es un Issue con la plantilla de feature. Orden y prioridades en `doc
 **Dueño:** Eliseo  
 **Rama:** `eliseo/movement`
  
-**Qué hace:** Jugador (`CharacterBody3D`, grupo `player`) con caminar, correr, saltar y cámara en tercera persona con el mouse. Agacharse al final.
+**Qué hace:** Jugador (`CharacterBody3D`, grupo `player`) con caminar, correr, saltar y cámara en tercera persona con el mouse. (Agacharse se quitó después.)
  
-**Cómo se prueba:** En una escena de prueba con suelo, el jugador camina a 3 m/s, corre a 6 m/s con Shift, salta con Espacio y la cámara gira con el mouse. Agachado va a 1,5 m/s.
+**Cómo se prueba:** En una escena de prueba con suelo, el jugador camina a 3 m/s, corre a 6 m/s con Shift, salta con Espacio y la cámara gira con el mouse.
  
 **Archivos que toca:** `features/player/player.tscn`, `player.gd`, escena de prueba
  
@@ -79,7 +79,7 @@ Cada bloque es un Issue con la plantilla de feature. Orden y prioridades en `doc
  
 **Cómo se prueba:** Abrir `nivel2.tscn`: se ve la arena de 70x70 m con las 12 coberturas, el inicio del jugador, los botiquines y los puntos de refuerzo, todo con las posiciones del JSON.
  
-**Archivos que toca:** `features/levels/level_builder.gd`, `nivel2.tscn`
+**Archivos que toca:** `nivel2.tscn` (el constructor `level_builder.gd` se borró después; el nivel quedó guardado en la escena)
  
 **Valores de balance:** `data/levels/niveles.json` (ya existe).
  
@@ -262,7 +262,7 @@ Cada bloque es un Issue con la plantilla de feature. Orden y prioridades en `doc
 **Dueño:** Edwin  
 **Rama:** `edwin/chuchus-phase2-3`
  
-**Qué hace:** Fase 2 a 500 de vida: aparecen 4 guardias y 4 monos y ChuChus es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño. Emite `boss_phase_changed`.
+**Qué hace:** Fase 2 al vaciar su barra: aparecen hasta 5 refuerzos (guardias y monos) y ChuChus es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño. Emite `boss_phase_changed`.
  
 **Cómo se prueba:** En el Nivel 2, al bajar a 500 aparecen los refuerzos en los puntos `N2_R01..R08`; ChuChus no recibe daño hasta eliminarlos; después sube la velocidad y el daño.
  
