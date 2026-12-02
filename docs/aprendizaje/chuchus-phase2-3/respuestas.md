@@ -37,7 +37,7 @@ En `features/enemies/chuchus/chuchus.gd` (líneas 120–122), durante la Fase 2 
 
 ## Práctica 2
 1. Abrir `features/enemies/chuchus/chuchus.tscn` en el editor. Seleccionar el nodo `ShieldAura`, abrir su `Mesh` → `Material` y poner `Albedo` y `Emission` en amarillo dorado (por ejemplo `Color(1.0, 0.85, 0.15, 0.30)`). Hacer lo mismo con `RageAura` en morado (`Color(0.65, 0.15, 0.95, 0.25)`). Guardar la escena.
-2. Ejecutar `chuchus_test.tscn` (`F6`): vaciar su barra con `K` × 5 (200 cada vez; escudo amarillo dorado) y eliminar los refuerzos (hasta 5) con `L` (aura morada).
+2. Ejecutar `chuchus_test.tscn` (`F6`): vaciar su barra con `K` × 5 (200 cada vez; escudo amarillo dorado) y eliminar los refuerzos (hasta 4) con `L` (aura morada).
 
 ## Práctica 3
 1. En `features/enemies/chuchus/chuchus_phases.gd`, función `_enter_phase3()` (líneas 132–142), después de `_health.invulnerable = false` agregar:
@@ -45,5 +45,5 @@ En `features/enemies/chuchus/chuchus.gd` (líneas 120–122), durante la Fase 2 
    _health.heal(100)
    print("[Prueba] ChuChus entra en Fase 3 con vida: %d" % _health.health)
    ```
-2. Ejecutar `chuchus_test.tscn` (`F6`), llegar a Fase 2 con `K` × 5 y eliminar los refuerzos (hasta 5) con `L`. Comprobar que la barra del HUD sube a `500 / 1000` y aparece el mensaje en Output.
+2. Ejecutar `chuchus_test.tscn` (`F6`), llegar a Fase 2 con `K` × 5 y eliminar los refuerzos (hasta 4) con `L`. Comprobar que la barra del HUD sube a `500 / 1000` y aparece el mensaje en Output.
 3. Al terminar el examen, descartar los cambios en la rama temporal (`docs/flujo/examen.md`).
