@@ -262,7 +262,7 @@ Cada bloque es un Issue con la plantilla de feature. Orden y prioridades en `doc
 **Dueño:** Edwin  
 **Rama:** `edwin/chuchus-phase2-3`
  
-**Qué hace:** Fase 2 al vaciar su barra: aparecen hasta 5 refuerzos (guardias y monos) y ChuChus es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño. Emite `boss_phase_changed`.
+**Qué hace:** Fase 2 al vaciar su barra: aparecen hasta 4 refuerzos (guardias y monos) y ChuChus es invulnerable mientras queden vivos. Fase 3: +20% de velocidad y daño. Emite `boss_phase_changed`.
  
 **Cómo se prueba:** En el Nivel 2, al bajar a 500 aparecen los refuerzos en los puntos `N2_R01..R08`; ChuChus no recibe daño hasta eliminarlos; después sube la velocidad y el daño.
  

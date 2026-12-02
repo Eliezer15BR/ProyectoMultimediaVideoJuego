@@ -8,7 +8,7 @@ extends RefCounted
 ## Grupo donde están los enemigos generados que siguen vivos.
 const GROUP: String = "spawned"
 ## Máximo de enemigos generados vivos a la vez (docs/decisiones.md).
-const MAX_ALIVE: int = 5
+const MAX_ALIVE: int = 4
 
 
 ## true si todavía cabe un enemigo generado más.

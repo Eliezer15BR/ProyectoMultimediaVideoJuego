@@ -1,6 +1,6 @@
 class_name SettingsModal
 extends Control
-## Ventana de configuraciones: volumen, sensibilidad del mouse y pantalla completa.
+## Ventana de configuraciones: volumen y sensibilidad del mouse.
 ## Los nodos están en settings_modal.tscn; este script lee y guarda los valores
 ## con SettingsStore. La usan el menú principal y el menú de pausa.
 
@@ -13,7 +13,6 @@ var _store: SettingsStore = SettingsStore.new()
 @onready var _volume_val: Label = %VolumeVal
 @onready var _sens_slider: HSlider = %SensSlider
 @onready var _sens_val: Label = %SensVal
-@onready var _fullscreen_check: CheckButton = %FullscreenCheck
 
 
 func _ready() -> void:
@@ -44,7 +43,6 @@ func get_settings() -> Dictionary:
 func _on_save_pressed() -> void:
 	_store.data["master_volume"] = _volume_slider.value
 	_store.data["mouse_sensitivity"] = _sens_slider.value
-	_store.data["fullscreen"] = _fullscreen_check.button_pressed
 	_store.apply_system()
 	_store.save_to_disk()
 	settings_applied.emit(get_settings())
@@ -55,7 +53,6 @@ func _on_save_pressed() -> void:
 func _sync_controls() -> void:
 	_volume_slider.value = float(_store.data["master_volume"])
 	_sens_slider.value = float(_store.data["mouse_sensitivity"])
-	_fullscreen_check.button_pressed = bool(_store.data["fullscreen"])
 	_update_value_labels()
 
 
