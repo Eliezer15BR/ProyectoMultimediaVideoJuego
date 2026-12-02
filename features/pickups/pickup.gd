@@ -4,11 +4,18 @@ extends Area3D
 ## al jugador (capa 2). Usa modelos 3D reales para botiquín y chaleco, más un
 ## brillo suave del color correspondiente para distinguirlos en el mapa.
 
-## Color del brillo según el tipo (el modelo lo arma PickupModel).
+## Color de la luz según el tipo. Los modelos y aros de cada tipo están
+## en pickup.tscn (Visual/<Tipo> y Halos/<Tipo>): aquí solo se elige cuál se ve.
 const COLORS: Dictionary = {
 	PickupStats.Kind.HEALTH: Color(0.2, 1.0, 0.35),
 	PickupStats.Kind.AMMO: Color(0.95, 0.8, 0.2),
 	PickupStats.Kind.ARMOR: Color(0.25, 0.55, 1.0),
+}
+## Nombre del nodo de cada tipo dentro de Visual y de Halos.
+const NODE_NAMES: Dictionary = {
+	PickupStats.Kind.HEALTH: "Health",
+	PickupStats.Kind.AMMO: "Ammo",
+	PickupStats.Kind.ARMOR: "Armor",
 }
 const COLLECT_SOUND: SoundSet = preload("res://data/audio/pickup.tres")
 ## Vueltas por segundo y subida/bajada suave del modelo.
@@ -55,12 +62,14 @@ func try_collect() -> void:
 		queue_free()
 
 
-## Pone el color del brillo, el aro del suelo y el modelo del tipo.
+## Pone el color de la luz y muestra solo el modelo y el aro de este tipo.
 func _setup_visual() -> void:
-	var color: Color = COLORS.get(stats.kind, Color.WHITE)
-	_glow.light_color = color
-	add_child(PickupModel.build_halo(color))
-	PickupModel.build(_visual, stats.kind, color)
+	_glow.light_color = COLORS.get(stats.kind, Color.WHITE)
+	var shown: String = NODE_NAMES.get(stats.kind, "")
+	for model: Node3D in _visual.get_children():
+		model.visible = model.name == shown
+	for halo: Node3D in $Halos.get_children():
+		halo.visible = halo.name == shown
 
 
 func _on_body_entered(body: Node3D) -> void:

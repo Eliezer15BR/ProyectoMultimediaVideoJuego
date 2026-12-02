@@ -10,6 +10,11 @@ const ALL_KINDS: Array[Kind] = [Kind.MOLOTOV, Kind.CRATE, Kind.CAN]
 const MAX_LIFETIME: float = 5.0
 const SPIN_SPEED: float = 6.0
 const BLAST_DURATION: float = 0.35
+## Tamaño inicial de la explosión (fracción del radio) y su transparencia.
+const BLAST_START_SCALE: float = 0.15
+const BLAST_ALPHA: float = 0.45
+## Nombre del modelo de cada tipo dentro de Visual (en thrown_object.tscn).
+const KIND_NODES: Dictionary = {Kind.MOLOTOV: "Molotov", Kind.CRATE: "Crate", Kind.CAN: "Can"}
 const EXPLOSION_SOUND: SoundSet = preload("res://data/audio/molotov_explosion.tres")
 
 var kind: Kind = Kind.CAN
@@ -21,7 +26,8 @@ var _gravity: float = 9.8
 var _lifetime: float = 0.0
 var _impacted: bool = false
 
-@onready var _visual: MeshInstance3D = $Visual
+@onready var _visual: Node3D = $Visual
+@onready var _blast: MeshInstance3D = $Blast
 
 
 ## Instancia un objeto al azar (molotov, caja o lata) y lo lanza hacia target_pos.
@@ -53,7 +59,8 @@ func launch(target_pos: Vector3, object_kind: Kind, stats: ChuchusStats) -> void
 	kind = object_kind
 	_gravity = stats.throw_gravity
 	_configure_damage(stats)
-	ThrownVisuals.apply_mesh(_visual, int(kind))
+	for model: Node3D in _visual.get_children():
+		model.visible = model.name == KIND_NODES[kind]
 	_velocity = _compute_arc_velocity(global_position, target_pos, stats)
 
 
@@ -115,8 +122,7 @@ func _explode_area() -> void:
 		var diff: Vector3 = player.global_position - global_position
 		if Vector2(diff.x, diff.z).length() <= area_radius and absf(diff.y) <= area_radius:
 			_apply_damage(player)
-	var tween: Tween = ThrownVisuals.play_blast(self, area_radius, BLAST_DURATION)
-	await tween.finished
+	await _play_blast().finished
 	queue_free()
 
 
@@ -124,3 +130,15 @@ func _apply_damage(body: Node3D) -> void:
 	var target_health: Node = body.get_node_or_null("HealthComponent")
 	if target_health != null:
 		target_health.take_damage(damage)
+
+
+## Muestra la esfera Blast creciendo hasta el radio de la molotov y desvaneciéndose.
+func _play_blast() -> Tween:
+	var material: StandardMaterial3D = _blast.material_override
+	material.albedo_color.a = BLAST_ALPHA
+	_blast.scale = Vector3.ONE * area_radius * BLAST_START_SCALE
+	_blast.visible = true
+	var tween: Tween = create_tween().set_parallel(true)
+	tween.tween_property(_blast, "scale", Vector3.ONE * area_radius, BLAST_DURATION)
+	tween.tween_property(material, "albedo_color:a", 0.0, BLAST_DURATION)
+	return tween

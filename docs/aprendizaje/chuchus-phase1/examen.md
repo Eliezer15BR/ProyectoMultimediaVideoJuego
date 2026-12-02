@@ -20,6 +20,6 @@
 
 **Práctica 1 (Balance sin código).** Sin tocar ningún `.gd`, haz que ChuChus lance objetos cada `1,5 s`, que tenga `400` de vida y que la lata haga `25` de daño. Pruébalo en `features/enemies/chuchus/test/chuchus_test.tscn` (comprueba con la tecla `K` que ahora muere en 2 golpes y que lanza más seguido).
 
-**Práctica 2 (Cambio visual y de lógica).** En `thrown_visuals.gd`, haz que la **caja** (`KIND_CRATE`) sea de color **verde brillante** (con emisión activada) y en `thrown_object.gd` imprime en consola al impactar `"[Prueba] Impacto de tipo: <kind> con daño <damage>"`. Pruébalo jugando en `chuchus_test.tscn` y comprueba el color verde de la caja y el mensaje en Output.
+**Práctica 2 (Cambio visual y de lógica).** En `thrown_object.tscn` (nodo `Visual/Crate`, desde el editor), haz que la **caja** sea de color **verde brillante** (con emisión activada) y en `thrown_object.gd` imprime en consola al impactar `"[Prueba] Impacto de tipo: <kind> con daño <damage>"`. Pruébalo jugando en `chuchus_test.tscn` y comprueba el color verde de la caja y el mensaje en Output.
 
 **Práctica 3 (Comportamiento en código).** Haz que ChuChus lance **únicamente molotovs** (nunca cajas ni latas) tocando una sola línea de `thrown_object.gd`, y comprueba en `chuchus_test.tscn` que todos sus lanzamientos explotan en área.

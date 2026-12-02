@@ -12,7 +12,7 @@ Implementa al jefe final **General ChuChus** en su **Fase 1** (`1000` de vida), 
 | `features/enemies/chuchus/chuchus_thrower.gd` | Componente hijo `ChuchusThrower`: gestiona cooldown, animación `throw`, suelta del proyectil y señal `throw_finished`. |
 | `features/enemies/chuchus/chuchus.tscn` | Escena `CharacterBody3D` (capa `enemies`, máscara `world + player`) con `CollisionShape3D` (2,4 m), `Visual` (`chuchus.glb` + `AnimationPlayer`), `HealthComponent`, `ChuchusThrower` y `ThrowOrigin`. |
 | `features/enemies/chuchus/thrown_object.gd` | Proyectil `Area3D`: física parabólica, colisión, daño directo y daño en área de la molotov. |
-| `features/enemies/chuchus/thrown_visuals.gd` | Placeholders visuales de molotov, caja, lata y explosión expansiva (fácil de reemplazar por modelos `.glb`). |
+| `features/enemies/chuchus/thrown_object.tscn` | Modelos placeholder `Visual/Molotov`, `Visual/Crate`, `Visual/Can` y la esfera `Blast` de la explosión (se reemplazan en el editor por modelos `.glb`). |
 | `features/enemies/chuchus/thrown_object.tscn` | Escena del objeto lanzado (capa `enemy_projectiles`, máscara `world + player`) con `CollisionShape3D` y `Visual`. |
 | `features/enemies/chuchus/test/chuchus_test.gd` (+ `.tscn`) | Escena de prueba jugable con jugador real, HUD real, coberturas y tecla `K` de depuración (200 de daño). |
 
@@ -32,10 +32,10 @@ Implementa al jefe final **General ChuChus** en su **Fase 1** (`1000` de vida), 
 1. En `CHASE`, si `_thrower.can_throw(distance)` es `true` (`distance <= 20 m` y cooldown agotado), `chuchus.gd` cambia a `State.THROW`, detiene al jefe y llama `_thrower.start()`.
 2. `ChuchusThrower.start()` reinicia `_cooldown` a `3,0 s` y reproduce `"throw"` a `3.0x` (`THROW_ANIM_SPEED`), calculando `_duration` real (`4,87 / 3,0 ≈ 1,62 s`).
 3. En `_process_throw()`, ChuChus permanece **quieto** y llama `_thrower.process_throw(player, delta)`. Al llegar al 50% de la animación (`THROW_RELEASE_RATIO = 0.5`), llama `ThrownObject.spawn_random(...)`, que instancia `thrown_object.tscn` en `ThrowOrigin`, elige al azar `MOLOTOV`, `CRATE` o `CAN` y llama `launch()`.
-4. `launch()` configura el daño (`35`, `20` o `10`), el radio de área (`3,5 m` solo para molotov, `0` para caja/lata), aplica la forma/color con `ThrownVisuals.apply_mesh()` y calcula la velocidad parabólica exacta en `_compute_arc_velocity()` usando `throw_speed`, `min_flight_time`, `max_flight_time` y `throw_gravity`.
+4. `launch()` configura el daño (`35`, `20` o `10`), el radio de área (`3,5 m` solo para molotov, `0` para caja/lata), deja visible solo el modelo de su tipo dentro de `Visual` y calcula la velocidad parabólica exacta en `_compute_arc_velocity()` usando `throw_speed`, `min_flight_time`, `max_flight_time` y `throw_gravity`.
 5. En `_physics_process()` de `thrown_object.gd`, la gravedad curva el vuelo hasta que `body_entered` detecta `world` o `player`:
    - Si es **caja** o **lata** (`area_radius == 0`), aplica daño directo al cuerpo impactado y se borra con `queue_free()`.
-   - Si es **molotov** (`area_radius > 0`), llama `_explode_area()`: desactiva colisión, comprueba si el jugador está dentro de `area_radius` (`3,5 m`), le aplica `35` de daño una sola vez, muestra la esfera expansiva con `ThrownVisuals.play_blast()` y al terminar el `Tween` llama `queue_free()`.
+   - Si es **molotov** (`area_radius > 0`), llama `_explode_area()`: desactiva colisión, comprueba si el jugador está dentro de `area_radius` (`3,5 m`), le aplica `35` de daño una sola vez, muestra la esfera expansiva con `_play_blast()` (escala y desvanece el nodo `Blast`) y al terminar el `Tween` llama `queue_free()`.
 6. Cuando termina la animación de lanzamiento, `ChuchusThrower` emite `throw_finished` (señal hacia arriba) y `chuchus.gd` vuelve a `State.CHASE` en `_on_throw_finished()`.
 
 ### 4. Recibir daño y muerte
@@ -56,7 +56,7 @@ Implementa al jefe final **General ChuChus** en su **Fase 1** (`1000` de vida), 
 2. **Cambiar frecuencia, alcance o tiempos de vuelo de los lanzamientos:** `data/bosses/chuchus.tres` → `throw_cooldown`, `throw_range`, `throw_speed`, `min_flight_time`, `max_flight_time`, `throw_gravity`.
 3. **Cambiar el daño o el radio de explosión de la molotov:** `data/bosses/chuchus.tres` → `molotov_damage`, `molotov_radius`.
 4. **Cambiar el daño de la caja o la lata:** `data/bosses/chuchus.tres` → `crate_damage`, `can_damage`.
-5. **Cambiar el color o forma placeholder de molotov, caja, lata o explosión:** `features/enemies/chuchus/thrown_visuals.gd` → `apply_mesh()` y `play_blast()`.
+5. **Cambiar el color o forma placeholder de molotov, caja, lata o explosión:** `features/enemies/chuchus/thrown_object.tscn` → nodos `Visual/Molotov`, `Visual/Crate`, `Visual/Can` y `Blast`, en el editor.
 6. **Ajustar la velocidad de la animación de lanzamiento o cuándo suelta el objeto:** `features/enemies/chuchus/chuchus_thrower.gd` → `THROW_ANIM_SPEED` y `THROW_RELEASE_RATIO`.
 7. **Cambiar desde qué punto del cuerpo sale el objeto:** `features/enemies/chuchus/chuchus.tscn` → posición del nodo `ThrowOrigin`.
 

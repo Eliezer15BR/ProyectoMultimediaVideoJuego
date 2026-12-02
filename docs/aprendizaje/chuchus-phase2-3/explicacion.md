@@ -8,7 +8,7 @@ Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fase
 |---|---|
 | `features/enemies/chuchus/chuchus_phases.gd` | Componente hijo `ChuchusPhases`: controla la fase (`1`, `2`, `3`), anuncios al HUD, invulnerabilidad, retirada y espera lanzando en Fase 2 (`process_retreat`, `process_phase2_hold`), conteo de refuerzos con `Events.enemy_died`, rugido de Fase 3 y multiplicadores. |
 | `features/enemies/chuchus/chuchus_reinforcements.gd` | Auxiliar puro: busca la reserva `"cajas_planta"` más cercana e instancia hasta 5 refuerzos (guardia y mono alternados, respetando `SpawnLimit`) en `N2_R01..N2_R08` duplicando sus stats en memoria para el radar de la arena. |
-| `features/enemies/chuchus/chuchus_phase_visuals.gd` | Auxiliar visual puro: crea y limpia el escudo celeste de Fase 2 y el aura rojiza de Fase 3 sobre ChuChus. |
+| `features/enemies/chuchus/chuchus.tscn` (nodos `ShieldAura` y `RageAura`) | Escudo celeste de Fase 2 y aura rojiza de Fase 3, ocultos al empezar. `chuchus_phases.gd` los muestra con `_show_aura()`. |
 | `features/enemies/chuchus/chuchus_motion.gd` | Utilidades simples de desplazamiento plano, rotación y reproducción de animaciones protegidas para `chuchus.gd`. |
 | `features/enemies/chuchus/chuchus.gd` | FSM principal (`150` líneas) con `RETREAT`, `PHASE2_HOLD` y `PHASE_ROAR` delegados a `ChuchusPhases`; aplica los multiplicadores de velocidad y daño melee según la fase. |
 | `features/enemies/chuchus/chuchus_thrower.gd` | `can_throw()` acepta `range_multiplier` para duplicar el alcance solo en Fase 2 (`40 m`) y mantener `20 m` en Fases 1 y 3. |
@@ -24,7 +24,7 @@ Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fase
 3. Cada vez que ChuChus recibe daño, `_on_health_changed()` emite `Events.boss_health_changed`. Si `phase == 1` y `current <= stats.phase2_health_threshold` (`0`), llama `_enter_phase2()`.
 4. `_enter_phase2()` hace 5 cosas:
    - Pone `phase = 2` y `_health.invulnerable = true` (los disparos y golpes del jugador ya no le quitan vida).
-   - Muestra el escudo celeste con `ChuchusPhaseVisuals.set_phase_aura(_boss, 2)`.
+   - Muestra el escudo celeste con `_show_aura(2)` (hace visible el nodo `ShieldAura`).
    - Emite `Events.boss_phase_changed("General ChuChus", 2)` (el HUD cambia a `FASE 2`).
    - Programa `_spawn_reinforcements.call_deferred()` (al final del frame para evitar errores de física al añadir 8 cuerpos durante una señal de daño).
    - Guarda en `_retreat_target` el marcador `"cajas_planta"` más cercano con `ChuchusReinforcements.find_reserve_position()` y emite `phase_transition(2)`.
@@ -55,14 +55,14 @@ Completa la pelea contra el jefe final **General ChuChus** añadiendo las **Fase
   - `reinforcement_lose_target_margin = 10.0` (margen extra antes de perder al jugador)
   - `phase3_speed_multiplier = 1.2` (`5,4 m/s`)
   - `phase3_damage_multiplier = 1.2` (`36` melee)
-- **Constantes técnicas:** `ROAR_ANIM_SPEED = 2.5`, `RETREAT_ARRIVE_DIST = 2.0` y `REINFORCEMENT_GROUP` en `chuchus_phases.gd`; dimensiones/colores de las auras en `chuchus_phase_visuals.gd`.
+- **Constantes técnicas:** `ROAR_ANIM_SPEED = 2.5`, `RETREAT_ARRIVE_DIST = 2.0` y `REINFORCEMENT_GROUP` en `chuchus_phases.gd`; dimensiones/colores de las auras en los nodos `ShieldAura` y `RageAura` de `chuchus.tscn`.
 
 ## Cómo cambiar X
 1. **Cambiar a qué vida entra la Fase 2:** `data/bosses/chuchus.tres` → `phase2_health_threshold`.
 2. **Cambiar el alcance de lanzamiento con escudo en Fase 2:** `data/bosses/chuchus.tres` → `phase2_throw_range_multiplier`.
 3. **Cambiar el radar de los monos o de los guardias refuerzo:** `data/bosses/chuchus.tres` → `reinforcement_detection_range` y `guard_radar_range`.
 4. **Cambiar el bono de velocidad o daño cuerpo a cuerpo de Fase 3:** `data/bosses/chuchus.tres` → `phase3_speed_multiplier` y `phase3_damage_multiplier`.
-5. **Cambiar el color o tamaño del escudo de Fase 2 o aura de Fase 3:** `features/enemies/chuchus/chuchus_phase_visuals.gd` → `set_phase_aura()`.
+5. **Cambiar el color o tamaño del escudo de Fase 2 o aura de Fase 3:** `features/enemies/chuchus/chuchus.tscn` → nodos `ShieldAura` y `RageAura`, en el editor.
 6. **Cambiar la duración/velocidad del rugido de Fase 3:** `features/enemies/chuchus/chuchus_phases.gd` → `ROAR_ANIM_SPEED`.
 7. **Cambiar dónde aparecen los refuerzos o dónde están las reservas:** marcadores `N2_R01..N2_R08` (`metadata/tipo` `"guardia"` / `"mono"`) y `N2_PLANTA_1/2` (`metadata/tipo` `"cajas_planta"`) en la escena del nivel o de prueba.
 

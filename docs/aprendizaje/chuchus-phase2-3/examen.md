@@ -20,6 +20,6 @@
 
 **Práctica 1 (Balance sin código).** Sin tocar ningún `.gd`, haz que ChuChus entre a Fase 2 a los `800` de vida, que su velocidad en Fase 3 sea el doble (`2.0`) y que los guardias solo detecten a `25 m`. Pruébalo en `features/enemies/chuchus/test/chuchus_test.tscn` (comprueba que con un solo pulso de `K` ya activa Fase 2, y al pulsar `L` 8 veces entra a Fase 3 corriendo el doble de rápido).
 
-**Práctica 2 (Cambio visual de fase).** En `chuchus_phase_visuals.gd`, haz que el escudo de la **Fase 2** sea de color **amarillo dorado** y el aura de la **Fase 3** sea **morada**. Pruébalo jugando en `chuchus_test.tscn` verificando ambos colores al pasar por Fase 2 y Fase 3.
+**Práctica 2 (Cambio visual de fase).** En `chuchus.tscn` (nodos `ShieldAura` y `RageAura`, desde el editor), haz que el escudo de la **Fase 2** sea de color **amarillo dorado** y el aura de la **Fase 3** sea **morada**. Pruébalo jugando en `chuchus_test.tscn` verificando ambos colores al pasar por Fase 2 y Fase 3.
 
 **Práctica 3 (Comportamiento en código).** Haz que al entrar a **Fase 3**, ChuChus recupere `100` de vida (`_health.heal(100)`) y muestre en consola `"[Prueba] ChuChus entra en Fase 3 con vida: <vida>"`. Comprueba en `chuchus_test.tscn` que al caer el 8.º refuerzo la barra del HUD sube `+100` y sale el mensaje en Output.

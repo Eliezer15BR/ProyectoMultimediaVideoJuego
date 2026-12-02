@@ -1,11 +1,47 @@
-[gd_scene format=3 uid="uid://dfyb0rf7sl3rp"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://bobviyn7ddg5y" path="res://features/enemies/chuchus/thrown_object.gd" id="1_8l3yw"]
+[ext_resource type="Script" path="res://features/enemies/chuchus/thrown_object.gd" id="1_8l3yw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8l3yw"]
 radius = 0.25
 
-[sub_resource type="SphereMesh" id="SphereMesh_c7etr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8l3yw"]
+albedo_color = Color(1, 0.3, 0.05, 1)
+emission_enabled = true
+emission = Color(1, 0.3, 0.05, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c7etr"]
+material = SubResource("StandardMaterial3D_8l3yw")
+top_radius = 0.08
+bottom_radius = 0.14
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffxr8"]
+albedo_color = Color(0.55, 0.35, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fklbr"]
+material = SubResource("StandardMaterial3D_ffxr8")
+size = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7y7cn"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_em0o6"]
+material = SubResource("StandardMaterial3D_7y7cn")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3suy"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(1, 0.35, 0.05, 0.45)
+emission_enabled = true
+emission = Color(1, 0.35, 0.05, 0.45)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g317l"]
+radius = 1.0
+height = 2.0
 
 [node name="ThrownObject" type="Area3D" unique_id=826170726]
 collision_layer = 8
@@ -16,4 +52,18 @@ script = ExtResource("1_8l3yw")
 shape = SubResource("SphereShape3D_8l3yw")
 
 [node name="Visual" type="MeshInstance3D" parent="." unique_id=1222251898]
-mesh = SubResource("SphereMesh_c7etr")
+
+[node name="Molotov" type="MeshInstance3D" parent="Visual" unique_id=71402563]
+mesh = SubResource("CylinderMesh_c7etr")
+
+[node name="Crate" type="MeshInstance3D" parent="Visual" unique_id=46864089]
+mesh = SubResource("BoxMesh_fklbr")
+
+[node name="Can" type="MeshInstance3D" parent="Visual" unique_id=1904131236]
+mesh = SubResource("CylinderMesh_em0o6")
+
+[node name="Blast" type="MeshInstance3D" parent="." unique_id=1795218584]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_o3suy")
+mesh = SubResource("SphereMesh_g317l")
