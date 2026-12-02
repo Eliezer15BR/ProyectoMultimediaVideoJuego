@@ -36,13 +36,7 @@ En `features/enemies/chuchus/chuchus.gd` (líneas 120–122), durante la Fase 2 
 4. Al terminar el examen, descartar los cambios siguiendo `docs/flujo/examen.md`.
 
 ## Práctica 2
-1. En `features/enemies/chuchus/chuchus_phase_visuals.gd`, función `set_phase_aura()` (líneas 16–19), cambiar los colores:
-   ```gdscript
-   if phase == 2:
-       boss.add_child(_make_aura(1.15, 2.9, Color(1.0, 0.85, 0.15, 0.30)))
-   elif phase == 3:
-       boss.add_child(_make_aura(1.05, 2.7, Color(0.65, 0.15, 0.95, 0.25)))
-   ```
+1. Abrir `features/enemies/chuchus/chuchus.tscn` en el editor. Seleccionar el nodo `ShieldAura`, abrir su `Mesh` → `Material` y poner `Albedo` y `Emission` en amarillo dorado (por ejemplo `Color(1.0, 0.85, 0.15, 0.30)`). Hacer lo mismo con `RageAura` en morado (`Color(0.65, 0.15, 0.95, 0.25)`). Guardar la escena.
 2. Ejecutar `chuchus_test.tscn` (`F6`): vaciar su barra con `K` × 5 (200 cada vez; escudo amarillo dorado) y eliminar los refuerzos (hasta 5) con `L` (aura morada).
 
 ## Práctica 3

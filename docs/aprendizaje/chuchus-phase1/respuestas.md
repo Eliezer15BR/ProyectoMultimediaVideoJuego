@@ -25,7 +25,7 @@ La capa 1 (`world`) deja de ser detectada:
 
 ## 6. Exclusión de `State.THROW` en `"hit"` y bandera `_impacted`
 - En `chuchus.gd` (línea 157), excluir `State.THROW` evita que dispararle a ChuChus mientras lanza corte la animación `"throw"` con `"hit"` y haga salir el objeto en medio de la animación de impacto.
-- En `thrown_object.gd` (líneas 85–93), la molotov no se borra de inmediato al impactar porque permanece `0,35 s` mostrando la esfera de explosión (`ThrownVisuals.play_blast()`). Sin `_impacted = true`, podrían dispararse varias colisiones antes de que se aplique `set_deferred("monitoring", false)`, ejecutando `_explode_area()` más de una vez y haciendo daño duplicado (`70` en vez de `35`).
+- En `thrown_object.gd` (líneas 85–93), la molotov no se borra de inmediato al impactar porque permanece `0,35 s` mostrando la esfera de explosión (`_play_blast()`, que muestra el nodo `Blast`). Sin `_impacted = true`, podrían dispararse varias colisiones antes de que se aplique `set_deferred("monitoring", false)`, ejecutando `_explode_area()` más de una vez y haciendo daño duplicado (`70` en vez de `35`).
 
 ## Práctica 1
 1. Abrir `data/bosses/chuchus.tres` en el Inspector de Godot (o en texto).
@@ -39,10 +39,7 @@ La capa 1 (`world`) deja de ser detectada:
 4. Al terminar el examen, descartar los cambios en la rama temporal (`docs/flujo/examen.md`).
 
 ## Práctica 2
-1. En `features/enemies/chuchus/thrown_visuals.gd`, función `apply_mesh()` (línea 23), cambiar el material de `KIND_CRATE`:
-   ```gdscript
-   crate.material = make_material(Color(0.1, 1.0, 0.2), true)
-   ```
+1. Abrir `features/enemies/chuchus/thrown_object.tscn` en el editor, seleccionar `Visual/Crate`, abrir su `Mesh` → `Material`, poner `Albedo` en `Color(0.1, 1.0, 0.2)`, activar `Emission` con el mismo color y guardar.
 2. En `features/enemies/chuchus/thrown_object.gd`, función `_on_body_entered(body: Node3D)` (después de `_impacted = true`, línea 88), agregar:
    ```gdscript
    print("[Prueba] Impacto de tipo: %d con daño %d" % [kind, damage])
