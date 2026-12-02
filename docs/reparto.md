@@ -7,10 +7,10 @@
 |---|---|---|---|
 | Eliseo | Protagonista | Jugador, armas, objetos, HealthComponent | `core/health_component.gd`, `features/player`, `features/weapons`, `features/pickups`, `data/player`, `data/weapons`, `data/pickups` |
 | Leonel | Leojobs | Enemigos comunes, Leojobs, Nivel 1 | `features/enemies/{club,armed,monkey,leojobs}`, `data/enemies`, `features/levels/nivel1*` |
-| Edwin | ChuChus | Jefe final, Nivel 2, constructor de niveles, interfaz | `features/enemies/chuchus`, `data/bosses`, `features/levels/{level_builder,nivel2*}`, `features/ui`, `core/game.gd` |
+| Edwin | ChuChus | Jefe final, Nivel 2, constructor de niveles, interfaz | `features/enemies/chuchus`, `data/bosses`, `features/levels/nivel2*`, `features/ui`, `core/game.gd` |
 | Joel | Docmasita | Assets (no programa) | `assets/` |
 
-**Carpetas compartidas, división por archivo:** en `features/levels/` y `data/levels/` el dueño es por archivo, no por carpeta. Edwin: `level_builder.gd`, `nivel2*` y la estructura de `niveles.json`. Leonel: `nivel1*` y las entradas `N1_*` de `niveles.json`. Detalle en `docs/contratos.md` sección 8.
+**Carpetas compartidas, división por archivo:** en `features/levels/` y `data/levels/` el dueño es por archivo, no por carpeta. Edwin: `nivel2*` y la estructura de `niveles.json`. Leonel: `nivel1*` y las entradas `N1_*` de `niveles.json`. Detalle en `docs/contratos.md` sección 8.
 
 ## Features, orden y prioridad
 Prioridad: **M** = imprescindible (sin esto no hay juego), **S** = importante, **C** = si sobra tiempo.
@@ -19,7 +19,7 @@ Prioridad: **M** = imprescindible (sin esto no hay juego), **S** = importante, *
 |---|---|---|---|---|---|
 | 1 | Eliseo (antes Edwin) | `health-component` (`core/health_component.gd`) | M | nada | 1 |
 | 2 | Eliseo | `input-map` | M | nada | 1 |
-| 3 | Eliseo | `movement` (caminar, correr, saltar, cámara; agacharse al final) | M | 2 | 1 a 2 |
+| 3 | Eliseo | `movement` (caminar, correr, saltar, cámara; agacharse se quitó después) | M | 2 | 1 a 2 |
 | 4 | Leonel | `enemy-club` (base de enemigo + hombre con palo) | M | 1 | 1 a 2 |
 | 5 | Edwin | `level-builder` (constructor de niveles y Nivel 2 arena) | M | nada | 2 |
 | 6 | Eliseo | `rifle` (disparo, munición, recarga) | M | 1, 3 | 2 |
@@ -38,7 +38,7 @@ Prioridad: **M** = imprescindible (sin esto no hay juego), **S** = importante, *
 
 **Día 4:** integración, balance, errores y defensa simulada. No se empiezan features nuevas después del mediodía.
 
-**Si el tiempo aprieta**, se recorta en este orden: mando, agacharse, mono, Docmasita, pulido de pantallas, fase 3 de ChuChus.
+**Si el tiempo aprieta**, se recorta en este orden: mando, agacharse (ya quitado), mono, Docmasita, pulido de pantallas, fase 3 de ChuChus.
 
 ## Joel (assets)
 Sin depender de código. En orden:

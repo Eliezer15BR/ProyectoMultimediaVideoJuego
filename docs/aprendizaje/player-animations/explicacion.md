@@ -1,7 +1,7 @@
 # Animaciones del jugador: explicación
 
 ## Qué hace
-La cápsula azul ahora es el **modelo de Eliseo** (`assets/models/eliseo.glb`), y se anima según lo que hace el jugador: `idle`, `walk`, `run`, `jump`, `crouch`, `shoot`, `melee`, `reload`, `hit` y `die`.
+La cápsula azul ahora es el **modelo de Eliseo** (`assets/models/eliseo.glb`), y se anima según lo que hace el jugador: `idle`, `walk`, `run`, `jump`, `shoot`, `melee`, `reload`, `hit` y `die`.
 
 ## Archivos
 | Archivo | Para qué |
