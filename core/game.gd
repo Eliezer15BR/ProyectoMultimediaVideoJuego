@@ -11,6 +11,9 @@ const LEVEL_SCENES: Dictionary = {
 }
 
 var current_level_id: String = "nivel1"
+## True si el jugador tiene la Docmasita guardada (sin usar). Vive aquí para
+## que no se pierda al cambiar de escena (del Nivel 1 al Nivel 2).
+var has_docmasita: bool = false
 var _flow_overlay: FlowOverlay
 
 
@@ -27,6 +30,7 @@ func _process(_delta: float) -> void:
 
 ## Inicia una partida nueva desde el Nivel 1 pasando por su pantalla de carga.
 func start_game() -> void:
+	has_docmasita = false
 	change_level("nivel1")
 
 
@@ -55,6 +59,7 @@ func restart_level() -> void:
 
 ## Vuelve al Nivel 1 con pantalla de carga (opción "reiniciar juego").
 func restart_game() -> void:
+	has_docmasita = false
 	change_level("nivel1")
 
 

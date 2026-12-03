@@ -18,6 +18,10 @@ func _ready() -> void:
 	_timer.timeout.connect(_on_timer_timeout)
 	add_child(_timer)
 	Events.docmasita_collected.connect(_on_collected)
+	# Si venía guardada del nivel anterior, se vuelve a avisar (también al HUD).
+	# Se difiere para que el HUD ya esté listo cuando llegue la señal.
+	if Game.has_docmasita:
+		Events.docmasita_collected.emit.call_deferred()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -28,6 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Gasta la Docmasita: inmunidad y aviso al HUD.
 func _activate() -> void:
 	_available = false
+	Game.has_docmasita = false
 	health.invulnerable = true
 	_timer.start(duration)
 	Events.docmasita_activated.emit(duration)
@@ -35,6 +40,7 @@ func _activate() -> void:
 
 func _on_collected() -> void:
 	_available = true
+	Game.has_docmasita = true
 
 
 func _on_timer_timeout() -> void:
