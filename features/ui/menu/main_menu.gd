@@ -12,6 +12,8 @@ const MUSIC: SoundSet = preload("res://data/audio/music_menu.tres")
 ## Si es true y el menú es la escena principal, Jugar inicia el flujo con Game.
 @export var auto_start_game: bool = true
 
+var _is_starting: bool = false
+
 @onready var _settings_modal: SettingsModal = %SettingsModal
 @onready var _help_modal: HelpModal = %HelpModal
 @onready var _credits_modal: CreditsModal = %CreditsModal
@@ -33,6 +35,10 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
+	if _is_starting:
+		return
 	play_requested.emit()
-	if auto_start_game and get_tree().current_scene == self:
-		Game.start_game()
+	if not auto_start_game or get_tree().current_scene != self:
+		return
+	_is_starting = true
+	Game.start_game()

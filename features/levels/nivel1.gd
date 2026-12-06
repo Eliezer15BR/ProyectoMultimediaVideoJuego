@@ -36,6 +36,7 @@ const SPAWN_HEIGHT: float = 0.1
 
 var _leojobs_defeated: bool = false
 var _leojobs_spawned: bool = false
+var _completed: bool = false
 var _monkey_wave_timer: Timer = null
 
 
@@ -100,11 +101,18 @@ func _on_leojobs_trigger_entered(body: Node3D) -> void:
 		_spawn_at(LEOJOBS_SCENE, $N1_BOSS_LEOJOBS)
 
 
-## Cuando el jugador cruza N1_T_FIN, pasa al Nivel 2 solo si Leojobs cayó.
+## Cuando el jugador cruza N1_T_FIN, pasa a la cinemática 2 solo si Leojobs cayó.
 func _on_fin_trigger_entered(body: Node3D) -> void:
-	if body.is_in_group("player") and _leojobs_defeated:
-		Events.level_completed.emit("nivel1")
-		Game.change_level("nivel2")
+	if _completed or not body.is_in_group("player") or not _leojobs_defeated:
+		return
+	_completed = true
+	if _monkey_wave_timer != null:
+		_monkey_wave_timer.stop()
+	var health: HealthComponent = body.get_node_or_null("HealthComponent") as HealthComponent
+	if health != null:
+		health.invulnerable = true
+	Events.level_completed.emit("nivel1")
+	Game.change_level_with_cutscene("nivel2", "nivel2_intro", "level1_pre_cutscene_delay")
 
 
 ## Escucha enemy_died para saber cuándo cae Leojobs.

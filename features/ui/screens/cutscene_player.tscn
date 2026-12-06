@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dkvesb7slnh0x"]
+
+[ext_resource type="Script" uid="uid://c1e67amprdew" path="res://features/ui/screens/cutscene_player.gd" id="1_va324"]
+
+[node name="CutscenePlayer" type="Control" unique_id=263264133]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_va324")
