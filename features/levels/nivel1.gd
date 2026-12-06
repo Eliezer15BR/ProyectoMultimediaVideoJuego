@@ -112,7 +112,7 @@ func _on_fin_trigger_entered(body: Node3D) -> void:
 	if health != null:
 		health.invulnerable = true
 	Events.level_completed.emit("nivel1")
-	Game.change_level_with_cutscene("nivel2", "nivel2_intro", "level1_pre_cutscene_delay")
+	Game.cutscenes.change_level_with_cutscene("nivel2", "nivel2_intro", "level1_pre_cutscene_delay")
 
 
 ## Escucha enemy_died para saber cuándo cae Leojobs.

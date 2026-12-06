@@ -23,7 +23,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_config = ScreenUiHelper.load_config()
 	_build_ui()
-	Game.on_screen_ready.call_deferred()
+	Game.cutscenes.on_screen_ready.call_deferred()
 	_start_video()
 
 
@@ -79,15 +79,15 @@ func _build_ui() -> void:
 
 
 func _start_video() -> void:
-	var path: String = Game.get_current_cutscene_path()
+	var path: String = Game.cutscenes.get_video_path()
 	if path.is_empty() or not ResourceLoader.exists(path):
 		push_warning("CutscenePlayer: no se encontró el video '%s'." % path)
-		Game.finish_cutscene.call_deferred()
+		Game.cutscenes.finish.call_deferred()
 		return
 	var stream: VideoStream = load(path) as VideoStream
 	if stream == null:
 		push_warning("CutscenePlayer: no se pudo cargar '%s'." % path)
-		Game.finish_cutscene.call_deferred()
+		Game.cutscenes.finish.call_deferred()
 		return
 	_video.stream = stream
 	_video.play()
@@ -121,4 +121,4 @@ func _finish_cutscene() -> void:
 	tw.tween_property(_skip_button, "modulate:a", 0.0, _config.cutscene_fade_out_seconds)
 	tw.chain().tween_callback(_video.stop)
 	tw.chain().tween_interval(END_HOLD_SECONDS)
-	tw.chain().tween_callback(Game.finish_cutscene)
+	tw.chain().tween_callback(Game.cutscenes.finish)
