@@ -68,14 +68,30 @@ func _build_ui() -> void:
 	_video.finished.connect(_finish_cutscene)
 	_aspect.add_child(_video)
 
-	_skip_button = UiThemeHelper.make_tactical_button("OMITIR [ESPACIO]", false)
-	_skip_button.custom_minimum_size = SKIP_BTN_SIZE
-	_skip_button.add_theme_font_size_override("font_size", 14)
+	_skip_button = _make_skip_button()
 	UiThemeHelper.set_box_rect(_skip_button, Vector4(1.0, 1.0, 1.0, 1.0), SKIP_BTN_OFFSETS)
 	_skip_button.visible = false
 	_skip_button.modulate.a = 0.0
 	_skip_button.pressed.connect(_finish_cutscene)
 	add_child(_skip_button)
+
+
+## Botón OMITIR: TacticalButton (sonido de clic) con estilo oscuro y texto ámbar.
+func _make_skip_button() -> TacticalButton:
+	var btn: TacticalButton = TacticalButton.new()
+	btn.text = "OMITIR [ESPACIO]"
+	btn.custom_minimum_size = SKIP_BTN_SIZE
+	btn.add_theme_font_override("font", UiThemeHelper.FONT_CHAKRA_BOLD)
+	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_color_override("font_color", UiThemeHelper.CREAM_TEXT)
+	btn.add_theme_color_override("font_hover_color", UiThemeHelper.AMBER_TOP)
+	btn.add_theme_stylebox_override("normal", UiThemeHelper.make_panel_style())
+	var hover: StyleBoxFlat = UiThemeHelper.make_panel_style(
+		UiThemeHelper.BG_PANEL, UiThemeHelper.AMBER_TOP
+	)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("focus", hover)
+	return btn
 
 
 func _start_video() -> void:
