@@ -14,12 +14,16 @@ var current_level_id: String = "nivel1"
 ## True si el jugador tiene la Docmasita guardada (sin usar). Vive aquí para
 ## que no se pierda al cambiar de escena (del Nivel 1 al Nivel 2).
 var has_docmasita: bool = false
+## Flujo de cinemáticas (core/cutscene_flow.gd). Úsalo con Game.cutscenes.
+var cutscenes: CutsceneFlow
 var _flow_overlay: FlowOverlay
 
 
 func _ready() -> void:
 	_flow_overlay = FLOW_OVERLAY_SCENE.instantiate()
 	add_child(_flow_overlay)
+	cutscenes = CutsceneFlow.new(_flow_overlay)
+	add_child(cutscenes)
 
 
 ## Atajo skip_level (F12): en el Nivel 1 salta directo al Nivel 2.
@@ -28,10 +32,10 @@ func _process(_delta: float) -> void:
 		change_level("nivel2")
 
 
-## Inicia una partida nueva desde el Nivel 1 pasando por su pantalla de carga.
+## Inicia partida desde el menú: carga el Nivel 1 y antes muestra la cinemática 1.
 func start_game() -> void:
 	has_docmasita = false
-	change_level("nivel1")
+	cutscenes.change_level_with_cutscene("nivel1", "intro", "menu_pre_cutscene_delay")
 
 
 ## Vuelve al menú principal limpiando pausa y liberando el mouse.
@@ -57,10 +61,19 @@ func restart_level() -> void:
 	get_tree().reload_current_scene()
 
 
-## Vuelve al Nivel 1 con pantalla de carga (opción "reiniciar juego").
+## Vuelve al Nivel 1 con su cinemática (opción "reiniciar juego").
 func restart_game() -> void:
 	has_docmasita = false
-	change_level("nivel1")
+	cutscenes.change_level_with_cutscene("nivel1", "intro", "menu_pre_cutscene_delay")
+
+
+## Entra al nivel actual; usa la escena ya cargada si la hay.
+func enter_level(packed: PackedScene) -> void:
+	_prepare_scene_switch(false)
+	if packed != null:
+		get_tree().change_scene_to_packed(packed)
+		return
+	get_tree().change_scene_to_file(get_level_scene_path(current_level_id))
 
 
 ## Devuelve true si la escena activa corresponde a uno de los niveles jugables.
@@ -77,6 +90,7 @@ func get_level_scene_path(level_id: String) -> String:
 
 
 func _prepare_scene_switch(show_cursor: bool) -> void:
+	cutscenes.reset()
 	if _flow_overlay != null:
 		_flow_overlay.hide_all()
 	get_tree().paused = false

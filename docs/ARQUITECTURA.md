@@ -33,6 +33,7 @@ Una página para estudiar antes de la defensa. **Se actualiza en cada feature.**
 | Nivel 2: La hacienda de ChuChus (terreno, atardecer, props y jefe) | edwin | `features/levels/` | `nivel2.gd` (+150 balas al empezar con `player.add_ammo()`), `nivel2.tscn`, `data/levels/nivel2_stats.tres` (Player, HUD, botiquines, DropSpawner y spawn de ChuChus) | hecho |
 | Pantallas y flujo (menú completo, carga 5 s, pausa, Game Over y victoria) | edwin | `features/ui/`, `core/`, `data/ui/` | `core/game.gd`, `menu/{main_menu,settings_modal}.tscn/.gd`, `screens/{help_modal,credits_modal,level_transition,pause_overlay,game_over_overlay,victory_overlay,flow_overlay}.tscn/.gd`, `screens/{screen_flow_config,screen_ui_helper}.gd`, `components/tactical_button.gd` (clic de los botones), `data/ui/screens_flow.tres`, `project.godot` (`run/main_scene`) | hecho |
 | Audio (música, ambiente, efectos y voces) | joel (sonidos), eliseo (conexión) | `core/audio/`, `data/audio/`, `assets/audio/` | `sound_set.gd` (`SoundSet`), `sfx.gd` (`Sfx.play_3d/play_2d/play_loop`), un `.tres` por sonido, `default_bus_layout.tres`, `features/player/player_sounds.gd`, `features/levels/level_audio.gd`; ganchos en `rifle.gd`, `melee.gd`, `enemy_base.gd`, `armed.gd`, `thrown_object.gd`, `pickup.gd`, `ui_theme_helper.gd`, `main_menu.gd`, `game_over_overlay.gd`, `victory_overlay.gd` | hecho |
+| Cinemáticas de transición (intro, Nivel 2 y final) | joel | `features/ui/screens/`, `core/`, `assets/ui_assets/videos/` | `cutscene_player.gd` (`CutscenePlayer`), `cutscene_player.tscn`, `flow_overlay.gd` (cortina negra creada en `_build_curtain()` y fade de música), `core/game.gd` (`start_game`, `enter_level`), `core/cutscene_flow.gd` (`CutsceneFlow`: `play`, `finish`, `on_level_loaded`; se usa con `Game.cutscenes`), `level_transition.gd`, `nivel1.gd`, `data/ui/screens_flow.tres` | hecho |
 
 ## Cómo cambiar cosas (chuleta)
 Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
@@ -72,6 +73,8 @@ Se completa con cada feature. Formato: "Quiero cambiar X → archivo → lugar".
 | Atardecer, texturas, perímetro o helipuerto del Nivel 2 | `features/levels/nivel2.tscn` | nodos `WorldEnvironment`, `Sun` y el decorado, en el editor |
 | Helicóptero, reservas de planta, selva o cerros del Nivel 2 | `features/levels/nivel2.tscn` | sus nodos, en el editor |
 | Duración de carga (5 s) y fades de pantallas/modales | `data/ui/screens_flow.tres` | Inspector (`transition_min_seconds`, `modal_fade_seconds`, `screen_fade_seconds`) |
+| Respiros, fundido a negro y tiempos de cinemáticas | `data/ui/screens_flow.tres` | Inspector (`post_loading_cutscene_delay`, `menu_pre_cutscene_delay`, `level1_pre_cutscene_delay`, `victory_pre_cutscene_delay`, `curtain_fade_seconds`, `black_hold_seconds`, `cutscene_fade_*`, `skip_prompt_delay_seconds`) |
+| Qué video reproduce cada cinemática | `core/game.gd` | constante `CUTSCENES` (`intro`, `nivel2_intro`, `ending`) |
 | Textos o imágenes de las pantallas de carga | `features/ui/screens/level_transition.gd` | diccionario `LEVEL_INFO` |
 | Fade de las pantallas (funciona en pausa) | `features/ui/screens/screen_ui_helper.gd` | `fade_in()` |
 | Controles mostrados en Ayuda o integrantes en Créditos | `features/ui/screens/help_modal.tscn`, `credits_modal.tscn` | textos de los `Label` en el Inspector |

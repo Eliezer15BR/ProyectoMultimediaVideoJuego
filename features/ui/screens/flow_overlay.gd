@@ -1,10 +1,13 @@
 class_name FlowOverlay
 extends CanvasLayer
 ## Capa que siempre está encima del juego (la crea Game) y coordina las
-## pantallas de Pausa, Game Over y Victoria (instancias en flow_overlay.tscn).
+## pantallas de Pausa, Game Over y Victoria (instancias en flow_overlay.tscn)
+## y la cortina negra de las cinemáticas.
 ## Funciona aunque el juego esté en pausa (process_mode = Always en la escena).
 
 const FINAL_LEVEL_ID: String = "nivel2"
+
+var _curtain: FadeCurtain
 
 @onready var _pause: PauseOverlay = %Pause
 @onready var _game_over: GameOverOverlay = %GameOver
@@ -12,13 +15,14 @@ const FINAL_LEVEL_ID: String = "nivel2"
 
 
 func _ready() -> void:
+	_build_curtain()
 	_connect_signals()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("pause"):
 		return
-	if not Game.is_in_gameplay() or _is_end_screen_open():
+	if not Game.is_in_gameplay() or _is_end_screen_open() or _curtain.is_fading:
 		return
 	get_viewport().set_input_as_handled()
 	if _pause.visible:
@@ -27,11 +31,45 @@ func _unhandled_input(event: InputEvent) -> void:
 		_open_pause()
 
 
-## Cierra todos los overlays antes de cambiar o recargar una escena.
-func hide_all() -> void:
+## Cierra los overlays sin tocar la cortina negra (al cambiar de escena).
+func close_overlays() -> void:
 	_pause.close_screen()
 	_game_over.close_screen()
 	_victory.close_screen()
+
+
+## Cierra todos los overlays y limpia la cortina antes de cambiar de escena.
+func hide_all() -> void:
+	close_overlays()
+	clear_curtain()
+
+
+## Cierra la pausa y funde a negro (ver FadeCurtain.fade_to_black).
+func fade_to_black(delay: float, fade_time: float, hold_time: float, on_done: Callable) -> void:
+	_pause.close_screen()
+	_curtain.fade_to_black(delay, fade_time, hold_time, on_done)
+
+
+## Oculta la cortina negra y restaura la música.
+func clear_curtain() -> void:
+	_curtain.clear()
+
+
+## Muestra la pantalla de Victoria al terminar la cinemática final.
+func open_victory() -> void:
+	if _is_end_screen_open():
+		return
+	clear_curtain()
+	_pause.close_screen()
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_victory.open_screen()
+
+
+## Crea la cortina negra encima de todas las pantallas (para los fundidos).
+func _build_curtain() -> void:
+	_curtain = FadeCurtain.new()
+	add_child(_curtain)
 
 
 func _connect_signals() -> void:
@@ -71,7 +109,7 @@ func _resume_game() -> void:
 
 
 func _on_player_died() -> void:
-	if not Game.is_in_gameplay() or _is_end_screen_open():
+	if not Game.is_in_gameplay() or _is_end_screen_open() or _curtain.is_fading:
 		return
 	_pause.close_screen()
 	get_tree().paused = true
@@ -80,9 +118,16 @@ func _on_player_died() -> void:
 
 
 func _on_level_completed(level_id: String) -> void:
-	if level_id != FINAL_LEVEL_ID or _is_end_screen_open():
+	if level_id != FINAL_LEVEL_ID or _is_end_screen_open() or _curtain.is_fading:
 		return
-	_pause.close_screen()
-	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_victory.open_screen()
+	_protect_player()
+	Game.cutscenes.play("ending")
+
+
+func _protect_player() -> void:
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	var health: HealthComponent = player.get_node_or_null("HealthComponent") as HealthComponent
+	if health != null:
+		health.invulnerable = true

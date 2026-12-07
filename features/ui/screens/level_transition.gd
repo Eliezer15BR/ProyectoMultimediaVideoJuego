@@ -45,6 +45,7 @@ func _ready() -> void:
 	if not _target_scene_path.is_empty():
 		ResourceLoader.load_threaded_request(_target_scene_path)
 	ScreenUiHelper.fade_in(self, _config.screen_fade_seconds)
+	Game.cutscenes.on_screen_ready.call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -75,11 +76,7 @@ func _extract_load_ratio(status: ResourceLoader.ThreadLoadStatus, progress_arr: 
 
 func _finish_loading(use_packed: bool) -> void:
 	_is_switching = true
+	var packed: PackedScene = null
 	if use_packed:
-		var packed: PackedScene = (
-			ResourceLoader.load_threaded_get(_target_scene_path) as PackedScene
-		)
-		if packed != null:
-			get_tree().change_scene_to_packed(packed)
-			return
-	get_tree().change_scene_to_file(_target_scene_path)
+		packed = ResourceLoader.load_threaded_get(_target_scene_path) as PackedScene
+	Game.cutscenes.on_level_loaded(packed)
