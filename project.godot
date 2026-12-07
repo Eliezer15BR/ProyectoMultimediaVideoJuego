@@ -13,7 +13,8 @@ config_version=5
 config/name="ProyectoMultimedia"
 run/main_scene="res://features/ui/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://yv6441pf5cx7"
+config/icon="uid://yv6441pf5cx7"
 
 [autoload]
 
